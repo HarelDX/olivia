@@ -1,15 +1,14 @@
-import { AppText, Card, Screen } from '@/components/ui';
-import { tabLabels } from '@/content/navigation';
+import { AppText, Screen } from '@/components/ui';
+import { texts } from '@/content/texts';
+import { fonts } from '@/theme';
 
-// Placeholder — the full screen is built in a later stage (see docs/PLAN.md).
+// Content for this tab is not defined in the brief yet (open question in docs/PLAN.md).
 export default function PersonalScreen() {
   return (
-    <Screen>
-      <Card tone="header">
-        <AppText variant="title" accessibilityRole="header">
-          {tabLabels.personal}
-        </AppText>
-      </Card>
+    <Screen edges={['top']}>
+      <AppText accessibilityRole="header" style={{ fontFamily: fonts.bold, fontSize: 28 }}>
+        {texts.tabs.personal}
+      </AppText>
     </Screen>
   );
 }

@@ -34,7 +34,9 @@
         {
           "supportsRTL": true,
           "forcesRTL": true,
-          "supportedLocales": ["he"]
+          "supportedLocales": [
+            "he"
+          ]
         }
       ],
       [
@@ -45,9 +47,6 @@
           "imageWidth": 160
         }
       ]
-    ],
-    "experiments": {
-      "typedRoutes": true
-    }
+    ]
   }
 }

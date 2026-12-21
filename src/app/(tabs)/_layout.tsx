@@ -1,59 +1,35 @@
 import { Tabs } from 'expo-router';
-import { HomeIcon, PersonalIcon, PlanIcon, StoreIcon } from '@/components/icons/TabIcons';
-import { TabIcon } from '@/components/icons/TabIcon';
-import { tabLabels } from '@/content/navigation';
+import { Text, type ColorValue } from 'react-native';
+import { Icon, type IconName } from '@/components/icons/Icon';
+import { texts } from '@/content/texts';
 import { colors, fonts } from '@/theme';
 
-/** Bottom menu: בית · תכנון · חנות · אישי (first tab sits on the right in RTL). */
+const tab = (title: string, icon: IconName) => ({
+  title,
+  tabBarAccessibilityLabel: title,
+  tabBarIcon: ({ color }: { color: ColorValue }) => <Icon name={icon} color={color} size={22} />,
+  tabBarLabel: ({ color, focused }: { color: ColorValue; focused: boolean }) => (
+    <Text style={{ color, fontSize: 14, fontFamily: focused ? fonts.bold : fonts.semibold }}>{title}</Text>
+  ),
+});
+
+/** Bottom menu as in the storyboard: בית · תכנון · חנות · אישי (first tab on the right in RTL). */
 export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         sceneStyle: { backgroundColor: colors.background },
-        tabBarActiveTintColor: colors.warmDark,
+        tabBarActiveTintColor: colors.text,
         tabBarInactiveTintColor: colors.textSecondary,
-        tabBarStyle: {
-          backgroundColor: colors.card,
-          borderTopColor: colors.line,
-          minHeight: 64,
-        },
-        tabBarLabelStyle: { fontFamily: fonts.semibold, fontSize: 13, marginTop: 2 },
+        tabBarStyle: { backgroundColor: colors.background, borderTopColor: colors.track, minHeight: 64 },
         tabBarItemStyle: { minHeight: 48 },
       }}
     >
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: tabLabels.home,
-          tabBarAccessibilityLabel: tabLabels.home,
-          tabBarIcon: ({ color, focused }) => <TabIcon Icon={HomeIcon} color={color} focused={focused} />,
-        }}
-      />
-      <Tabs.Screen
-        name="plan"
-        options={{
-          title: tabLabels.plan,
-          tabBarAccessibilityLabel: tabLabels.plan,
-          tabBarIcon: ({ color, focused }) => <TabIcon Icon={PlanIcon} color={color} focused={focused} />,
-        }}
-      />
-      <Tabs.Screen
-        name="store"
-        options={{
-          title: tabLabels.store,
-          tabBarAccessibilityLabel: tabLabels.store,
-          tabBarIcon: ({ color, focused }) => <TabIcon Icon={StoreIcon} color={color} focused={focused} />,
-        }}
-      />
-      <Tabs.Screen
-        name="personal"
-        options={{
-          title: tabLabels.personal,
-          tabBarAccessibilityLabel: tabLabels.personal,
-          tabBarIcon: ({ color, focused }) => <TabIcon Icon={PersonalIcon} color={color} focused={focused} />,
-        }}
-      />
+      <Tabs.Screen name="index" options={tab(texts.tabs.home, 'home')} />
+      <Tabs.Screen name="plan" options={tab(texts.tabs.plan, 'calendar')} />
+      <Tabs.Screen name="store" options={tab(texts.tabs.store, 'bag')} />
+      <Tabs.Screen name="personal" options={tab(texts.tabs.personal, 'person')} />
     </Tabs>
   );
 }

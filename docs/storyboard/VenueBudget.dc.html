@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>תקציב האולם</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6B5545}a:hover{color:#4A3A2F}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F1EB; font-family: Assistant, sans-serif; color: #3D342E; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px; padding: 52px 20px 16px; overflow-y: auto">
+<a href="Tasks.dc.html" style="font-size: 15px; font-weight: 600; text-decoration: none; margin-top: -18px">→ למשימות</a><div style="background: #EFE7DD; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; color: #75685F">הדרך לחתונה שלך</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8C7461" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></div>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; color: #4A3A2F">בוחרים את המקום שלנו</h1>
+<span style="font-size: 14px; color: #6B5545">כל מה שחשוב לבדוק לפני שאומרים כן לאולם</span>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #6B5545; padding-top: 4px"><span>{{paidLabel}}</span><span style="font-weight: 700">{{pct}}</span></div><div style="height: 6px; background: #E0D4C7; border-radius: 3px; display: flex"><div style="width: {{pct}}; height: 6px; background: #8C7461; border-radius: 3px"></div></div>
+</div><nav aria-label="חלקי המשימה" style="display: flex; gap: 2px; background: #EFE7DD; border-radius: 18px; padding: 4px"><a href="VenueList.dc.html" aria-current="false" style="flex: 1 1 0; min-width: 0; background: transparent; border-radius: 14px; padding: 8px 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #6B5545; font-size: 13px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#6B5545" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V8l7-4 7 4v13"></path><path d="M9 21v-6h6v6"></path></svg>האולמות</a><a href="VenueChecklist.dc.html" aria-current="false" style="flex: 1 1 0; min-width: 0; background: transparent; border-radius: 14px; padding: 8px 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #6B5545; font-size: 13px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#6B5545" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10"></path><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"></path></svg>צ'קליסט</a><a href="VenueCompare.dc.html" aria-current="false" style="flex: 1 1 0; min-width: 0; background: transparent; border-radius: 14px; padding: 8px 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #6B5545; font-size: 13px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#6B5545" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"></path></svg>השוואה</a><a href="VenueBudget.dc.html" aria-current="page" style="flex: 1 1 0; min-width: 0; background: #FFFFFF; box-shadow: 0 1px 3px rgba(61,52,46,0.12); border-radius: 14px; padding: 8px 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #3D342E; font-size: 13px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#3D342E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M14.5 9.2c-.5-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.4 5 4.1 0 1.1-1.1 1.9-2.5 1.9-1 0-2-.4-2.5-1.2M12 6.5v1.5M12 16v1.5"></path></svg>תקציב</a><a href="VenueContract.dc.html" aria-current="false" style="flex: 1 1 0; min-width: 0; background: transparent; border-radius: 14px; padding: 8px 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #6B5545; font-size: 13px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#6B5545" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h5"></path></svg>חוזה</a></nav>
+<div style="display: flex; gap: 8px; align-items: center"><span style="font-size: 14px; color: #6B5545; font-weight: 600">האולם שסגרנו:</span><span style="font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 20px; background: #E9DFD3; border: 1.5px solid #7D6553">אולם א'</span></div>
+<section aria-label="תקציב המשימה" style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 16px; font-weight: 700">התקציב של האולם</span>
+<label style="display: flex; align-items: center; gap: 4px; font-size: 14px; color: #6B5545">קבעתי:<input type="number" value="{{planned}}" onChange="{{setPlanned}}" aria-label="התקציב שקבעתי לאולם" style="width: 92px; font: inherit; font-size: 15px; font-weight: 700; padding: 6px 8px; border: 1px solid #DDD2C6; border-radius: 10px; color: #3D342E; background: #F6F1EB">₪</label></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; text-align: center">
+<div style="background: #F6F1EB; border-radius: 14px; padding: 8px 4px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #6B5545">בחוזה</span><span style="font-size: 16px; font-weight: 700">{{contract}}</span></div>
+<div style="background: #F6F1EB; border-radius: 14px; padding: 8px 4px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #6B5545">שולם</span><span style="font-size: 16px; font-weight: 700">{{paid}}</span></div>
+<div style="background: #F6F1EB; border-radius: 14px; padding: 8px 4px; display: flex; flex-direction: column"><span style="font-size: 12px; color: #6B5545">נשאר לשלם</span><span style="font-size: 16px; font-weight: 700">{{left}}</span></div>
+</div>
+<div style="display: flex; gap: 8px; align-items: flex-start; background: #EFE7DD; border-radius: 12px; padding: 8px 10px"><span aria-hidden="true" style="color: #8C7461">♡</span><span style="font-size: 13px; line-height: 1.45; color: #4A3A2F">{{olivia}}</span></div>
+</section>
+<section aria-label="תשלומים" style="background: #FFFFFF; border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 16px; font-weight: 700">תשלומים</span>
+<sc-for list="{{pays}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; border-top: 1px solid #EFE7DD; padding-top: 8px">
+<button onClick="{{p.toggle}}" aria-pressed="{{p.paidStr}}" aria-label="{{p.aria}}" style="{{p.boxStyle}}">{{p.mark}}</button>
+<span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 600">{{p.name}}</span><span style="font-size: 13px; color: #75685F">{{p.sub}}</span></span>
+<span style="font-size: 15px; font-weight: 700">{{p.amt}}</span>
+</div>
+</sc-for>
+<button style="font: inherit; font-size: 15px; font-weight: 700; color: #6B5545; padding: 10px; border: 1.5px dashed #C9B9A8; border-radius: 14px; background: transparent; min-height: 44px">+ הוספת תשלום או תוספת</button>
+</section>
+<a href="Home.dc.html" style="background: #E9DFD3; border-radius: 18px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; text-decoration: none; color: #3D342E"><span style="display: flex; flex-direction: column"><span style="font-size: 13px; color: #6B5545">נכנס לתקציב הראשי של החתונה</span><span style="font-size: 15px; font-weight: 700">{{mainLabel}}</span></span><span aria-hidden="true" style="font-size: 18px">←</span></a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const PAYS = [
+{ name: "מקדמה", sub: "שולם ב-01.02.2027", amt: 20000, paid: true },
+{ name: "תשלום שני", sub: "15.03.2027 · נכנס ליומן ✓", amt: 40000, paid: false },
+{ name: "יתרה", sub: "ביום החתונה · נכנס ליומן ✓", amt: 58500, paid: false }];
+const OTHER_TASKS = 42000, MAIN_TOTAL = 260000;
+const f = (n) => Number(n).toLocaleString("he-IL") + " ₪";
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { planned: 120000, paid: PAYS.map(x => x.paid) }; }
+renderVals() {
+const st = this.state;
+const contract = PAYS.reduce((a, x) => a + x.amt, 0);
+const paid = PAYS.reduce((a, x, i) => a + (st.paid[i] ? x.amt : 0), 0);
+const diff = Number(st.planned) - contract;
+const next = PAYS.find((x, i) => !st.paid[i]);
+let olivia = diff >= 0 ? "סגרת " + f(diff) + " מתחת לתקציב שקבעת. כל הכבוד!" : "החוזה גבוה ב-" + f(-diff) + " מהתקציב שקבעת. אפשר לעדכן את התקציב או לקצץ בתוספות.";
+olivia += next ? " התשלום הבא: " + f(next.amt) + ", אזכיר לך שבוע לפני." : " הכל שולם ♡";
+return {
+planned: st.planned, contract: f(contract), paid: f(paid), left: f(contract - paid), olivia,
+paidLabel: "שולמו " + f(paid) + " מתוך " + f(contract), pct: Math.round(paid * 100 / contract) + "%",
+mainLabel: f(contract + OTHER_TASKS) + " סגורים מתוך " + f(MAIN_TOTAL),
+setPlanned: (e) => this.setState({ planned: e && e.target ? e.target.value : st.planned }),
+pays: PAYS.map((x, i) => ({ name: x.name, sub: st.paid[i] && !x.paid ? "שולם ✓" : x.sub, amt: f(x.amt), paidStr: st.paid[i] ? "true" : "false", mark: st.paid[i] ? "✓" : "",
+aria: "סימון " + x.name + " כשולם",
+boxStyle: "width: 32px; height: 32px; border-radius: 16px; flex-shrink: 0; font: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; " + (st.paid[i] ? "border: none; background: #7D6553;" : "border: 1.8px solid #A8968A; background: #FFFFFF;"),
+toggle: () => { const a = st.paid.slice(); a[i] = !a[i]; this.setState({ paid: a }); } }))
+};
+}
+}
+</script>
+</body>
+</html>

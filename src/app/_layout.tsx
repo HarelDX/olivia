@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ensureRTL } from '@/lib/rtl';
+import { MockStoreProvider } from '@/store/MockStore';
 import { colors, fontAssets } from '@/theme';
 
 ensureRTL();
@@ -22,6 +23,7 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
+      <MockStoreProvider>
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
@@ -29,6 +31,7 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.background },
         }}
       />
+      </MockStoreProvider>
     </SafeAreaProvider>
   );
 }

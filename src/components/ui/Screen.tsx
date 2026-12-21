@@ -1,15 +1,22 @@
 import { ScrollView, StyleSheet, View, type ViewProps } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
-import { colors, spacing } from '@/theme';
+import { colors } from '@/theme';
 
 type Props = ViewProps & {
   scroll?: boolean;
-  /** Tab screens sit above the tab bar, so they skip the bottom inset. */
+  /** Screens inside the tab bar skip the bottom inset. */
   edges?: Edge[];
+  /** Pinned to the bottom, outside the scroll area (main CTA). */
+  footer?: React.ReactNode;
 };
 
-export function Screen({ scroll = true, edges = ['top'], style, children, ...rest }: Props) {
-  const content = <View style={[styles.content, style]} {...rest}>{children}</View>;
+/** Storyboard frame: cream background, 20px sides, 16px gaps. */
+export function Screen({ scroll = true, edges = ['top', 'bottom'], style, children, footer, ...rest }: Props) {
+  const content = (
+    <View style={[styles.content, style]} {...rest}>
+      {children}
+    </View>
+  );
   return (
     <SafeAreaView edges={edges} style={styles.root}>
       {scroll ? (
@@ -19,6 +26,7 @@ export function Screen({ scroll = true, edges = ['top'], style, children, ...res
       ) : (
         content
       )}
+      {footer ? <View style={styles.footer}>{footer}</View> : null}
     </SafeAreaView>
   );
 }
@@ -26,5 +34,6 @@ export function Screen({ scroll = true, edges = ['top'], style, children, ...res
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.background },
   scroll: { flexGrow: 1 },
-  content: { flex: 1, padding: spacing.xl, gap: spacing.lg },
+  content: { flex: 1, paddingTop: 28, paddingHorizontal: 20, paddingBottom: 16, gap: 16 },
+  footer: { paddingHorizontal: 20, paddingBottom: 24, paddingTop: 8, gap: 6 },
 });
