@@ -32,7 +32,7 @@ export const texts = {
   },
 
   welcome: {
-    title: '{name}, נשארו לנו\n{days} ימים יחד ♡',
+    title: '{name}, נשארו לנו עוד {days} ימים\nלהכין את היום הגדול',
     daysLabel: 'ימים יחד',
     body: 'מהרגע הזה אני שומרת עלייך. בואי נתחיל.',
     cta: 'קדימה',
