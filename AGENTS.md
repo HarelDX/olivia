@@ -4,6 +4,7 @@ Mobile app (iOS + Android, Expo) that accompanies a bride from engagement until 
 
 - Product source of truth: `docs/brief.md` (approved texts in its appendix). Work plan & status: `docs/PLAN.md`.
 - All UI text is Hebrew, copied exactly from the approved texts. Do not invent marketing copy. When the appendix has two versions, the later one wins.
+- **Simplicity first (owner's request):** the app must be as easy as possible for the bride: as few buttons and steps as possible, one clear main action per screen.
 - Put displayed text in `src/content/`, not inline in components.
 - Checklist items and tasks are seed data (database), not code.
 - No API keys in the app. Claude / WhatsApp calls only through Supabase Edge Functions.
