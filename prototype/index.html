@@ -162,6 +162,11 @@ th{font-size:15px}
 @keyframes fall{to{transform:translateY(720px) rotate(540deg)}}
 .cele-c{background:#fff;border-radius:22px;padding:18px 26px;text-align:center;box-shadow:0 10px 30px rgba(120,70,80,.2);display:flex;flex-direction:column;gap:2px;animation:pop .6s ease}
 .cele-c b{font:400 24px "Playpen Sans Hebrew",cursive;color:var(--acc)}.cele-c span{color:var(--mut);font-size:15px}
+.dq .vq-q{align-items:flex-start}.dq .vq-q>span:last-child{display:flex;flex-direction:column}
+.dq-tip{font-weight:400;font-size:12.5px;color:#6E8A5E;line-height:1.3}
+.dq-tip:before{content:"🌿 "}
+.dq .chips{margin-top:6px}.dq .vq-row .chips{margin-top:0;flex-wrap:nowrap}.dq.vq{padding:8px 12px}
+.dq-tip.dq-re{color:var(--acc);font-weight:700;animation:in .3s ease}.dq-tip.dq-re:before{content:"♡ "}
 </style>
 </head>
 <body>
@@ -196,8 +201,9 @@ const I={
 };
 // ---------- state ----------
 const today=new Date();today.setHours(0,0,0,0);
+const DJS=()=>[{id:'da',taskId:'dj',type:'dj',name:'די-ג׳יי לדוגמה א׳',price:8500},{id:'db',taskId:'dj',type:'dj',name:'די-ג׳יי לדוגמה ב׳',price:7200}];
 let S={name:'',user:'',pass:'',date:null,groom:'',guestsEst:'',place:'',closedAlready:[],
- done:{},guests:DATA.guests.map(g=>({...g})),vendors:DATA.vendors.map(v=>({...v})),answers:JSON.parse(JSON.stringify(DATA.answers)),vq:{},
+ done:{},guests:DATA.guests.map(g=>({...g})),vendors:DATA.vendors.map(v=>({...v})).concat(DJS()),answers:JSON.parse(JSON.stringify(DATA.answers)),vq:{},
  closed:{},payments:{},scanned:{},quiz:[]};
 let C={sel:{},side:'צד הכלה'};let stack=[{s:'opening'}],sheet=null,dir='';
 const cur=()=>stack[stack.length-1];
@@ -216,9 +222,15 @@ const ans=(v,i)=>(S.answers[v.id]||{})[i.id];
 const isDone=(v,i)=>{const a=ans(v,i);return !!(a&&(a.answer||a.note))};
 const VQ=[['free','התאריך שלנו פנוי?','one',['כן','לא','בהמתנה']],['price','כמה עולה מנה, כולל מע״מ?','num','₪ למנה'],['min','מה המינימום של אורחים?','num','אורחים'],['incl','מה כלול במחיר?','multi',['אלכוהול','עיצוב','הגברה','בר','חופה']],['cancel','מה קורה אם צריך לבטל או לדחות?','one',['אפשר בלי קנס','רק בקנס','אי אפשר']]];
 const vq=v=>(S.vq[v.id]??={});
+const venueName=()=>{const v=S.vendors.find(x=>x.id===S.closed.venue);return v?v.name:'האולם שלכם'};
+const DQ=()=>[['who','מי בדיוק יתקלט אצלנו?','one',['הוא בעצמו','מישהו מהצוות'],'לפעמים מגיע עוזר, לא מי שפגשת',a=>a==='מישהו מהצוות'?'כדאי לבקש לפגוש אותו ולכתוב את השם שלו בחוזה':''],
+ ['incl','מה כלול במחיר?','multi',['הגברה','תאורה','מסכים','עשן'],'מסכים ועשן הם לרוב תוספת',a=>''],
+ ['hour','כמה עולה שעה נוספת?','num','₪ לשעה','מסיבות טובות נמשכות יותר',a=>''],
+ ['venue',`הוא כבר עבד ב${venueName()}?`,'one',['כן','לא'],'יש אולמות עם הגבלת רעש',a=>a==='לא'?`כדאי שיתאם עם ${venueName()} מראש`:''],
+ ['backup','מה קורה אם הוא חולה ביום החתונה?','one',['יש מחליף','אין מחליף'],'שיהיה גם ציוד גיבוי',a=>a==='אין מחליף'?'כדאי לבקש שיכתבו בחוזה מי מחליף אותו':'']];
 const vqFilled=(v,k)=>{const x=vq(v)[k];return Array.isArray(x)?x.length>0:!!x};
-const countDone=v=>v.type==='venue'?VQ.filter(q=>vqFilled(v,q[0])).length:items(v).filter(i=>isDone(v,i)).length;
-const totalQ=v=>v.type==='venue'?VQ.length:items(v).length;
+const countDone=v=>v.type==='dj'?DQ().filter(q=>vqFilled(v,q[0])).length:v.type==='venue'?VQ.filter(q=>vqFilled(v,q[0])).length:items(v).filter(i=>isDone(v,i)).length;
+const totalQ=v=>v.type==='dj'?5:v.type==='venue'?VQ.length:items(v).length;
 // ---------- shell helpers ----------
 const top=(title='',right='')=>`<div class="top"><button class="ib" data-a="back" aria-label="חזרה">${I.back}</button><span class="eyebrow">${esc(title)}</span><span style="width:44px">${right}</span></div>`;
 const tabs=on=>`<nav class="tabs"><button class="tab ${on==='home'?'on':''}" data-a="tab" data-v="home">${I.home}${T.tabs.home}</button><button class="tab ${on==='plan'?'on':''}" data-a="tab" data-v="plan">${I.plan}${T.tabs.plan}</button></nav>`;
@@ -263,8 +275,8 @@ V.plan=()=>{const tot=S.guests.reduce((a,x)=>a+x.partySize,0),vn=id=>S.vendors.f
  const st={guests:S.done.guests?`${tot} מוזמנים ♡`:tot?`${tot} מוזמנים עד עכשיו`:'עוד לא התחלנו',
   venue:cn('venue')||(vn('venue').some(v=>countDone(v))?`${vn('venue').length} אולמות בבדיקה`:`${vn('venue').length} אולמות ברשימה`),
   photo:cn('photo')||(S.quiz.length===4?`${vn('photo').length} צלמים ברשימה`:'עוד לא התחלנו'),
-  dj:S.done.dj?'סגור ♡':'סוגרים אחרי האולם'};
- const started={guests:tot>0,venue:vn('venue').length>0,photo:S.quiz.length===4,dj:false};
+  dj:cn('dj')||(vn('dj').some(v=>countDone(v))?`${vn('dj').length} די-ג׳ייז בבדיקה`:'סוגרים אחרי האולם')};
+ const started={guests:tot>0,venue:vn('venue').length>0,photo:S.quiz.length===4,dj:vn('dj').some(v=>countDone(v))};
  const ic={guests:I.users,venue:I.venue,photo:I.cam,dj:I.music};
  const P=[[50,95],[70,79],[30,63],[70,47],[30,31],[66,17],[50,4]];
  const d=P.map(([x,y],i)=>(i?'C':'M')+(i?`${P[i-1][0]} ${(P[i-1][1]+y)/2} ${x} ${(P[i-1][1]+y)/2} `:'')+`${x} ${y}`).join(' ');
@@ -286,14 +298,14 @@ V.guests=()=>{const g=S.guests,tot=g.reduce((a,x)=>a+x.partySize,0),br=g.filter(
 <p class="xs mut" style="margin:10px 0 0">${T.guests.rsvpNote}</p>
 <button class="btn" data-a="sheet" data-v="guest" style="margin-top:10px">${T.guests.add}</button><button class="lnk" data-a="toggle" data-v="guests" style="margin-top:2px">${S.done.guests?T.tasks.markedDone:T.tasks.markDone}</button></div>`};
 // vendor task
-const VT=id=>id==='venue'?{t:T.venue,icon:I.venue,kinds:T.venue.kindPlural,add:T.vendorTask.addVenue,close:T.venue.closeCta}:{t:T.photo,icon:I.cam,kinds:T.photo.kindPlural,add:T.vendorTask.addVendor,close:T.photo.closeCta};
+const VT=id=>id==='dj'?{t:{title:'בוחרים די-ג׳יי',subtitle:'5 שאלות שכדאי לשאול כל די-ג׳יי',closeCta:'סגרנו די-ג׳יי! ♡'},icon:I.music,add:'+ הוספת די-ג׳יי',close:'סגרנו די-ג׳יי! ♡'}:id==='venue'?{t:T.venue,icon:I.venue,kinds:T.venue.kindPlural,add:T.vendorTask.addVenue,close:T.venue.closeCta}:{t:T.photo,icon:I.cam,kinds:T.photo.kindPlural,add:T.vendorTask.addVendor,close:T.photo.closeCta};
 V.vtask=()=>{const id=cur().id,c=VT(id),vs=S.vendors.filter(v=>v.taskId===id);
  if(S.closed[id])return V.closed();
  return `<div class="scr">${top(T.vendorTask.journey)}<h1>${c.t.title}</h1><p class="sm mut">${c.t.subtitle}</p>
-<div class="list" style="padding-top:4px">${vs.map(v=>{const n=countDone(v),N=totalQ(v);return `<button class="card vend" data-a="vendor" data-v="${v.id}"><div class="thumb">${c.icon}</div><div style="flex:1"><b>${esc(v.name)}</b><div class="sm mut">${v.type==='venue'?`${v.pricePerPlate} ₪ למנה · ${fdate(new Date(v.date))}`:`${esc(DATA.types[v.type])} · ${fmt(v.price)}`}</div><div style="display:flex;align-items:center;gap:8px;margin-top:6px"><div class="bar" style="flex:1"><i style="width:${n/N*100}%"></i></div><span class="xs mut">${n}/${N}</span></div></div>${I.chev}</button>`}).join('')}
+<div class="list" style="padding-top:4px">${vs.map(v=>{const n=countDone(v),N=totalQ(v);return `<button class="card vend" data-a="vendor" data-v="${v.id}"><div class="thumb">${c.icon}</div><div style="flex:1"><b>${esc(v.name)}</b><div class="sm mut">${v.type==='dj'?fmt(v.price):v.type==='venue'?`${v.pricePerPlate} ₪ למנה · ${fdate(new Date(v.date))}`:`${esc(DATA.types[v.type])} · ${fmt(v.price)}`}</div><div style="display:flex;align-items:center;gap:8px;margin-top:6px"><div class="bar" style="flex:1"><i style="width:${n/N*100}%"></i></div><span class="xs mut">${n}/${N}</span></div></div>${I.chev}</button>`}).join('')}
 <button class="lnk" data-a="sheet" data-v="addVendor" style="margin-top:0">${c.add}</button></div>
 ${vs.length>1?`<button class="btn" data-a="go" data-v="compare" data-id="${id}">${T.vendorTask.tabs.compare}</button>`:''}</div>`};
-V.vendor=()=>{const v=S.vendors.find(x=>x.id===cur().v);if(v.type==='venue')return V.venueQ(v);const its=items(v),n=countDone(v);
+V.vendor=()=>{const v=S.vendors.find(x=>x.id===cur().v);if(v.type==='venue')return V.venueQ(v);if(v.type==='dj')return V.djQ(v);const its=items(v),n=countDone(v);
  let i=cur().i;if(i==null||i>=its.length){i=its.findIndex(x=>!isDone(v,x));}
  const head=`${top(v.name,`<button class="ib" data-a="sheet" data-v="allq" aria-label="כל השאלות">${I.plan}</button>`)}<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><div class="bar" style="flex:1"><i style="width:${n/its.length*100}%"></i></div><span class="sm mut">${T.vendorTask.checkedOf.replace('{done}',n).replace('{total}',its.length)}</span></div>`;
  if(i<0)return `<div class="scr">${head}<div class="qcard center"><div class="circle" style="width:110px;height:110px;color:var(--acc)">${I.check}</div><h1>בדקת הכל ♡</h1><p class="mut">עכשיו אפשר להשוות ולהחליט.</p></div><button class="btn" data-a="back">${T.back.replace('→ ','')}</button></div>`;
@@ -306,12 +318,17 @@ V.venueQ=v=>{const a=vq(v);
  const row=([k,q,t,o],n)=>`<div class="vq ${t==='num'?'vq-row':''}"><div class="vq-q"><span class="vq-n">${n+1}</span>${q}</div>${t==='num'?`<div class="vq-num"><input class="inp" data-vq="${k}" inputmode="numeric" value="${esc(a[k]||'')}" placeholder="${o}" aria-label="${q}"></div>`:`<div class="chips">${o.map(x=>{const on=t==='multi'?(a[k]||[]).includes(x):a[k]===x;return `<button class="chip ${on?'on':''}" data-a="vqset" data-k="${k}" data-m="${t==='multi'?1:''}" data-v="${x}" aria-pressed="${on}">${x}</button>`}).join('')}</div>`}</div>`;
  return `<div class="scr">${top(v.name)}<h1 style="margin-bottom:2px">5 דברים לשאול באולם</h1><p class="xs mut" style="margin:0 0 8px">אפשר לרשום כאן את התשובות, או רק להיעזר ברשימה בזמן הביקור.</p>
 <div class="fill vq-list">${VQ.map(row).join('')}</div><button class="btn" data-a="back">סיימתי</button></div>`};
+V.djQ=v=>{const a=vq(v);
+ const ctl=(k,t,o)=>t==='num'?`<div class="vq-num"><input class="inp" data-vq="${k}" inputmode="numeric" value="${esc(a[k]||'')}" placeholder="${o}" aria-label="${o}"></div>`:`<div class="chips">${o.map(x=>{const on=t==='multi'?(a[k]||[]).includes(x):a[k]===x;return `<button class="chip ${on?'on':''}" data-a="vqset" data-r="1" data-k="${k}" data-m="${t==='multi'?1:''}" data-v="${esc(x)}" aria-pressed="${on}">${esc(x)}</button>`}).join('')}</div>`;
+ const row=([k,q,t,o,tip,re],n)=>{const r=re(a[k]),inl=t==='num'||(t==='one'&&o.join('').length<=6);return `<div class="vq dq"><div class="${inl?'vq-row':''}"><div class="vq-q" style="${inl?'':'margin-bottom:2px'}"><span class="vq-n">${n+1}</span><span>${esc(q)}${r?`<small class="dq-tip dq-re">${esc(r)}</small>`:`<small class="dq-tip">${esc(tip)}</small>`}</span></div>${inl?ctl(k,t,o):''}</div>${inl?'':ctl(k,t,o)}</div>`};
+ return `<div class="scr">${top(v.name)}<h1 style="margin-bottom:4px">5 שאלות לדי-ג׳יי</h1>
+<div class="fill vq-list">${DQ().map(row).join('')}</div><button class="btn" data-a="back">סיימתי</button></div>`};
 V.compare=()=>{const id=cur().id,vs=S.vendors.filter(v=>v.taskId===id),c=VT(id);const A=(v,k)=>((S.answers[v.id]||{})[k]||{});
- const rows=id==='venue'?[['התאריך פנוי',v=>vq(v).free||'–'],[T.venue.compareRows.pricePerPlate,v=>(vq(v).price||v.pricePerPlate)+' ₪'],[T.venue.compareRows.minimum,v=>vq(v).min||'–'],[T.venue.compareRows.estimate,v=>vq(v).min?fmt((+(vq(v).price||v.pricePerPlate))*Math.max(+vq(v).min,S.guests.reduce((a,g)=>a+g.partySize,0))):'–'],['כלול',v=>(vq(v).incl||[]).join(', ')||'–'],['ביטול',v=>vq(v).cancel||'–']]
+ const rows=id==='dj'?[['מי מתקלט',v=>esc(vq(v).who||'–')],['מחיר',v=>fmt(v.price)],['כלול',v=>esc((vq(v).incl||[]).join(', ')||'–')],['שעה נוספת',v=>vq(v).hour?vq(v).hour+' ₪':'–'],['מכיר את האולם',v=>esc(vq(v).venue||'–')],['מחליף',v=>esc(vq(v).backup||'–')]]:id==='venue'?[['התאריך פנוי',v=>vq(v).free||'–'],[T.venue.compareRows.pricePerPlate,v=>(vq(v).price||v.pricePerPlate)+' ₪'],[T.venue.compareRows.minimum,v=>vq(v).min||'–'],[T.venue.compareRows.estimate,v=>vq(v).min?fmt((+(vq(v).price||v.pricePerPlate))*Math.max(+vq(v).min,S.guests.reduce((a,g)=>a+g.partySize,0))):'–'],['כלול',v=>(vq(v).incl||[]).join(', ')||'–'],['ביטול',v=>vq(v).cancel||'–']]
   :[[T.photo.compareRows.price,v=>fmt(v.price)],[T.photo.compareRows.includes,v=>esc(v.includes||'–')],["צ'קליסט",v=>countDone(v)+'/'+items(v).length]];
- const low=vs.find(v=>v.type==='venue'?!(vqFilled(v,'free')&&vqFilled(v,'price')):items(v).some(i=>i.critical&&!isDone(v,i)));
+ const low=vs.find(v=>v.type==='dj'?(vq(v).backup==='אין מחליף'||vq(v).who==='מישהו מהצוות'):v.type==='venue'?!(vqFilled(v,'free')&&vqFilled(v,'price')):items(v).some(i=>i.critical&&!isDone(v,i)));
  return `<div class="scr">${top(c.t.title)}<h1>${T.vendorTask.tabs.compare}</h1><div class="card fill" style="padding:6px 12px;overflow:auto"><table><tr><th></th>${vs.map(v=>`<th>${esc(v.name)}</th>`).join('')}</tr>${rows.map(([l,f])=>`<tr><td>${l}</td>${vs.map(v=>`<td>${f(v)}</td>`).join('')}</tr>`).join('')}</table></div>
-<p class="sm mut" style="margin:12px 0">♡ ${low?`ב${esc(low.name)} עוד לא בדקת את כל הדברים החשובים. שווה לבדוק לפני שמחליטים.`:T.vendorTask.compareAllGood}</p>
+<p class="sm mut" style="margin:12px 0">♡ ${low&&id==='dj'?`אצל ${esc(low.name)} ${vq(low).backup==='אין מחליף'?'אין מחליף. כדאי לבקש שיכתבו בחוזה מי מחליף אותו.':'יתקלט מישהו מהצוות. כדאי לפגוש אותו לפני שסוגרים.'}`:low?`ב${esc(low.name)} עוד לא בדקת את כל הדברים החשובים. שווה לבדוק לפני שמחליטים.`:T.vendorTask.compareAllGood}</p>
 <button class="btn" data-a="sheet" data-v="close">${c.close}</button></div>`};
 V.closed=()=>{const id=cur().id,cl=S.closed[id],v=S.vendors.find(x=>x.id===cl),pays=S.payments[id],left=pays.filter(p=>!p.paid).reduce((a,p)=>a+p.amount,0);
  return `<div class="scr">${top(VT(id).t.title)}<div class="center"><div class="circle" style="width:84px;height:84px;margin-bottom:8px;color:var(--acc)">${I.heart}</div><h1 style="margin-bottom:2px">סגרנו! ♡</h1><p class="mut">${esc(v.name)} · ${fmt(v.price)}</p></div>
@@ -347,7 +364,7 @@ SH.guest=()=>{const f=T.guests.form,ch=(k,opts)=>`<div class="chips">${opts.map(
 <div class="field"><label>${f.partySize}</label>${ch('party',f.partySizes.map(x=>[x,x]))}</div><div class="field"><label>${f.side}</label>${ch('side',f.sides.map(x=>[x,x]))}</div><div class="field"><label>${f.priority}</label>${ch('prio',[['must',T.guests.mustInvite],['ifRoom',T.guests.ifRoom]])}</div>
 <button class="btn" data-a="addGuest">${f.save}</button>`};
 SH.addVendor=()=>{const id=cur().id,f=T.vendorTask.vendorForm;return `<h2>${VT(id).add.replace('+ ','')}</h2><div class="field"><input class="inp" id="vn" placeholder="${f.name}" aria-label="${f.name}" autocomplete="off"></div><div class="field"><input class="inp" id="vp" inputmode="numeric" placeholder="${id==='venue'?f.perPlate:f.price}" aria-label="${id==='venue'?f.perPlate:f.price}"></div><button class="btn" data-a="addVendor">${f.save}</button>`};
-SH.close=()=>{const id=cur().id;return `<h2>${id==='venue'?T.venue.whichVenue:T.photo.whichVendor}</h2>${S.vendors.filter(v=>v.taskId===id).map(v=>`<button class="opt" data-a="closeV" data-v="${v.id}">${esc(v.name)}</button>`).join('')}`};
+SH.close=()=>{const id=cur().id;return `<h2>${id==='dj'?'איזה די-ג׳יי סגרתם?':id==='venue'?T.venue.whichVenue:T.photo.whichVendor}</h2>${S.vendors.filter(v=>v.taskId===id).map(v=>`<button class="opt" data-a="closeV" data-v="${v.id}">${esc(v.name)}</button>`).join('')}`};
 SH.allq=()=>{const v=S.vendors.find(x=>x.id===cur().v);return `<h2>${esc(v.name)}</h2><div style="overflow:auto">${items(v).map((it,k)=>`<button class="row" data-a="jump" data-v="${k}" style="min-height:48px"><span class="chk ${isDone(v,it)?'on':''}" style="width:24px;height:24px">${isDone(v,it)?I.check:''}</span><span class="grow sm">${esc(it.label)}</span></button>`).join('')}</div>`};
 // ---------- render ----------
 function render(){const c=cur();let h=V[c.s]();if(dir==='back')h=h.replace('class="scr"','class="scr back"');
@@ -357,7 +374,7 @@ function vpick(){}
 // ---------- saving between visits ----------
 const LS='olivia-proto-v1';let DB=null,DOC=null,lastSaved='',saveT=null,saving=false,loadedRemote=false;
 const snapState=()=>{const o={...S,date:S.date?S.date.toISOString():null,photo:S.photoId?'/_blob/'+S.photoId:null};return JSON.stringify({S:o,stack:stack.filter(x=>x.s!=='calendar'||true)})};
-function applyState(txt){try{const d=JSON.parse(txt);if(!d||!d.S)return false;Object.assign(S,d.S);S.date=d.S.date?new Date(d.S.date):null;if(Array.isArray(d.stack)&&d.stack.length&&d.stack.every(x=>V[x.s]))stack=d.stack;return true}catch(e){return false}}
+function applyState(txt){try{const d=JSON.parse(txt);if(!d||!d.S)return false;Object.assign(S,d.S);S.date=d.S.date?new Date(d.S.date):null;if(!S.vendors.some(v=>v.taskId==='dj'))S.vendors.push(...DJS());if(Array.isArray(d.stack)&&d.stack.length&&d.stack.every(x=>V[x.s]))stack=d.stack;return true}catch(e){return false}}
 function persist(){clearTimeout(saveT);saveT=setTimeout(flush,500)}
 async function flush(){const txt=snapState();if(txt===lastSaved)return;try{localStorage.setItem(LS,txt)}catch(e){}
  if(DOC&&loadedRemote&&!saving){saving=true;try{await DOC.set({state:txt,at:Date.now()});lastSaved=txt}catch(e){}saving=false;if(snapState()!==lastSaved)persist()}else if(!DOC)lastSaved=txt}
@@ -371,7 +388,7 @@ async function savePhoto(file){try{const img=await createImageBitmap(file),k=Mat
 
 // ---------- actions ----------
 const A={
- vqset:(e,d)=>{const v=S.vendors.find(x=>x.id===cur().v),a=vq(v);if(d.m){const L=a[d.k]||[];a[d.k]=L.includes(d.v)?L.filter(x=>x!==d.v):[...L,d.v]}else a[d.k]=a[d.k]===d.v?'':d.v;const cur2=a[d.k];e.target.closest('.chips').querySelectorAll('.chip').forEach(x=>{const on=Array.isArray(cur2)?cur2.includes(x.dataset.v):cur2===x.dataset.v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});persist()},
+ vqset:(e,d)=>{const v=S.vendors.find(x=>x.id===cur().v),a=vq(v);if(d.m){const L=a[d.k]||[];a[d.k]=L.includes(d.v)?L.filter(x=>x!==d.v):[...L,d.v]}else a[d.k]=a[d.k]===d.v?'':d.v;if(d.r){const L=$('.vq-list'),y=L?L.scrollTop:0;render();const L2=$('.vq-list');if(L2)L2.scrollTop=y;return}const cur2=a[d.k];e.target.closest('.chips').querySelectorAll('.chip').forEach(x=>{const on=Array.isArray(cur2)?cur2.includes(x.dataset.v):cur2===x.dataset.v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});persist()},
  cside:(e,d)=>{C.side=d.v;render()},
  csel:(e,d)=>{if(C.sel[d.v])delete C.sel[d.v];else C.sel[d.v]=1;render()},
  cadd:()=>{const ks=Object.keys(C.sel);ks.forEach(nm=>{const ph=CONTACTS.find(c=>c[0]===nm)[1];S.guests.unshift({id:'g'+Date.now()+nm,name:nm,phone:ph,partySize:1,partyLabel:'יחיד',side:C.side,priority:'must'})});sheet=null;render();toast(`${ks.length} מוזמנים נוספו ✓`)},
@@ -388,7 +405,7 @@ const A={
  multi:(e,d)=>{const a=S.closedAlready,o=d.v,none=T.know.q4Options[3];if(o===none)S.closedAlready=a.includes(o)?[]:[o];else{S.closedAlready=a.filter(x=>x!==none);S.closedAlready.includes(o)?S.closedAlready=S.closedAlready.filter(x=>x!==o):S.closedAlready.push(o)}render()},
  home:(e,d)=>{S.perm=0;if(d.v==='cal')S.events='פגישה באולם · יום ג׳ 18:00';reset('home')},
  tab:(e,d)=>reset(d.v),
- task:(e,d)=>{const t=d.v;if(t==='guests')go('guests');else if(t==='venue')go('vtask',{id:'venue'});else if(t==='photo')go(S.quiz.length===4||S.closed.photo?'vtask':'quiz',{id:'photo',n:0});else go('dj')},
+ task:(e,d)=>{const t=d.v;if(t==='guests')go('guests');else if(t==='venue')go('vtask',{id:'venue'});else if(t==='photo')go(S.quiz.length===4||S.closed.photo?'vtask':'quiz',{id:'photo',n:0});else go('vtask',{id:'dj'})},
  toggle:(e,d)=>{S.done[d.v]=!S.done[d.v];if(S.done[d.v])S.celebrate=d.v;render()},
  celeOk:()=>{S.celebrate=null;render()},
  addGuest:()=>{const n=$('#gn').value.trim(),p=$('#gp').value.trim();if(!n||!p){toast('צריך שם וטלפון');return}const size=G.party==='יחיד'?1:G.party==='זוג'?2:4;S.guests.unshift({id:'g'+Date.now(),name:n,phone:p,partySize:size,partyLabel:G.party==='עם ילדים'?'4 אנשים':G.party,side:G.side,priority:G.prio});sheet=null;render();toast('נוסף לרשימה ✓')},
@@ -398,7 +415,7 @@ const A={
  answerText:()=>{const x=$('#qa').value.trim();if(!x){toast('אפשר לכתוב בקצרה');return}save(x)},
  skip:()=>{const c=cur(),v=S.vendors.find(x=>x.id===c.v),its=items(v);let i=c.i??its.findIndex(x=>!isDone(v,x));let j=its.findIndex((x,k)=>k>i&&!isDone(v,x));if(j<0)j=its.findIndex((x,k)=>k!==i&&!isDone(v,x));if(j<0){toast('זו השאלה האחרונה שנשארה');return}c.i=j;dir='';render()},
  jump:(e,d)=>{cur().i=+d.v;sheet=null;render()},
- addVendor:()=>{const id=cur().id,n=$('#vn').value.trim(),p=+$('#vp').value;if(!n){toast('צריך שם');return}S.vendors.push(id==='venue'?{id:'x'+Date.now(),taskId:'venue',type:'venue',name:n,date:S.date||today,guests:300,pricePerPlate:p||0,price:(p||0)*300}:{id:'x'+Date.now(),taskId:'photo',type:'photographer',name:n,price:p||0,includes:''});sheet=null;render()},
+ addVendor:()=>{const id=cur().id,n=$('#vn').value.trim(),p=+$('#vp').value;if(!n){toast('צריך שם');return}S.vendors.push(id==='dj'?{id:'x'+Date.now(),taskId:'dj',type:'dj',name:n,price:p||0}:id==='venue'?{id:'x'+Date.now(),taskId:'venue',type:'venue',name:n,date:S.date||today,guests:300,pricePerPlate:p||0,price:(p||0)*300}:{id:'x'+Date.now(),taskId:'photo',type:'photographer',name:n,price:p||0,includes:''});sheet=null;render()},
  closeV:(e,d)=>{const id=cur().id,v=S.vendors.find(x=>x.id===d.v);S.closed[id]=d.v;S.done[id]=true;S.celebrate=id;const tot=v.price,dep=Math.round(tot*.17/100)*100,sec=Math.round(tot*.33/100)*100,m3=new Date(today.getFullYear(),today.getMonth()+3,15);
   S.payments[id]=[{label:'מקדמה',amount:dep,paid:true,date:today},{label:'תשלום שני',amount:sec,paid:false,date:m3},{label:'יתרה',amount:tot-dep-sec,paid:false,date:null}];
   if(id==='venue'&&v.date)S.date=new Date(v.date);sheet=null;stack.pop();render()},
