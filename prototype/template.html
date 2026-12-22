@@ -405,8 +405,9 @@ function render(){const c=cur();let h=V[c.s]();if(dir==='back')h=h.replace('clas
 function vpick(){}
 // ---------- saving between visits ----------
 const LS='olivia-proto-v1';let DB=null,DOC=null,lastSaved='',saveT=null,saving=false,loadedRemote=false;
-const snapState=()=>{const o={...S,date:S.date?S.date.toISOString():null,photo:S.photoId?'/_blob/'+S.photoId:null};return JSON.stringify({S:o,stack:stack.filter(x=>x.s!=='calendar'||true)})};
-function applyState(txt){try{const d=JSON.parse(txt);if(!d||!d.S)return false;Object.assign(S,d.S);S.date=d.S.date?new Date(d.S.date):null;if(!S.vendors.some(v=>v.taskId==='dj'))S.vendors.push(...DJS());if(!S.vendors.some(v=>v.id==='pd'))S.vendors.push(...PHX());if(!S.photoWant)S.photoWant=[];if(Array.isArray(d.stack)&&d.stack.length&&d.stack.every(x=>V[x.s]))stack=d.stack;return true}catch(e){return false}}
+const KEEP=['name','user','groom','guestsEst','place','closedAlready'];
+const snapState=()=>{const o={};KEEP.forEach(k=>o[k]=S[k]);o.date=S.date?S.date.toISOString():null;return JSON.stringify({S:o})};
+function applyState(txt){try{const d=JSON.parse(txt);if(!d||!d.S)return false;KEEP.forEach(k=>{if(d.S[k]!==undefined)S[k]=d.S[k]});S.date=d.S.date?new Date(d.S.date):null;if(S.name&&S.user)stack=[{s:'home'}];return true}catch(e){return false}}
 function persist(){clearTimeout(saveT);saveT=setTimeout(flush,500)}
 async function flush(){const txt=snapState();if(txt===lastSaved)return;try{localStorage.setItem(LS,txt)}catch(e){}
  if(DOC&&loadedRemote&&!saving){saving=true;try{await DOC.set({state:txt,at:Date.now()});lastSaved=txt}catch(e){}saving=false;if(snapState()!==lastSaved)persist()}else if(!DOC)lastSaved=txt}
