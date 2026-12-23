@@ -269,9 +269,9 @@ const PQ=t=>({
  attraction:[['name','שם האטרקציה','text','שם','',a=>'','שם'],['which','מה בדיוק מקבלים?','texts','למשל: מגנטים','כדאי לדעת כמה שעות וכמה תמונות',a=>'','מה מקבלים'],['venueok','האולם מאשר מקום וחשמל?','one',['כן','לא'],'לא כל אולם מאפשר',a=>a==='לא'?'כדאי לבדוק עם האולם לפני שסוגרים':'','האולם מאשר'],QDEP,QCAN]})[t]||[];
 const Qfor=v=>v.type==='dj'?DQ():v.taskId==='photo'?PQ(v.type):null;
 const estG=()=>({'עד 150':150,'150–300':250,'300–500':400,'יותר':550})[S.guestsEst]||300;
-function rebuildPay(id,v){const tot=v.price||0,P=S.payments[id];if(!tot){S.payments[id]=[];return}
- if(!P||!P.length){const dp=+(vq(v).deposit||0),d=dp||Math.round(tot*.17/100)*100,sec=Math.round((tot-d)*.4/100)*100;S.payments[id]=[{label:'מקדמה',amount:d,paid:!!dp,date:today},{label:'תשלום שני',amount:sec,paid:false,date:new Date(today.getFullYear(),today.getMonth()+3,15)},{label:'יתרה',amount:tot-d-sec,paid:false,date:null}];return}
- const d=P[0].amount,sec=P[1].paid?P[1].amount:Math.round((tot-d)*.4/100)*100;P[1].amount=sec;P[2].amount=tot-d-sec}
+function rebuildPay(id,v,depPaid){const tot=v.price||0,P=S.payments[id];if(!tot){S.payments[id]=[];return}
+ if(!P||!P.length){const dp=+(vq(v).deposit||0),d=Math.min(tot,dp||Math.round(tot*.15/100)*100);S.payments[id]=[{label:'מקדמה',amount:d,paid:!!depPaid,date:today},{label:'יתרה',amount:tot-d,paid:false,date:null}];return}
+ P[0].amount=Math.min(P[0].amount,tot);P[1].amount=tot-P[0].amount}
 const vfor=id=>id.startsWith('ph-')?S.vendors.filter(v=>v.taskId==='photo'&&v.type===id.slice(3)):S.vendors.filter(v=>v.taskId===id);
 const vqFilled=(v,k)=>{const x=k==='name'&&Qfor(v)?v.name:vq(v)[k];return Array.isArray(x)?x.length>0:!!x};
 const countDone=v=>Qfor(v)?Qfor(v).filter(q=>vqFilled(v,q[0])).length:v.type==='venue'?VQ.filter(q=>vqFilled(v,q[0])).length:items(v).filter(i=>isDone(v,i)).length;
@@ -478,11 +478,10 @@ async function savePhoto(file){try{const img=await createImageBitmap(file),k=Mat
 const A={
  bpay:(e,d)=>{const p=S.payments[d.id][+d.v];p.paid=true;render();toast('סומן כשולם ♡')},
  theme:(e,d)=>{S.theme=d.v;render()},
- setPrice:()=>{const id=cur().id,v=S.vendors.find(x=>x.id===S.closed[id]),p=+$('#cpp').value.replace(/\D/g,'');if(!p){toast('צריך מחיר');return}v.price=p;const dp=+(vq(v).deposit||0),sec=Math.round((p-dp)*.4/100)*100;
-  S.payments[id]=[{label:'מקדמה',amount:dp||Math.round(p*.17/100)*100,paid:!!dp,date:today},{label:'תשלום שני',amount:sec,paid:false,date:new Date(today.getFullYear(),today.getMonth()+3,15)}];S.payments[id].push({label:'יתרה',amount:p-S.payments[id][0].amount-sec,paid:false,date:null});render()},
+ setPrice:()=>{const id=cur().id,v=S.vendors.find(x=>x.id===S.closed[id]),p=+$('#cpp').value.replace(/\D/g,'');if(!p){toast('צריך מחיר');return}v.price=p;S.payments[id]=[];rebuildPay(id,v,false);render()},
  closedVenue:()=>{const num=x=>+$(x).value.replace(/\D/g,'')||0,n=$('#cvn').value.trim(),pp=num('#cvp'),g=num('#cvg')||estG(),dp=num('#cvd'),p=pp*g;if(!n){toast('צריך שם');return}
   const v={id:'x'+Date.now(),taskId:'venue',type:'venue',name:n,date:S.date||null,guests:g,pricePerPlate:pp,price:p};S.vendors.push(v);S.vq[v.id]={deposit:dp?String(dp):''};
-  S.closed.venue=v.id;S.done.venue=true;S.celebrate='venue';S.payments.venue=[];rebuildPay('venue',v);sheet=null;render()},
+  S.closed.venue=v.id;S.done.venue=true;S.celebrate='venue';S.payments.venue=[];rebuildPay('venue',v,!!dp);sheet=null;render()},
  notClosed:()=>{S.closedAlready=S.closedAlready.filter(x=>x!=='אולם');if(!S.closedAlready.length)S.closedAlready=[T.know.q4Options[3]];render()},
  nodate:()=>{S.noDate=!S.noDate;if(S.noDate)S.date=null;render()},
  unclose:()=>{const id=cur().id;delete S.closed[id];delete S.payments[id];delete S.scanned[id];S.done[id]=false;if(id.startsWith('ph-'))S.done.photo=false;sheet=null;render();toast('הסגירה בוטלה')},
@@ -517,8 +516,7 @@ const A={
  skip:()=>{const c=cur(),v=S.vendors.find(x=>x.id===c.v),its=items(v);let i=c.i??its.findIndex(x=>!isDone(v,x));let j=its.findIndex((x,k)=>k>i&&!isDone(v,x));if(j<0)j=its.findIndex((x,k)=>k!==i&&!isDone(v,x));if(j<0){toast('זו השאלה האחרונה שנשארה');return}c.i=j;dir='';render()},
  jump:(e,d)=>{cur().i=+d.v;sheet=null;render()},
  addVendor:()=>{const id=cur().id,n=$('#vn').value.trim(),p=+$('#vp').value;if(!n){toast('צריך שם');return}S.vendors.push(id==='photo'||id.startsWith('ph-')?{id:'x'+Date.now(),taskId:'photo',type:id==='photo'?S.addType:id.slice(3),name:n,price:p||0,includes:''}:id==='dj'?{id:'x'+Date.now(),taskId:'dj',type:'dj',name:n,price:p||0}:id==='venue'?{id:'x'+Date.now(),taskId:'venue',type:'venue',name:n,date:S.date||today,guests:300,pricePerPlate:p||0,price:(p||0)*300}:{id:'x'+Date.now(),taskId:'photo',type:'photographer',name:n,price:p||0,includes:''});sheet=null;render()},
- closeV:(e,d)=>{const id=cur().id,v=S.vendors.find(x=>x.id===d.v);if(v.type==='venue'){v.pricePerPlate=+vq(v).price||v.pricePerPlate;v.guests=Math.max(estG(),+vq(v).min||0);v.price=v.pricePerPlate*v.guests}S.closed[id]=d.v;S.done[id]=true;S.celebrate=id;if(id.startsWith('ph-')&&S.photoWant.every(t=>S.closed['ph-'+t])){S.done.photo=true;S.celebrate='photo'}const tot=v.price,dep=+(vq(v).deposit||0)||Math.round(tot*.17/100)*100,sec=Math.round(tot*.33/100)*100,m3=new Date(today.getFullYear(),today.getMonth()+3,15);
-  S.payments[id]=[{label:'מקדמה',amount:dep,paid:false,date:today},{label:'תשלום שני',amount:sec,paid:false,date:m3},{label:'יתרה',amount:tot-dep-sec,paid:false,date:null}];
+ closeV:(e,d)=>{const id=cur().id,v=S.vendors.find(x=>x.id===d.v);if(v.type==='venue'){v.pricePerPlate=+vq(v).price||v.pricePerPlate;v.guests=Math.max(estG(),+vq(v).min||0);v.price=v.pricePerPlate*v.guests}S.closed[id]=d.v;S.done[id]=true;S.celebrate=id;if(id.startsWith('ph-')&&S.photoWant.every(t=>S.closed['ph-'+t])){S.done.photo=true;S.celebrate='photo'}const tot=v.price,dep=+(vq(v).deposit||0)||Math.round(tot*.17/100)*100;S.payments[id]=[];rebuildPay(id,v,false);
   if(id==='venue'&&v.date){const had=!!S.date;S.date=new Date(v.date);S.noDate=false;if(!had)setTimeout(()=>toast('התאריך נקבע לפי האולם ♡'),400)}sheet=null;stack.pop();if(id.startsWith('ph-')){go('vtask',{id});return}render()},
  pay:(e,d)=>{const p=S.payments[cur().id][+d.v];p.paid=!p.paid;render()},
  scan:()=>{const id=cur().id;S.scanned[id]='busy';render();setTimeout(()=>{S.scanned[id]=true;render()},1600)},
