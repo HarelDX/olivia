@@ -501,3 +501,15 @@ document.addEventListener('change',e=>{const k=e.target.dataset.f,f=e.target.fil
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='gq'){S.gq=t.value;const pos=t.selectionStart;render();const n=$('#gq');if(n){n.focus();n.setSelectionRange(pos,pos)}}
  if(t.dataset.ev){const x=evS(cur().id);x[t.dataset.ev]=t.dataset.ev==='guests'?t.value.replace(/\D/g,''):t.value}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='oq')A.askTxt()});
+
+// ---------- Olivia's tips per stage ----------
+const STIPS=[
+ ['קודם כמה אורחים, אחר כך אולם: בלי מספר אי אפשר לקבל מחיר אמיתי.','צלמים ודי-ג׳ייז מבוקשים נסגרים הרבה זמן מראש, במיוחד בקיץ. כדאי להתחיל לבדוק עכשיו.','חמישי בקיץ הכי מבוקש. תאריך בחורף או באמצע השבוע יכול לחסוך הרבה.','לפני שסוגרים: כדאי לבקש הכל בכתב, גם מה שסוכם בטלפון.'],
+ ['שמלה בתפירה לוקחת כמה חודשים. כדאי להתחיל לחפש בתחילת השלב הזה.','ניסיון איפור ושיער כדאי לקבוע לאותו יום, ולהביא תמונות השראה.','לפני שסוגרים מעצב/ת, כדאי לבדוק מה האולם כבר כולל.','טבעות עם חריטה לוקחות זמן. כדאי להזמין לפחות חודשיים לפני.'],
+ ['תיק נישואין ברבנות פותחים לפחות 45 יום לפני החתונה.','הזמנות שולחים בערך חודשיים לפני.','ירח דבש: ככל שמזמינים מוקדם יותר, המחיר נוח יותר.','חינה ורווקות: כדאי לקבוע תאריך מוקדם, כדי שהחברות יוכלו לפנות את הזמן.'],
+ ['אישורי הגעה מתחילים כחודש לפני, עם תזכורת למי שלא ענה.','מדידה אחרונה כשבועיים לפני, עם הנעליים של החתונה.','שירים לחופה כדאי לשלוח לדי-ג׳יי מראש, לא ביום עצמו.','הסעות: כדאי לשאול את האורחים מי צריך, לפני שסוגרים כמות.'],
+ ['מספר מנות סופי מעבירים לאולם בתאריך שכתוב בחוזה.','את התשלומים של יום החתונה כדאי להכין מראש ולתת לאדם אחד שאת סומכת עליו.','לו״ז אחד לכל הספקים חוסך טלפונים ביום עצמו.','תיק חירום קטן מציל את הערב. כדאי להכין אותו שבוע לפני.'],
+ ['תאכלי משהו בבוקר ♡','תני למישהו אחר להחזיק את הטלפון.','תעצרי רגע אחד בערב ותסתכלי סביבך.'],
+ ['צלמים מתחייבים לזמן מסירה. כדאי לבדוק מה כתוב בחוזה.','שמלה או חליפה בהשכרה מחזירים בתאריך שסוכם.','הודעת תודה לאורחים כדאי לשלוח בשבועיים הראשונים.']];
+SH.stips=()=>{const i=curStage();return `<h2>${I.spark.replace('width="24" height="24"','width="20" height="20" style="vertical-align:-3px;color:var(--acc)"')} טיפים של אוליביה</h2><p class="sm mut" style="margin:-4px 0 8px">${esc(JR[i].title)}</p><div class="scrl" style="max-height:56vh">${STIPS[i].map(t=>`<div class="beige sm" style="margin-bottom:8px;text-align:right">🌿 ${esc(t)}</div>`).join('')}</div><button class="btn" data-a="closeSheet">תודה ♡</button>`};
+const _plan=V.plan;V.plan=()=>{const i=curStage();return _plan().replace('<div class="dots" aria-hidden="true">',`<button class="stipb" data-a="sheet" data-v="stips">🌿 ${esc(STIPS[i][0].length>44?STIPS[i][0].slice(0,42)+'…':STIPS[i][0])} <b>עוד טיפים</b></button><div class="dots" aria-hidden="true">`)};

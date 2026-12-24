@@ -88,3 +88,4 @@ textarea.inp{min-height:120px;padding:10px 14px;line-height:1.5;resize:none}
 .hsay .olb{width:36px;height:36px;background:var(--acc);color:#fff}.hsay .olb svg{width:20px;height:20px}
 .hsay>span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 0}.hdr h1{margin:0}
+.stipb{display:block;width:100%;border:0;background:var(--beige);color:#5A464C;border-radius:14px;padding:7px 12px;font:inherit;font-size:13px;text-align:right;margin:4px 0 0;min-height:40px;cursor:pointer}.stipb b{color:var(--acc);font-weight:700;white-space:nowrap}
