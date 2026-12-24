@@ -513,3 +513,46 @@ const STIPS=[
  ['צלמים מתחייבים לזמן מסירה. כדאי לבדוק מה כתוב בחוזה.','שמלה או חליפה בהשכרה מחזירים בתאריך שסוכם.','הודעת תודה לאורחים כדאי לשלוח בשבועיים הראשונים.']];
 SH.stips=()=>{const i=curStage();return `<h2>${I.spark.replace('width="24" height="24"','width="20" height="20" style="vertical-align:-3px;color:var(--acc)"')} טיפים של אוליביה</h2><p class="sm mut" style="margin:-4px 0 8px">${esc(JR[i].title)}</p><div class="scrl" style="max-height:56vh">${STIPS[i].map(t=>`<div class="beige sm" style="margin-bottom:8px;text-align:right">🌿 ${esc(t)}</div>`).join('')}</div><button class="btn" data-a="closeSheet">תודה ♡</button>`};
 const _plan=V.plan;V.plan=()=>{const i=curStage();return _plan().replace('<div class="dots" aria-hidden="true">',`<button class="stipb" data-a="sheet" data-v="stips">🌿 ${esc(STIPS[i][0].length>44?STIPS[i][0].slice(0,42)+'…':STIPS[i][0])} <b>עוד טיפים</b></button><div class="dots" aria-hidden="true">`)};
+
+// ---------- 5. when do brides usually close (calm, by wedding date) ----------
+const TYP={venue:12,photo:10,dj:9,dress:8,makeup:6,hair:6,design:5,producer:6,suit:4,rings:3,invites:3,bar:4,rabbi:4,transport:2,readyplace:3};
+const whenLine=id=>{const n=TYP[id.startsWith('ph-')?'photo':id];if(!n||S.closed[id])return '';const nm=id==='photo'?'צלם':catName(id);
+ if(!S.date)return `בדרך כלל סוגרים ${nm} כ-${n} חודשים לפני החתונה.`;const ml=(S.date-today)/(30.4*864e5);
+ return ml>n+1?`בדרך כלל סוגרים ${nm} כ-${n} חודשים לפני. יש לך זמן ♡`:ml>=n-1?`זה בדיוק הזמן לסגור ${nm} ♡`:`כדאי להתחיל לבדוק כבר השבוע ♡`};
+const whenHtml=id=>{const t=whenLine(id);return t?`<p class="whenl">${I.clock.replace('width="24" height="24"','width="15" height="15"')} ${esc(t)}</p>`:''};
+const _vt2=V.vtask;V.vtask=()=>{const id=cur().id,h=_vt2();if(S.closed[id])return h;const i=h.indexOf('</h1>');return i<0?h:h.slice(0,i+5)+whenHtml(id)+h.slice(i+5)};
+
+// ---------- 1. "I'm in the meeting": one question at a time ----------
+const meetQs=v=>[['price','מה המחיר?','num','₪','אפשר לעדכן אחרי מיקוח',a=>''],...Qfor(v).filter(q=>q[0]!=='name')];
+const missingQ=v=>meetQs(v).filter(q=>q[0]==='price'?!v.price:!vqFilled(v,q[0]));
+const _qs=V.qScreen;V.qScreen=(v,QS,h1,tt)=>{const h=_qs(v,QS,h1,tt);if(cur().s==='meet')return h;const m=missingQ(v).length,ap=S.appts.find(a=>a.vid===v.id&&new Date(a.date)>=new Date(today.toDateString()));
+ const bar=`<div class="meetbar"><button data-a="meetGo" data-v="${v.id}">${I.clock.replace('width="24" height="24"','width="18" height="18"')}<span><b>אני בפגישה</b><small>${m?`רק מה שעוד לא שאלת · ${m}`:'ענית על הכל ♡'}</small></span></button><button data-a="apptFor" data-v="${v.id}">${I.cal.replace(/width="\d+" height="\d+"/,'width="18" height="18"')}<span><b>${ap?'הפגישה':'קבעתי פגישה'}</b><small>${ap?fdate(new Date(ap.date))+(ap.time?' · '+ap.time:''):'אזכיר מה לשאול'}</small></span></button></div>`;
+ const i=h.indexOf('</h1>');return h.slice(0,i+5)+bar+h.slice(i+5)};
+A.meetGo=(e,d)=>{sheet=null;const v=S.vendors.find(x=>x.id===d.v);go('meet',{v:d.v,id:v.taskId,mq:missingQ(v).map(q=>q[0])})};
+V.meet=()=>{const v=S.vendors.find(x=>x.id===cur().v),mq=cur().mq||[],QS=meetQs(v).filter(q=>mq.includes(q[0]));
+ if(!QS.length)return `<div class="scr">${top(v.name)}<div class="fill" style="display:flex;flex-direction:column;justify-content:center"><div class="card center" style="padding:24px 18px"><div class="circle" style="width:84px;height:84px;margin:0 auto 12px;color:var(--acc)">${I.check}</div><h2 style="margin:0 0 6px">כבר שאלת הכל ♡</h2><p class="mut" style="margin:0">רק תיהני מהפגישה.</p></div></div><button class="btn" data-a="back">חזרה</button></div>`;
+ const left=missingQ(v).filter(q=>mq.includes(q[0])).length;
+ return _qs(v,QS,left?`נשאר לשאול ${left===1?'דבר אחד':left+' דברים'}`:'שאלת הכל ♡',v.name)};
+// ---------- 2. a meeting with a vendor → reminder of what's left to ask ----------
+A.apptFor=(e,d)=>{const ap=S.appts.find(a=>a.vid===d.v&&new Date(a.date)>=new Date(today.toDateString()));if(ap){cur().xid=ap.id;sheet='apptEdit';render();return}S._apv=d.v;sheet='appt';render();const v=S.vendors.find(x=>x.id===d.v);$('#an').value='פגישה עם '+v.name};
+const _shAppt=SH.appt;SH.appt=()=>{const h=_shAppt();return S._apv?h.replace('<button class="btn" data-a="addAppt">','<p class="xs mut" style="margin:-4px 0 10px">יום לפני אזכיר לך מה עוד לא שאלת ♡</p><button class="btn" data-a="addAppt">'):h};
+const _addAppt=A.addAppt;A.addAppt=(e,d)=>{const n0=S.appts.length;_addAppt(e,d);if(S.appts.length>n0&&S._apv)S.appts[S.appts.length-1].vid=S._apv;S._apv=null;render()};
+const _sheetB=A.sheet;A.sheet=(e,d)=>{if(d.v==='appt'&&!e?.__keep)S._apv=null;_sheetB(e,d)};
+const _apptEdit=SH.apptEdit;SH.apptEdit=()=>{const a=S.appts.find(x=>x.id===cur().xid);let h=_apptEdit();if(a&&a.vid){const v=S.vendors.find(x=>x.id===a.vid),m=v?missingQ(v):[];if(v)h=h.replace('<button class="btn sec" data-a="closeSheet">סגירה</button>',`${m.length?`<div class="beige sm" style="margin-bottom:10px">עוד לא שאלת:<br>${m.map(q=>'• '+esc(q[1])).join('<br>')}</div>`:''}<button class="btn" data-a="meetGo" data-v="${v.id}">אני בפגישה</button>`)}return h};
+const meetRem=()=>{const t0=new Date(today.toDateString());for(const a of S.appts.filter(a=>a.vid).sort((x,y)=>new Date(x.date)-new Date(y.date))){const d=new Date(a.date),dd=Math.round((d-t0)/864e5);if(dd<0||dd>2)continue;const v=S.vendors.find(x=>x.id===a.vid);if(!v)continue;const m=missingQ(v).length;return {v,dd,m,a}}return null};
+const _home=V.home;V.home=()=>{const h=_home(),r=meetRem();if(!r)return h;const when=r.dd===0?'היום':r.dd===1?'מחר':'בעוד יומיים';
+ const card=`<button class="hsay remc" data-a="meetGo" data-v="${r.v.id}"><span class="olb">${I.cal.replace(/width="\d+" height="\d+"/,'width="20" height="20"')}</span><span><b>${when} נפגשת עם ${esc(r.v.name)}.</b> ${r.m?`עוד ${r.m} שאלות. לחצי כשתגיעי ♡`:'כבר שאלת הכל ♡'}</span></button>`;
+ return h.replace(/<button class="hsay"[\s\S]*?<\/button>/,card)};
+
+
+// ---------- 4. "worth a look" before closing ----------
+const closeWarn=v=>{const a=vq(v),w=[];if(!Qfor(v))return w;
+ if(+a.deposit&&v.price&&+a.deposit>v.price/2)w.push('המקדמה היא יותר מחצי מהמחיר. אפשר לשאול אם אפשר לפרוס.');
+ if(a.who==='מישהו מהצוות')w.push('מי שיגיע ביום הוא מישהו מהצוות. כדאי שהשם שלו ייכתב בחוזה.');
+ if(a.backup==='לא')w.push('אין מחליף אם הוא לא יכול להגיע. כדאי לבקש שיכתבו בחוזה מה קורה במקרה כזה.');
+ if(/אי אפשר|אין ביטול/.test(a.cancel||''))w.push('אי אפשר לבטל. כדאי לבקש לפחות אפשרות לדחות תאריך.');
+ const m=missingQ(v).length;if(m)w.push(`עוד ${m} ${m===1?'שאלה':'שאלות'} בלי תשובה.`);return w};
+const _closeV=A.closeV;A.closeV=(e,d)=>{const v=S.vendors.find(x=>x.id===d.v),w=closeWarn(v);if(w.length&&S._closeOk!==d.v){S._cw={vid:d.v,w};sheet='beforeClose';render();return}S._closeOk=null;_closeV(e,d)};
+SH.beforeClose=()=>{const {vid,w}=S._cw,v=S.vendors.find(x=>x.id===vid);return `<h2>רגע לפני שסוגרים ♡</h2><p class="sm mut" style="margin:-4px 0 8px">${esc(v.name)} · כמה דברים ששווה לבדוק:</p>${w.map(x=>`<div class="beige sm" style="margin-bottom:8px">🌿 ${esc(x)}</div>`).join('')}<button class="btn" data-a="closeAnyway">הכל בסדר, סוגרים ♡</button><button class="lnk" data-a="closeCheck">לחזור לבדוק</button>`};
+A.closeAnyway=(e)=>{const vid=S._cw.vid;S._closeOk=vid;sheet=null;A.closeV(e,{v:vid})};
+A.closeCheck=()=>{const vid=S._cw.vid;sheet=null;go('vendor',{v:vid,id:cur().id})};
