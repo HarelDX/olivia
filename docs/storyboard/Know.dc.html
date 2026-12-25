@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>בואי נכיר</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6B5545}a:hover{color:#4A3A2F}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F1EB; font-family: Assistant, sans-serif; color: #3D342E; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px; padding: 52px 20px 16px; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 15px; font-weight: 700; color: #6B5545">בואי נכיר</span><span style="font-size: 14px; color: #75685F">{{stepLabel}}</span></div>
+<div style="height: 6px; background: #E4DACE; border-radius: 3px; display: flex"><div style="width: {{pct}}; height: 6px; background: #7D6553; border-radius: 3px"></div></div>
+<sc-if value="{{s0}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-direction: column; gap: 22px; padding-top: 28px"><div style="display: flex; gap: 12px; align-items: flex-start"><div style="width: 44px; height: 44px; border-radius: 22px; background: #E9DFD3; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7D6553" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></div><h1 style="margin: 0; font-size: 26px; line-height: 1.3; font-weight: 700; padding-top: 4px">איך קוראים לחתן המאושר?</h1></div><label for="groom" style="position: absolute; width: 1px; height: 1px; overflow: hidden">שם החתן</label><input id="groom" placeholder="השם שלו" style="font: inherit; font-size: 18px; padding: 16px 18px; border: 1px solid #DDD2C6; border-radius: 16px; background: #FFFFFF; color: #3D342E"></div></sc-if>
+<sc-if value="{{s1}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 22px; padding-top: 28px"><div style="display: flex; gap: 12px; align-items: flex-start"><div style="width: 44px; height: 44px; border-radius: 22px; background: #E9DFD3; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7D6553" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></div><h1 style="margin: 0; font-size: 26px; line-height: 1.3; font-weight: 700; padding-top: 4px">כמה אורחים את מדמיינת בערך?</h1></div><div style="display: flex; flex-direction: column; gap: 10px"><button style="font: inherit; font-size: 17px; text-align: right; padding: 16px 18px; border-radius: 16px; border: 1px solid #DDD2C6; background: #FFFFFF; color: #3D342E">עד 150</button><button style="font: inherit; font-size: 17px; text-align: right; padding: 16px 18px; border-radius: 16px; border: 1.5px solid #7D6553; background: #E9DFD3; color: #3D342E; font-weight: 700">150–300</button><button style="font: inherit; font-size: 17px; text-align: right; padding: 16px 18px; border-radius: 16px; border: 1px solid #DDD2C6; background: #FFFFFF; color: #3D342E">300–500</button><button style="font: inherit; font-size: 17px; text-align: right; padding: 16px 18px; border-radius: 16px; border: 1px solid #DDD2C6; background: #FFFFFF; color: #3D342E">יותר</button></div></div></sc-if>
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 22px; padding-top: 28px"><div style="display: flex; gap: 12px; align-items: flex-start"><div style="width: 44px; height: 44px; border-radius: 22px; background: #E9DFD3; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7D6553" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></div><h1 style="margin: 0; font-size: 26px; line-height: 1.3; font-weight: 700; padding-top: 4px">איך את רואה את החתונה שלך?</h1></div><div style="display: flex; flex-direction: column; gap: 10px"><button style="font: inherit; font-size: 17px; text-align: right; padding: 16px 18px; border-radius: 16px; border: 1px solid #DDD2C6; background: #FFFFFF; color: #3D342E">אולם</button><button style="font: inherit; font-size: 17px; text-align: right; padding: 16px 18px; border-radius: 16px; border: 1.5px solid #7D6553; background: #E9DFD3; color: #3D342E; font-weight: 700">גן אירועים</button><button style="font: inherit; font-size: 17px; text-align: right; padding: 16px 18px; border-radius: 16px; border: 1px solid #DDD2C6; background: #FFFFFF; color: #3D342E">חתונת חוץ</button><button style="font: inherit; font-size: 17px; text-align: right; padding: 16px 18px; border-radius: 16px; border: 1px solid #DDD2C6; background: #FFFFFF; color: #3D342E">קטנה ואינטימית</button></div></div></sc-if>
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 22px; padding-top: 28px"><div style="display: flex; gap: 12px; align-items: flex-start"><div style="width: 44px; height: 44px; border-radius: 22px; background: #E9DFD3; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7D6553" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></div><h1 style="margin: 0; font-size: 26px; line-height: 1.3; font-weight: 700; padding-top: 4px">כבר סגרתן משהו?</h1></div><div style="display: flex; flex-direction: column; gap: 10px"><button style="font: inherit; font-size: 17px; text-align: right; padding: 16px 18px; border-radius: 16px; border: 1px solid #DDD2C6; background: #FFFFFF; color: #3D342E">אולם</button><button style="font: inherit; font-size: 17px; text-align: right; padding: 16px 18px; border-radius: 16px; border: 1px solid #DDD2C6; background: #FFFFFF; color: #3D342E">צלם</button><button style="font: inherit; font-size: 17px; text-align: right; padding: 16px 18px; border-radius: 16px; border: 1px solid #DDD2C6; background: #FFFFFF; color: #3D342E">שמלה</button><button style="font: inherit; font-size: 17px; text-align: right; padding: 16px 18px; border-radius: 16px; border: 1.5px solid #7D6553; background: #E9DFD3; color: #3D342E; font-weight: 700">עוד כלום, ובשביל זה אני כאן</button></div></div></sc-if>
+<div style="flex-grow: 1"></div>
+<sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}"><button onClick="{{next}}" style="width: 100%; font: inherit; font-size: 18px; font-weight: 700; padding: 17px; border: none; border-radius: 18px; background: #7D6553; color: #FFFFFF">המשך</button></sc-if>
+<sc-if value="{{last}}" hint-placeholder-val="{{ false }}"><a href="KnowDone.dc.html" style="display: block; text-align: center; background: #7D6553; color: #FFFFFF; text-decoration: none; font-size: 18px; font-weight: 700; padding: 17px; border-radius: 18px">המשך</a></sc-if>
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}"><button onClick="{{back}}" style="width: 100%; font: inherit; font-size: 16px; font-weight: 600; padding: 10px; border: none; background: transparent; color: #6B5545">חזרה</button></sc-if>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { step: 0 }; }
+renderVals() {
+const s = this.state.step;
+return {
+s0: s === 0, s1: s === 1, s2: s === 2, s3: s === 3,
+stepLabel: 'שאלה ' + (s + 1) + ' מתוך 4',
+pct: ((s + 1) * 25) + '%',
+notLast: s < 3, last: s === 3, canBack: s > 0,
+next: () => this.setState({ step: Math.min(3, s + 1) }),
+back: () => this.setState({ step: Math.max(0, s - 1) })
+};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>צ'קליסט אולם</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6B5545}a:hover{color:#4A3A2F}
+</style>
+</helmet>
+<div dir="rtl" style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F1EB; font-family: Assistant, sans-serif; color: #3D342E; display: flex; flex-direction: column; overflow: hidden">
+<div style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px; padding: 52px 20px 16px; overflow-y: auto">
+<a href="Tasks.dc.html" style="font-size: 15px; font-weight: 600; text-decoration: none; margin-top: -18px">→ למשימות</a><div style="background: #EFE7DD; border-radius: 22px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 14px; color: #75685F">הדרך לחתונה שלך</span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#8C7461" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></div>
+<h1 style="margin: 0; font-size: 26px; font-weight: 700; color: #4A3A2F">בוחרים את המקום שלנו</h1>
+<span style="font-size: 14px; color: #6B5545">כל מה שחשוב לבדוק לפני שאומרים כן לאולם</span>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #6B5545; padding-top: 4px"><span>{{doneLabel}}</span><span style="font-weight: 700">{{pct}}</span></div><div style="height: 6px; background: #E0D4C7; border-radius: 3px; display: flex"><div style="width: {{pct}}; height: 6px; background: #8C7461; border-radius: 3px"></div></div>
+</div><nav aria-label="חלקי המשימה" style="display: flex; gap: 2px; background: #EFE7DD; border-radius: 18px; padding: 4px"><a href="VenueList.dc.html" aria-current="false" style="flex: 1 1 0; min-width: 0; background: transparent; border-radius: 14px; padding: 8px 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #6B5545; font-size: 13px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#6B5545" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V8l7-4 7 4v13"></path><path d="M9 21v-6h6v6"></path></svg>האולמות</a><a href="VenueChecklist.dc.html" aria-current="page" style="flex: 1 1 0; min-width: 0; background: #FFFFFF; box-shadow: 0 1px 3px rgba(61,52,46,0.12); border-radius: 14px; padding: 8px 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #3D342E; font-size: 13px; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#3D342E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10"></path><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"></path></svg>צ'קליסט</a><a href="VenueCompare.dc.html" aria-current="false" style="flex: 1 1 0; min-width: 0; background: transparent; border-radius: 14px; padding: 8px 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #6B5545; font-size: 13px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#6B5545" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M16 11v4"></path></svg>השוואה</a><a href="VenueBudget.dc.html" aria-current="false" style="flex: 1 1 0; min-width: 0; background: transparent; border-radius: 14px; padding: 8px 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #6B5545; font-size: 13px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#6B5545" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M14.5 9.2c-.5-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.4 5 4.1 0 1.1-1.1 1.9-2.5 1.9-1 0-2-.4-2.5-1.2M12 6.5v1.5M12 16v1.5"></path></svg>תקציב</a><a href="VenueContract.dc.html" aria-current="false" style="flex: 1 1 0; min-width: 0; background: transparent; border-radius: 14px; padding: 8px 0; min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; text-decoration: none; color: #6B5545; font-size: 13px; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#6B5545" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 12h7M9 16h5"></path></svg>חוזה</a></nav>
+<div style="display: flex; gap: 8px; align-items: center">
+<span style="font-size: 14px; color: #6B5545; font-weight: 600">לכל אולם צ'קליסט משלו:</span>
+<sc-for list="{{venues}}" as="v" hint-placeholder-count="2"><button onClick="{{v.pick}}" aria-pressed="{{v.on}}" style="{{v.style}}">{{v.name}}</button></sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="8">
+<div style="background: #FFFFFF; border-radius: 18px; overflow: hidden">
+<button onClick="{{c.toggle}}" aria-expanded="{{c.open}}" style="width: 100%; font: inherit; color: #3D342E; border: none; background: transparent; padding: 10px 14px; display: flex; align-items: center; gap: 12px; text-align: right; min-height: 56px">
+<span style="width: 38px; height: 38px; border-radius: 12px; background: #EFE7DD; flex-shrink: 0; display: flex; align-items: center; justify-content: center"><sc-if value="{{c.is_list}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7D6553" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V8l7-4 7 4v13M9 21v-6h6v6"></path></svg></sc-if><sc-if value="{{c.is_check}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7D6553" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17"></path></svg></sc-if><sc-if value="{{c.is_cmp}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7D6553" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6zM9 7h6M9 11h1M12 11h1M9 15h1M12 15h1"></path></svg></sc-if><sc-if value="{{c.is_doc}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#7D6553" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"></path></svg></sc-if></span>
+<span style="flex-grow: 1; display: flex; flex-direction: column"><span style="font-size: 16px; font-weight: 700">{{c.name}}</span><span style="font-size: 13px; color: #75685F">{{c.count}}</span></span>
+<span aria-hidden="true" style="font-size: 16px; color: #6B5545">{{c.chev}}</span>
+</button>
+<sc-if value="{{c.open}}" hint-placeholder-val="{{ false }}">
+<div style="border-top: 1px solid #EFE7DD; padding: 4px 14px 10px; display: flex; flex-direction: column">
+<sc-for list="{{c.items}}" as="it" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; padding: 6px 0">
+<div style="display: flex; align-items: center; gap: 10px">
+<button onClick="{{it.toggle}}" aria-pressed="{{it.done}}" aria-label="{{it.t}}" style="{{it.boxStyle}}">{{it.mark}}</button>
+<button onClick="{{it.info}}" aria-expanded="{{it.showTip}}" style="flex-grow: 1; font: inherit; color: #3D342E; border: none; background: transparent; padding: 4px 0; text-align: right; display: flex; flex-direction: column; gap: 1px; min-height: 40px; justify-content: center"><span style="font-size: 15px">{{it.t}}</span><sc-if value="{{it.hasAns}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 700; color: #7D6553">{{it.ansLabel}}</span></sc-if><sc-if value="{{it.noAns}}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #75685F">לחצי לעדכן תשובה</span></sc-if></button>
+<button onClick="{{it.info}}" aria-label="למה זה חשוב" style="width: 32px; height: 32px; border-radius: 16px; border: 1px solid #DDD2C6; background: #FFFFFF; color: #6B5545; font: inherit; font-size: 14px; font-weight: 700; flex-shrink: 0">i</button>
+</div>
+<sc-if value="{{it.showTip}}" hint-placeholder-val="{{ false }}">
+<div style="margin: 6px 40px 2px 0; background: #F6F1EB; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; line-height: 1.45; color: #4A3A2F">💡 {{it.tip}}</span>
+<sc-if value="{{it.isYn}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px"><sc-if value="{{it.hasQ}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; font-weight: 700">{{it.l}}</span></sc-if>
+<div style="display: flex; gap: 8px"><button onClick="{{it.yes}}" aria-pressed="{{it.isYes}}" style="{{it.yesStyle}}">כן</button><button onClick="{{it.no}}" aria-pressed="{{it.isNo}}" style="{{it.noStyle}}">לא</button><button onClick="{{it.chk}}" aria-pressed="{{it.isChk}}" style="{{it.chkStyle}}">לבדוק</button></div></div>
+</sc-if>
+<sc-if value="{{it.isNum}}" hint-placeholder-val="{{ false }}">
+<label style="display: flex; align-items: center; gap: 8px; font-size: 14px"><input type="number" inputmode="numeric" value="{{it.val}}" onChange="{{it.setVal}}" aria-label="{{it.t}}" placeholder="0" style="width: 110px; font: inherit; font-size: 16px; font-weight: 700; padding: 8px 10px; border: 1px solid #DDD2C6; border-radius: 10px; background: #FFFFFF; color: #3D342E"><span style="color: #6B5545">{{it.l}}</span></label>
+</sc-if>
+<input value="{{it.note}}" onChange="{{it.setNote}}" aria-label="הערה" placeholder="{{it.notePh}}" style="font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid #DDD2C6; border-radius: 10px; background: #FFFFFF; color: #3D342E">
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<nav style="display: flex; justify-content: space-around; padding: 8px 8px 22px; border-top: 1px solid #E4DACE; background: #F6F1EB"><a href="Home.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px; min-height: 48px; justify-content: center; text-decoration: none; color: #75685F; font-size: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#75685F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"></path></svg>בית</a><a href="Tasks.dc.html" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px; min-height: 48px; justify-content: center; text-decoration: none; color: #3D342E; font-size: 14px; font-weight: 700"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#3D342E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg>תכנון</a><a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px; min-height: 48px; justify-content: center; text-decoration: none; color: #75685F; font-size: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#75685F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>חנות</a><a href="#" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px; min-height: 48px; justify-content: center; text-decoration: none; color: #75685F; font-size: 14px; font-weight: 600"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#75685F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path></svg>אישי</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const CATS = [{"name": "פרטי האולם", "icon": "list", "items": [{"t": "תאריך פנוי וקיבולת", "tip": "שאלי אם התאריך באמת פנוי, וכמה אורחים נכנסים בנוחות.", "k": "yn", "l": "התאריך פנוי?"}, {"t": "מינימום התחייבות", "tip": "כמה מנות חייבים לשלם גם אם מגיעים פחות.", "k": "num", "l": "מנות"}, {"t": "רישיון עסק וביטוח", "tip": "מקום בלי רישיון וביטוח יכול לסגור לך את האירוע.", "k": "yn", "l": ""}, {"t": "אירועים במקביל", "tip": "עוד אירוע באותו ערב משפיע על השירות, החניה והרעש.", "k": "yn", "l": "יש עוד אירוע?"}]}, {"name": "מחירים ותוספות", "icon": "cmp", "items": [{"t": "מחיר מנה כולל מע\"מ", "tip": "הרבה הצעות כתובות בלי מע\"מ, וזה 18% נוספים.", "k": "num", "l": "₪ למנה"}, {"t": "מחיר ילדים וספקים", "tip": "כמה עולה מנת ילד, ומנה לצלם ולדי-ג'יי.", "k": "num", "l": "₪ למנת ילד"}, {"t": "הגברה, תאורה, עיצוב ובר", "tip": "מה כלול במחיר ומה עולה בנפרד.", "k": "text", "l": ""}, {"t": "עלויות נוספות וטיפים", "tip": "שעה נוספת, שירות, טיפים לצוות.", "k": "num", "l": "₪"}]}, {"name": "אוכל ואלכוהול", "icon": "doc", "items": [{"t": "תפריט וטעימות", "tip": "מתי עושים טעימות, וכמה אנשים מוזמנים אליהן.", "k": "text", "l": ""}, {"t": "כשרות ומנות מיוחדות", "tip": "איזו תעודת כשרות, ומנות טבעוניות או ללא גלוטן.", "k": "text", "l": ""}, {"t": "אלכוהול כלול", "tip": "מה כלול בבר ועד איזו שעה.", "k": "yn", "l": ""}, {"t": "הבאת אלכוהול עצמאית", "tip": "מותר להביא, ויש דמי פתיחת בקבוק?", "k": "yn", "l": "מותר?"}]}, {"name": "עיצוב וחופה", "icon": "check", "items": [{"t": "עיצוב בסיסי", "tip": "מה מקבלים בלי תוספת: מפות, פרחים, תאורה.", "k": "text", "l": ""}, {"t": "מיקום החופה", "tip": "איפה עומדת החופה ואיך היא נראית בערב.", "k": "text", "l": ""}, {"t": "חלופה למזג אוויר", "tip": "מה קורה אם יורד גשם או חם מאוד.", "k": "yn", "l": "יש חלופה?"}, {"t": "מעצב חיצוני", "tip": "מותר להביא מעצב משלכם?", "k": "yn", "l": "מותר?"}]}, {"name": "אורחים ורזרבות", "icon": "list", "items": [{"t": "התחייבות סופית", "tip": "עד מתי מוסרים מספר מנות סופי.", "k": "text", "l": ""}, {"t": "כמות רזרבות ואופן חיוב", "tip": "כמה מנות רזרבה יש, ומשלמים עליהן רק אם נפתחו?", "k": "num", "l": "מנות רזרבה"}, {"t": "אישור פתיחת רזרבות", "tip": "מי מאשר לפתוח רזרבה ביום עצמו.", "k": "text", "l": ""}, {"t": "סידורי הושבה ואישורי הגעה", "tip": "האולם עוזר בהושבה, ואיך מעבירים לו את הרשימה.", "k": "yn", "l": "עוזרים בהושבה?"}]}, {"name": "שירותים ונוחות", "icon": "list", "items": [{"t": "חניה ונגישות", "tip": "חניה לאורחים ונגישות לכיסא גלגלים.", "k": "yn", "l": "יש חניה ונגישות?"}, {"t": "חדר חתן וכלה", "tip": "חדר פרטי להתארגנות ולמנוחה.", "k": "yn", "l": "יש חדר?"}, {"t": "מנהל אירוע ומארחות", "tip": "מי מלווה אתכם ביום עצמו.", "k": "text", "l": ""}, {"t": "שעת סיום", "tip": "עד מתי האירוע וכמה עולה שעה נוספת.", "k": "text", "l": "למשל 01:00"}, {"t": "ספקים חיצוניים", "tip": "מותר להביא צלם ודי-ג'יי משלכם?", "k": "yn", "l": "מותר?"}]}, {"name": "ביטחון ומצבי חירום", "icon": "check", "items": [{"t": "מרחב מוגן וקיבולת", "tip": "כמה אנשים נכנסים למרחב המוגן.", "k": "num", "l": "אנשים"}, {"t": "מדיניות מצב ביטחוני", "tip": "מה קורה לאירוע ולכסף במצב חירום.", "k": "text", "l": ""}, {"t": "אפשרות דחייה", "tip": "אפשר לדחות בלי קנס, ועד מתי?", "k": "yn", "l": "אפשר לדחות?"}]}, {"name": "חוזה ותשלומים", "icon": "doc", "items": [{"t": "מקדמה ומועדי תשלום", "tip": "כמה משלמים ומתי. אוליביה תכניס את זה ליומן.", "k": "num", "l": "₪ מקדמה"}, {"t": "ביטול ושינוי תאריך", "tip": "כמה מהמקדמה חוזר אם מבטלים או משנים.", "k": "text", "l": ""}, {"t": "התייקרויות", "tip": "האם המחיר יכול לעלות עד החתונה.", "k": "yn", "l": "המחיר יכול לעלות?"}, {"t": "הבטחות כתובות בחוזה", "tip": "כל מה שהבטיחו בעל פה צריך להיות כתוב.", "k": "yn", "l": "הכל כתוב?"}]}];
+const ICONS = {"list":"M5 21V8l7-4 7 4v13M9 21v-6h6v6","check":"M10 6h10M10 12h10M10 18h10M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17","cmp":"M6 3h12v18H6zM9 7h6M9 11h1M12 11h1M9 15h1M12 15h1","doc":"M6 3h9l4 4v14H6zM9 12h7M9 16h5"};
+const VENUES = ["אולם א'", "גן ב'"];
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { venue: 0, open: 0, tip: "1-0", ans: { 0: { "0-0": "כן", "0-1": "250", "1-0": "350", "1-1": "180" }, 1: { "1-0": "390" } }, notes: { 0: { "1-0": "בלי בר, בר מורחב בתוספת" }, 1: {} }, done: {} }; }
+renderVals() {
+const st = this.state, v = st.venue, done = st.done[v] || {};
+let total = 0, n = 0;
+const cats = CATS.map((c, ci) => {
+let cn = 0;
+const items = c.items.map((it, ii) => {
+const k = ci + "-" + ii, a0 = (st.ans[v] || {})[k] || "", d = done[k] === undefined ? (a0 !== "" && a0 !== "לבדוק") : !!done[k];
+total++; if (d) { n++; cn++; }
+const ans = (st.ans[v] || {})[k] || "", note = (st.notes[v] || {})[k] || "";
+const setA = (val) => { const all = Object.assign({}, st.ans); const mm = Object.assign({}, all[v] || {}); mm[k] = val; all[v] = mm; this.setState({ ans: all }); };
+const pill = (on) => "flex: 1 1 0; font: inherit; font-size: 15px; font-weight: 700; min-height: 44px; border-radius: 12px; " + (on ? "border: none; background: #7D6553; color: #FFFFFF;" : "border: 1px solid #DDD2C6; background: #FFFFFF; color: #3D342E;");
+const ansLabel = ans === "" ? "" : (it.k === "num" ? Number(ans).toLocaleString("he-IL") + " " + it.l : ans) + (note ? " · " + note : "");
+return { t: it.t, tip: it.tip, l: it.l, hasQ: it.l !== "", done: d ? "true" : "false", mark: d ? "✓" : "",
+boxStyle: "width: 30px; height: 30px; border-radius: 15px; flex-shrink: 0; font: inherit; font-size: 15px; font-weight: 700; color: #FFFFFF; " + (d ? "border: none; background: #7D6553;" : "border: 1.8px solid #A8968A; background: #FFFFFF;"),
+showTip: st.tip === k, hasAns: ans !== "" || note !== "", noAns: ans === "" && note === "", ansLabel: ansLabel || note,
+isYn: it.k === "yn", isNum: it.k === "num", val: ans, note, notePh: it.k === "text" ? (it.l || "מה ענו לך?") : "הערה (לא חובה)",
+isYes: ans === "כן" ? "true" : "false", isNo: ans === "לא" ? "true" : "false", isChk: ans === "לבדוק" ? "true" : "false",
+yesStyle: pill(ans === "כן"), noStyle: pill(ans === "לא"), chkStyle: pill(ans === "לבדוק"),
+yes: () => setA("כן"), no: () => setA("לא"), chk: () => setA("לבדוק"),
+setVal: (e) => setA(e && e.target ? e.target.value : ""),
+setNote: (e) => { const val = e && e.target ? e.target.value : ""; const all = Object.assign({}, st.notes); const mm = Object.assign({}, all[v] || {}); mm[k] = val; all[v] = mm; this.setState({ notes: all }); },
+toggle: () => { const all = Object.assign({}, st.done); const mm = Object.assign({}, all[v] || {}); mm[k] = !d; all[v] = mm; this.setState({ done: all }); },
+info: () => this.setState({ tip: st.tip === k ? null : k }) };
+});
+const isOpen = st.open === ci;
+const ic = ICONS[c.icon] || "";
+return { name: c.name, items, open: isOpen, chev: isOpen ? "▴" : "▾", count: cn + " מתוך " + items.length + " נבדקו",
+is_list: c.icon === "list", is_check: c.icon === "check", is_cmp: c.icon === "cmp", is_doc: c.icon === "doc",
+toggle: () => this.setState({ open: isOpen ? -1 : ci, tip: null }) };
+});
+return { cats, doneLabel: n + " מתוך " + total + " נבדקו", pct: Math.round(n * 100 / total) + "%",
+venues: VENUES.map((name, i) => ({ name, on: i === v ? "true" : "false",
+style: "font: inherit; font-size: 14px; padding: 8px 14px; min-height: 40px; border-radius: 20px; " + (i === v ? "border: 1.5px solid #7D6553; background: #E9DFD3; color: #3D342E; font-weight: 700;" : "border: 1px solid #DDD2C6; background: #FFFFFF; color: #3D342E;"),
+pick: () => this.setState({ venue: i, tip: null }) })) };
+}
+}
+</script>
+</body>
+</html>
