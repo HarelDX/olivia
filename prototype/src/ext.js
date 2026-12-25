@@ -618,3 +618,16 @@ const tipLine=id=>{const L=VTIPS[tipKey(id)][tipPhase(id)];return `<button class
 A.vtips=(e,d)=>{S._vt=d.v;sheet='vtips';render()};
 SH.vtips=()=>{const id=S._vt,ph=tipPhase(id),L=VTIPS[tipKey(id)][ph];return `<h2>${I.spark.replace('width="24" height="24"','width="20" height="20" style="vertical-align:-3px;color:var(--acc)"')} הסוד של אוליביה</h2><p class="sm mut" style="margin:-4px 0 8px">${esc(id==='photo'?'צילום':catName(id))} · ${PHN[ph]}</p>${L.map(t=>`<div class="beige sm" style="margin-bottom:8px;text-align:right">🌿 ${esc(t)}</div>`).join('')}<button class="btn" data-a="closeSheet">תודה ♡</button>`};
 const _vt3=V.vtask;V.vtask=()=>{const id=cur().id,h=_vt3();if(S.closed[id]){const i=h.lastIndexOf('<div style="margin-top:12px">');return i<0?h:h.slice(0,i)+tipLine(id)+h.slice(i)}const w=h.indexOf('class="whenl"'),i=w>0?h.indexOf('</p>',w)+4:h.indexOf('</h1>')+5;return h.slice(0,i)+tipLine(id)+h.slice(i)};
+
+// ---------- "start here": guests first ----------
+const startFirst=()=>!S.done.guests;
+const _home3=V.home;V.home=()=>{let h=_home3();if(!startFirst())return h;
+ h=h.replace(/<button class="htask" data-a="task" data-v="guests">/,'<button class="htask starthere" data-a="go" data-v="startHere"><span class="sh-pin">מתחילים מפה ↓</span>');return h.replace(/(<button class="hsay"[^>]*>[\s\S]*?<\/b>)[\s\S]*?(<\/span><\/button>)/,'$1 קודם רשימת מוזמנים. אחריה כל השאר מסתדר ♡$2')};
+V.startHere=()=>`<div class="scr">${top('')}<div class="fill" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
+<div class="circle" style="width:110px;height:110px;margin:0 auto 14px;color:var(--acc)">${I.users.replace('width="24" height="24"','width="54" height="54"')}</div>
+<div class="eyebrow">מתחילים מפה ♡</div>
+<h1 style="font-size:26px;line-height:1.3;margin:6px 0 10px">לא מתחילים כלום לפני שיש לכם רשימת מוזמנים!</h1>
+<p class="mut" style="margin:0 8px 14px">כמה אורחים יהיו קובע כמעט הכול: איזה אולם מתאים, כמה זה יעלה, וכמה הזמנות צריך.</p>
+<div class="beige sm" style="margin:0 6px">🌿 לא צריך רשימה מושלמת. מתחילים ממי שבטוח מגיע ♡</div></div>
+<button class="btn" data-a="go" data-v="guests">בואי נתחיל ברשימה</button></div>`;
+const _plan2=V.plan;V.plan=()=>{const h=_plan2();return startFirst()&&curStage()===0?h.replace('data-a="task" data-v="guests"','data-a="task" data-v="guests" data-start="1"').replace(/(data-start="1"[^>]*>)/,'$1<span class="sh-pin path">מתחילים מפה</span>'):h};

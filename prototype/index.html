@@ -293,6 +293,19 @@ textarea.inp{min-height:120px;padding:10px 14px;line-height:1.5;resize:none}
 .fuline{display:flex;gap:8px;align-items:center;width:100%;border:0;background:var(--beige);border-radius:14px;padding:8px 12px;margin-top:8px;font:inherit;font-size:13px;text-align:right;color:#5A464C;cursor:pointer;min-height:44px}.fuline svg{flex:none;color:var(--acc)}.fuline span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .vtip{display:flex;align-items:center;gap:8px;width:100%;border:0;background:var(--beige);border-radius:14px;padding:7px 12px;margin:2px 0 8px;font:inherit;font-size:13px;text-align:right;color:#5A464C;cursor:pointer;min-height:44px}.vtip span{flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.vtip b{color:var(--acc)}.vtip em{font-style:normal;font-weight:700;color:var(--acc);white-space:nowrap}
 .scr .vtip+.fuline,.fuline+.vtip{margin-top:6px}
+/* bottom buttons look tappable */
+.tabs{border-top:0;border-radius:24px 24px 0 0;box-shadow:0 -6px 20px rgba(122,60,80,.10);padding:6px 4px 4px}
+.tab{color:#6E5A60;gap:3px;font-size:12.5px;transition:transform .12s}
+.tab svg{box-sizing:content-box;padding:5px 16px;border-radius:999px;background:var(--beige);color:var(--acc);width:22px;height:22px}
+.tab.on{color:var(--acc)}.tab.on svg{background:var(--acc);color:#fff;box-shadow:0 4px 10px rgba(168,68,106,.28)}
+.tab:active{transform:scale(.94)}
+/* start here */
+.htask.starthere{position:relative;box-shadow:0 0 0 2px var(--acc) inset}
+.sh-pin{position:absolute;top:-13px;right:14px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;animation:shb 1.4s ease-in-out infinite;white-space:nowrap}
+.sh-pin.path{position:absolute;top:-22px;right:auto;left:50%;transform:translateX(-50%);animation:shb2 1.4s ease-in-out infinite}
+@keyframes shb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes shb2{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-3px)}}
+@media (prefers-reduced-motion:reduce){.sh-pin,.sh-pin.path{animation:none}}
 </style>
 </head>
 <body>
@@ -1254,6 +1267,19 @@ const tipLine=id=>{const L=VTIPS[tipKey(id)][tipPhase(id)];return `<button class
 A.vtips=(e,d)=>{S._vt=d.v;sheet='vtips';render()};
 SH.vtips=()=>{const id=S._vt,ph=tipPhase(id),L=VTIPS[tipKey(id)][ph];return `<h2>${I.spark.replace('width="24" height="24"','width="20" height="20" style="vertical-align:-3px;color:var(--acc)"')} הסוד של אוליביה</h2><p class="sm mut" style="margin:-4px 0 8px">${esc(id==='photo'?'צילום':catName(id))} · ${PHN[ph]}</p>${L.map(t=>`<div class="beige sm" style="margin-bottom:8px;text-align:right">🌿 ${esc(t)}</div>`).join('')}<button class="btn" data-a="closeSheet">תודה ♡</button>`};
 const _vt3=V.vtask;V.vtask=()=>{const id=cur().id,h=_vt3();if(S.closed[id]){const i=h.lastIndexOf('<div style="margin-top:12px">');return i<0?h:h.slice(0,i)+tipLine(id)+h.slice(i)}const w=h.indexOf('class="whenl"'),i=w>0?h.indexOf('</p>',w)+4:h.indexOf('</h1>')+5;return h.slice(0,i)+tipLine(id)+h.slice(i)};
+
+// ---------- "start here": guests first ----------
+const startFirst=()=>!S.done.guests;
+const _home3=V.home;V.home=()=>{let h=_home3();if(!startFirst())return h;
+ h=h.replace(/<button class="htask" data-a="task" data-v="guests">/,'<button class="htask starthere" data-a="go" data-v="startHere"><span class="sh-pin">מתחילים מפה ↓</span>');return h.replace(/(<button class="hsay"[^>]*>[\s\S]*?<\/b>)[\s\S]*?(<\/span><\/button>)/,'$1 קודם רשימת מוזמנים. אחריה כל השאר מסתדר ♡$2')};
+V.startHere=()=>`<div class="scr">${top('')}<div class="fill" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
+<div class="circle" style="width:110px;height:110px;margin:0 auto 14px;color:var(--acc)">${I.users.replace('width="24" height="24"','width="54" height="54"')}</div>
+<div class="eyebrow">מתחילים מפה ♡</div>
+<h1 style="font-size:26px;line-height:1.3;margin:6px 0 10px">לא מתחילים כלום לפני שיש לכם רשימת מוזמנים!</h1>
+<p class="mut" style="margin:0 8px 14px">כמה אורחים יהיו קובע כמעט הכול: איזה אולם מתאים, כמה זה יעלה, וכמה הזמנות צריך.</p>
+<div class="beige sm" style="margin:0 6px">🌿 לא צריך רשימה מושלמת. מתחילים ממי שבטוח מגיע ♡</div></div>
+<button class="btn" data-a="go" data-v="guests">בואי נתחיל ברשימה</button></div>`;
+const _plan2=V.plan;V.plan=()=>{const h=_plan2();return startFirst()&&curStage()===0?h.replace('data-a="task" data-v="guests"','data-a="task" data-v="guests" data-start="1"').replace(/(data-start="1"[^>]*>)/,'$1<span class="sh-pin path">מתחילים מפה</span>'):h};
 
 render();
 }
