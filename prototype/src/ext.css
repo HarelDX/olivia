@@ -23,7 +23,7 @@
 .trio{display:flex;gap:8px;margin:6px 0 10px}.trio>*{flex:1;min-width:0;background:#fff;border-radius:16px;padding:8px 10px;border:0;font:inherit;color:inherit;text-align:start;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-height:56px}
 .trio span{font-size:12px;color:var(--mut)}.trio b{font-size:15px}.trio input{border:0;padding:0;font:700 15px Assistant,sans-serif;color:var(--ink);background:none;width:100%;min-height:22px;text-align:start}
 .seg{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none;flex:none}.seg::-webkit-scrollbar{display:none}
-.seg .chip{white-space:nowrap;min-height:36px;font-size:14px;flex:none}
+.seg .chip{white-space:nowrap;min-height:44px;font-size:14px;flex:none}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
 .srch{min-height:44px;margin:0 0 6px}
 .gst{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:6px 2px;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:start;cursor:pointer}
@@ -111,3 +111,14 @@ textarea.inp{min-height:120px;padding:10px 14px;line-height:1.5;resize:none}
 @keyframes shb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @keyframes shb2{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-3px)}}
 @media (prefers-reduced-motion:reduce){.sh-pin,.sh-pin.path{animation:none}}
+.pn.nextst .pb{background:var(--beige);color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.coach{position:absolute;inset:0;z-index:50}
+.coach-hole{position:absolute;border-radius:20px;box-shadow:0 0 0 9999px rgba(40,20,28,.6);pointer-events:none;animation:coachp 1.6s ease-in-out infinite}
+@keyframes coachp{0%,100%{outline:3px solid rgba(255,255,255,.9);outline-offset:0}50%{outline:3px solid rgba(255,255,255,.4);outline-offset:4px}}
+.coach-tip{position:absolute;left:16px;right:16px;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.2);text-align:right}
+.coach-tip b{font-size:12px;color:var(--acc)}.coach-tip p{margin:4px 0 10px;font-size:17px;line-height:1.4;color:var(--ink)}.coach-tip div{display:flex;gap:10px;align-items:center}.coach-tip .btn{flex:1;margin:0}.coach-tip .lnk{margin:0}
+@media (prefers-reduced-motion:reduce){.coach-hole{animation:none;outline:3px solid #fff}}
+/* touch targets ≥ 44px */
+.chip{min-height:44px}
+.stipb{min-height:44px}
+.trio label{min-height:56px;cursor:text}.trio input{min-height:30px}

@@ -116,20 +116,20 @@ const st=t=>{const vs=S.vendors.filter(v=>v.taskId===t),cv=S.vendors.find(v=>v.i
 // ---------- journey screen ----------
 V.plan=()=>{const i=curStage(),ts=stageTasks(i).filter(t=>!S.hidden[t]),n=ts.length;
  const rel=relevant(),dn=rel.filter(isDoneT).length;
- const P=[[50,95]];for(let k=0;k<n;k++)P.push([k%2?30:70,95-(k+1)*(89/(n+1))]);P.push([50,5]);
+ const P=[[50,95]];for(let k=0;k<n;k++)P.push([k%2?30:70,95-(k+1)*(89/(n+1))]);P.push([50,9]);
  const d=P.map(([x,y],k)=>(k?'C':'M')+(k?`${P[k-1][0]} ${(P[k-1][1]+y)/2} ${x} ${(P[k-1][1]+y)/2} `:'')+`${x} ${y}`).join(' ');
  const node=(t,k)=>{const [x,y]=P[k+1],done=isDoneT(t),s=st(t),live=s&&s!=='עוד לא התחלנו';
   return `<button class="pn ${done?'done':live?'live':''} ${S.celebrate===t?'pop':''} ${x>50?'r':'l'}" style="left:${x}%;top:${y}%" data-a="task" data-v="${t}" aria-label="${esc(tt(t))}: ${esc(s)}"><span class="pb">${done?I.check:TK[t]?.icon||I.list}</span><span class="pl"><b>${esc(tt(t))}</b><small>${esc(s)}</small></span></button>`};
  const cele=S.celebrate?`<div class="cele" data-a="celeOk">${Array.from({length:26},(_,k)=>`<i style="left:${(k*37)%100}%;animation-delay:${(k%7)*.12}s;background:${['#E7B3C1','#F6E3A8','#CFE0C8','#F4C9B8','#fff'][k%5]}"></i>`).join('')}<div class="cele-c"><b>כל הכבוד ♡</b><span>עוד צעד קטן בדרך לחתונה</span></div></div>`:'';
- const goal=i<5?['היום הגדול',S.date?ds2(S.date)+'.'+S.date.getFullYear():'עוד נקבע ♡']:i===5?['מזל טוב ♡','']:['סיימנו ♡',''];
+ const goal=i<4?['השלב הבא',JR[i+1].title]:i===4?['היום הגדול',S.date?ds2(S.date)+'.'+S.date.getFullYear():'עוד נקבע ♡']:i===5?['מזל טוב ♡','']:['סיימנו ♡',''];
  return `<div class="scr" style="padding-bottom:0">${hdr('המסע שלי')}
 <div class="stg"><button class="ib" data-a="stage" data-v="${i-1}" ${i?'':'disabled'} aria-label="השלב הקודם">${I.back}</button><div><b>${esc(JR[i].title)}</b><small>${esc(JR[i].range)}${JR[i].range?' · ':''}שלב ${i+1} מתוך ${JR.length}</small></div><button class="ib" data-a="stage" data-v="${i+1}" ${i<JR.length-1?'':'disabled'} aria-label="השלב הבא" style="transform:scaleX(-1)">${I.back}</button></div>
 <div class="dots" aria-hidden="true">${JR.map((s,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
 <div class="path fill ${n>4?'many':''}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="#E6CFC7" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 11" vector-effect="non-scaling-stroke"/></svg>
 <div class="pn start" style="left:50%;top:95%"><span class="pb sm">${i?I.check:I.rings}</span><span class="pl"><small>${i?'השלב הקודם':'האירוסין'}</small></span></div>
 ${ts.map(node).join('')}
-<div class="pn goal" style="left:50%;top:5%"><span class="pb">${I.heart}</span><span class="pl"><b>${goal[0]}</b><small>${goal[1]}</small></span></div></div>
-<div style="display:flex;justify-content:center;align-items:center;gap:4px;margin:0 0 6px"><span class="xs mut">${dn} מתוך ${rel.length} משימות ♡ אין סדר נכון</span><button class="lnk" data-a="sheet" data-v="more" style="margin:0;font-size:14px;min-height:40px;color:var(--acc)">+ עוד</button></div>${cele}${FAB}</div>${tabs('plan')}`};
+${i<4?`<button class="pn goal nextst" style="left:50%;top:9%" data-a="stage" data-v="${i+1}" aria-label="לשלב הבא: ${esc(JR[i+1].title)}"><span class="pb">${I.back.replace('<svg','<svg style="transform:rotate(-90deg)"')}</span><span class="pl"><b>${goal[0]}</b><small>${esc(goal[1])}</small></span></button>`:`<div class="pn goal" style="left:50%;top:9%"><span class="pb">${I.heart}</span><span class="pl"><b>${goal[0]}</b><small>${goal[1]}</small></span></div>`}</div>
+<div style="display:flex;justify-content:center;align-items:center;gap:4px;margin:0 0 6px"><span class="xs mut">${dn} מתוך ${rel.length} משימות ♡ אין סדר נכון</span><button class="lnk" data-a="sheet" data-v="more" style="margin:0;font-size:14px;min-height:44px;min-width:56px;color:var(--acc)">+ עוד</button></div>${cele}${FAB}</div>${tabs('plan')}`};
 A.stage=(e,d)=>{S.stage=Math.max(0,Math.min(JR.length-1,+d.v));render()};
 SH.more=()=>{const hid=Object.keys(S.hidden).filter(k=>S.hidden[k]);return `<h2>להוסיף למסע</h2><p class="sm mut" style="margin:-4px 0 8px">ספקים שלא כולן צריכות. מה שתוסיפי יופיע בשלב 2.</p><div class="scrl" style="max-height:52vh">${EXTRA.map(k=>`<button class="ck ${S.extra.includes(k)?'on':''}" data-a="extra" data-v="${k}"><span class="box">${S.extra.includes(k)?I.check:''}</span><span class="t">${CATS[k].name}</span></button>`).join('')}
 <button class="ck" data-a="sheet" data-v="custom"><span class="box" style="color:var(--acc);border-style:dashed">${I.plus}</span><span class="t">ספק או משימה משלי</span></button>
@@ -630,4 +630,19 @@ V.startHere=()=>`<div class="scr">${top('')}<div class="fill" style="display:fle
 <p class="mut" style="margin:0 8px 14px">כמה אורחים יהיו קובע כמעט הכול: איזה אולם מתאים, כמה זה יעלה, וכמה הזמנות צריך.</p>
 <div class="beige sm" style="margin:0 6px">🌿 לא צריך רשימה מושלמת. מתחילים ממי שבטוח מגיע ♡</div></div>
 <button class="btn" data-a="go" data-v="guests">בואי נתחיל ברשימה</button></div>`;
-const _plan2=V.plan;V.plan=()=>{const h=_plan2();return startFirst()&&curStage()===0?h.replace('data-a="task" data-v="guests"','data-a="task" data-v="guests" data-start="1"').replace(/(data-start="1"[^>]*>)/,'$1<span class="sh-pin path">מתחילים מפה</span>'):h};
+const _plan2=V.plan;V.plan=()=>{let h=_plan2();const i=curStage();
+ if(startFirst()&&i===0)return h.replace(/(data-a="task" data-v="guests"[^>]*>)/,'$1<span class="sh-pin path">מתחילים מפה · לחצי עליי</span>');
+ if(S.tappedNode)return h;const t=stageTasks(i).find(t=>!S.hidden[t]&&!isDoneT(t));if(!t)return h;
+ return h.replace(new RegExp('(data-a="task" data-v="'+t+'"[^>]*>)'),'$1<span class="sh-pin path">לחצי עליי</span>')};
+const _task2=A.task;A.task=(e,d)=>{S.tappedNode=true;_task2(e,d)};
+
+// ---------- first-time guidance: "tap here" ----------
+KEEP.push('tourHome','tourPlan','tappedNode');
+const TOURS={home:{flag:'tourHome',steps:[['.htask','כאן המשימה הבאה. לחצי כדי להתחיל ♡'],['.tabs','כאן עוברים בין המסכים: הבית, המסע שלי, התקציב והמוזמנים'],['.hm .menub','כאן נמצא כל השאר: לוח שנה, השראה, אישורי הגעה ועוד'],['.hsay','כאן אוליביה מדברת איתך. לחצי כדי לשאול אותה כל דבר']]},
+ plan:{flag:'tourPlan',steps:[['.pn[data-a=task]','כל עיגול הוא משימה. לחצי עליו כדי לפתוח'],['.stg','כאן עוברים בין השלבים, לפי הזמן שנשאר לחתונה'],['.hdr .olb','יש שאלה? לחצי כאן ואוליביה תעזור']]}};
+let tourStep=0;
+const _render=render;render=function(){_render();const old=document.querySelector('.coach');if(old)old.remove();const c=cur(),T0=TOURS[c.s];if(!T0||S[T0.flag]||sheet||S.celebrate||window.__NOTOUR)return;if(c.s==='plan'&&curStage()!==0)return;
+ requestAnimationFrame(()=>{const app=$('#app'),st=T0.steps[tourStep];if(!st){S[T0.flag]=true;tourStep=0;persist();return}const el=document.querySelector(st[0]);if(!el){tourStep++;render();return}
+  const ar=app.getBoundingClientRect(),r=el.getBoundingClientRect(),pad=6,x=Math.max(4,r.left-ar.left-pad),y=Math.max(4,r.top-ar.top-pad),w=Math.min(ar.width-4,r.right-ar.left+pad)-x,hh=Math.min(ar.height-4,r.bottom-ar.top+pad)-y,below=r.top-ar.top<ar.height/2;
+  const d=document.createElement('div');d.className='coach';d.innerHTML=`<div class="coach-hole" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px"></div><div class="coach-tip" role="dialog" aria-live="polite" style="${below?`top:${y+hh+12}px`:`bottom:${ar.height-y+12}px`}"><b>${tourStep+1}/${T0.steps.length}</b><p>${st[1]}</p><div><button class="btn" data-a="tourNext">${tourStep===T0.steps.length-1?'הבנתי ♡':'הבא'}</button><button class="lnk" data-a="tourSkip">דלגי</button></div></div>`;app.appendChild(d)})};
+A.tourNext=()=>{tourStep++;render()};A.tourSkip=()=>{const T0=TOURS[cur().s];if(T0){S[T0.flag]=true;persist()}tourStep=0;render()};

@@ -1,7 +1,7 @@
 const { chromium, devices } = require('playwright');
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage({ ...devices['iPhone 13'] , deviceScaleFactor:2});
+  const p = await b.newPage({ ...devices['iPhone 13'] , deviceScaleFactor:2}); await p.addInitScript(()=>{window.__NOTOUR=1});
   const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   let k=0; const shot=async n=>{await p.waitForTimeout(350);
     const of=await p.evaluate(()=>{const s=document.querySelector('.scr');return s?[s.scrollHeight,s.clientHeight]:null});
