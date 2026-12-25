@@ -360,7 +360,7 @@ A.imove=(e,d)=>{S.insp.find(y=>y.id===cur().xid).cat=d.v;render()};A.idel=()=>{S
 A.ishare=async()=>{const x=S.insp.find(y=>y.id===cur().xid);try{if(navigator.share)await navigator.share({title:'השראה',url:x.url||undefined,text:'השראה מהחתונה שלנו ♡'});else toast('בגרסה האמיתית: שיתוף בוואטסאפ')}catch(e){}};
 
 // ---------- calendar ----------
-const calItems=()=>{const L=[];if(S.date)L.push({d:S.date,t:'החתונה ♡',s:'היום הגדול',c:'#C9A227'});
+let calItems=()=>{const L=[];if(S.date)L.push({d:S.date,t:'החתונה ♡',s:'היום הגדול',c:'#C9A227'});
  allPays().forEach(p=>{if(p.date&&!p.paid)L.push({d:new Date(p.date),t:`${p.label} ל${p.name} · ${fmt(p.amount)}`,s:'מהתשלומים',c:'#B5532F',go:['vtask',p.id]})});
  Object.entries(S.ev).forEach(([k,e])=>{if(e.date&&EV[k])L.push({d:new Date(e.date),t:EV[k].name,s:'מהחגיגות',c:'#6E8A5E',go:['event',k]})});
  if(S.rsvp.active&&S.date)L.push({d:new Date(S.date-30*864e5),t:'אישורי הגעה יוצאים',s:'מאישורי ההגעה',c:'#A8446A',go:['rsvp']});
@@ -447,7 +447,7 @@ A.menuGo=(e,d)=>{if(d.v==='theme'){sheet='theme';render();return}sheet=null;if(d
 V.home=()=>{const nx=nextTask();const d=S.date;const ds=d?`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`:'';
  const pic=S.photo?`<image href="${S.photo}" x="0" y="0" width="200" height="200" preserveAspectRatio="xMidYMid slice"/>`:`<rect width="200" height="200" fill="#FBE3D3"/><rect y="104" width="200" height="96" fill="#F6D5CF"/><g fill="none" stroke="#fff" stroke-width="3"><circle cx="82" cy="104" r="28"/><circle cx="118" cy="104" r="28"/><path d="M118 68l6-8 6 8-6 6z"/></g>`;
  const up=allPays().filter(p=>!p.paid).sort((a,b)=>(a.date?+new Date(a.date):9e15)-(b.date?+new Date(b.date):9e15))[0];
- const ap=calItems().find(x=>x.d>=today&&!x.t.includes('החתונה')&&!x.t.includes('תשלום')),np=noPhone().length;
+ const ap=calItems().find(x=>x.d>=new Date(today.toDateString())&&(x.id||x.t==='פגישה באולם')),np=noPhone().length;
  const tip=nx&&CATS[nx]?`כשמוצאים ${CATS[nx].name.split(' ')[0]} שמעניין, מוסיפים אותו ל״המסע שלי״ ואני עוזרת לבדוק ולהשוות.`:T.home.dailyLines[0];
  return `<div class="scr hm">${BG}<button class="menub" data-a="sheet" data-v="menu" aria-label="הכל באוליביה">${I.menu}</button><div class="gr">${greet()}, ${esc(S.name)} ♡</div>
 <div class="frame"><svg viewBox="0 0 200 200"><defs><clipPath id="hc"><path d="${SC1}"/></clipPath></defs><path d="${SC2}" fill="#fff"/><g clip-path="url(#hc)"><g transform="translate(8 8) scale(.92)">${pic}</g></g></svg><label class="cam" aria-label="העלאת תמונה שלכם"><input type="file" accept="image/*" data-k="photo">${I.camS}</label></div>
@@ -556,3 +556,36 @@ const _closeV=A.closeV;A.closeV=(e,d)=>{const v=S.vendors.find(x=>x.id===d.v),w=
 SH.beforeClose=()=>{const {vid,w}=S._cw,v=S.vendors.find(x=>x.id===vid);return `<h2>רגע לפני שסוגרים ♡</h2><p class="sm mut" style="margin:-4px 0 8px">${esc(v.name)} · כמה דברים ששווה לבדוק:</p>${w.map(x=>`<div class="beige sm" style="margin-bottom:8px">🌿 ${esc(x)}</div>`).join('')}<button class="btn" data-a="closeAnyway">הכל בסדר, סוגרים ♡</button><button class="lnk" data-a="closeCheck">לחזור לבדוק</button>`};
 A.closeAnyway=(e)=>{const vid=S._cw.vid;S._closeOk=vid;sheet=null;A.closeV(e,{v:vid})};
 A.closeCheck=()=>{const vid=S._cw.vid;sheet=null;go('vendor',{v:vid,id:cur().id})};
+
+// ---------- 6. after closing, Olivia prepares the next step by herself ----------
+S.fuDate=S.fuDate||{};S.fuDone=S.fuDone||{};
+const schedMsg=(nm)=>`היי ${nm}, כאן ${S.name} ♡\nמצרפת את הלו״ז של יום החתונה${S.date?' ('+fdate(S.date)+')':''}:\n${(S.timeline||defTL()).map(x=>`${x.time} ${x.title}`).join('\n')}\nאם משהו לא מסתדר לך, נדבר. תודה!`;
+const FU=id=>{const P=id.startsWith('ph-')?'ph':id,nm=catName(id);return ({
+ dress:[['f1','מדידה ראשונה של השמלה',60],['f2','מדידה אחרונה, עם הנעליים',14]],
+ dj:[['f1','לבחור שירים לחופה ולשלוח לדי-ג׳יי',30,'songs']],
+ ph:[['f1',`לשלוח ל${nm} את הלו״ז של היום`,7,'msg']],
+ venue:[['f1','לבדוק בחוזה עד מתי מעדכנים את מספר המנות',30,'finalcount']],
+ makeup:[['f1','לקבוע ניסיון איפור',45]],hair:[['f1','לקבוע ניסיון שיער',45]],
+ suit:[['f1','מדידה אחרונה לחליפה',14]],rings:[['f1','לאסוף את הטבעות',14]],
+ design:[['f1','לשלוח למעצב/ת תמונות השראה',60,'insp']],
+ transport:[['f1','לשלוח לחברת ההסעות שעות וכמות נוסעים',7,'msg']],
+ producer:[['f1','לשלוח למפיקה את הלו״ז של היום',7,'msg']],readyplace:[['f1','לאשר שעת הגעה למקום ההתארגנות',7,'msg']]
+}[P]||[]).map(([k,t,off,go])=>({key:id+':'+k,cat:id,title:t,off,go}))};
+const fuDateOf=f=>S.fuDate[f.key]?new Date(S.fuDate[f.key]):S.date?(()=>{const d=new Date(S.date-f.off*864e5);return d<today?new Date(today.getTime()+3*864e5):d})():null;
+const allFU=()=>Object.keys(S.closed).filter(id=>S.closed[id]).flatMap(FU).filter(f=>!S.fuDone[f.key]);
+const fuGo=f=>f.go==='songs'?['task','songs']:f.go==='finalcount'?['task','finalcount']:f.go==='insp'?['insp']:['vtask',f.cat];
+const _ci=calItems;calItems=()=>{const L=_ci();allFU().forEach(f=>{const d=fuDateOf(f);if(d)L.push({d,t:f.title,s:'אוליביה הוסיפה אחרי שסגרת',c:'#C9A227',go:fuGo(f)})});return L.sort((a,b)=>a.d-b.d)};
+// small line on the "closed" screen
+const _cl=V.closed;V.closed=()=>{const id=cur().id,h=_cl(),L=FU(id).filter(f=>!S.fuDone[f.key]);if(!L.length)return h;
+ const line=`<button class="fuline" data-a="sheet" data-v="fuList">${I.spark.replace('width="24" height="24"','width="18" height="18"')}<span><b>אוליביה הוסיפה ליומן:</b> ${L.map(f=>`${esc(f.title)} · ${fuDateOf(f)?ds2(fuDateOf(f)):'כשייקבע התאריך'}`).join(' · ')}</span></button>`;
+ const i=h.lastIndexOf('<div style="margin-top:12px">');return h.slice(0,i)+line+h.slice(i)};
+SH.fuList=()=>{const L=FU(cur().id).filter(f=>!S.fuDone[f.key]);return `<h2>מה הלאה ♡</h2><p class="sm mut" style="margin:-4px 0 8px">אוליביה הכינה לך את הצעד הבא. אפשר לשנות תאריך.</p>${L.map(f=>`<div class="card" style="padding:10px 12px;margin-bottom:8px"><b class="sm">${esc(f.title)}</b><div style="display:flex;gap:8px;align-items:center;margin-top:6px"><input class="inp" type="date" data-fu="${f.key}" value="${fuDateOf(f)?isoD(fuDateOf(f)):''}" aria-label="תאריך" style="flex:1;min-height:42px">${f.go==='msg'?`<button class="btn sec" data-a="fuMsg" data-v="${f.key}" style="width:auto;padding:0 14px;min-height:42px">הודעה מוכנה</button>`:''}</div></div>`).join('')}<button class="btn" data-a="closeSheet">מעולה ♡</button>`};
+document.addEventListener('change',e=>{const k=e.target.dataset.fu;if(k){S.fuDate[k]=e.target.value||'';if(!e.target.value)delete S.fuDate[k];toast('התאריך עודכן ביומן ✓')}});
+A.fuMsg=(e,d)=>{const f=allFU().find(x=>x.key===d.v),v=S.vendors.find(x=>x.id===S.closed[f.cat]);S._fum={key:f.key,txt:f.cat==='transport'?`היי ${v.name}, כאן ${S.name} ♡\nלגבי ההסעות לחתונה${S.date?' ב-'+fdate(S.date):''}:\nיציאה: …\nחזרה: …\nכמות נוסעים: …\nתודה!`:schedMsg(v.name)};sheet='fuMsg';render()};
+SH.fuMsg=()=>`<h2>הודעה מוכנה</h2><div class="msgbox">${esc(S._fum.txt)}</div><button class="btn" data-a="fuCopy">העתקה לוואטסאפ</button><button class="lnk" data-a="fuDoneA">כבר שלחתי ✓</button>`;
+A.fuCopy=()=>{navigator.clipboard?.writeText(S._fum.txt).catch(()=>{});toast('הועתק ✓');sheet=null;render()};
+A.fuDoneA=()=>{S.fuDone[S._fum.key]=true;sheet=null;render();toast('מעולה ♡')};
+// home: a follow-up that is close comes before the daily tip (a meeting reminder still comes first)
+const _home2=V.home;V.home=()=>{const h=_home2();if(h.includes('class="hsay remc"'))return h;const t14=new Date(today.getTime()+10*864e5);const f=allFU().map(f=>({f,d:fuDateOf(f)})).filter(x=>x.d&&x.d<=t14).sort((a,b)=>a.d-b.d)[0];if(!f)return h;
+ const g=fuGo(f.f),act=f.f.go==='msg'?`data-a="fuMsg" data-v="${f.f.key}"`:`data-a="calgo" data-v="${g[0]}" data-id="${g[1]||''}"`;
+ return h.replace(/<button class="hsay"[\s\S]*?<\/button>/,`<button class="hsay remc" ${act}><span class="olb">${I.spark}</span><span><b>${ds2(f.d)}: ${esc(f.f.title)}</b> ${f.f.go==='msg'?'הכנתי לך הודעה ♡':'אוליביה מזכירה ♡'}</span></button>`)};

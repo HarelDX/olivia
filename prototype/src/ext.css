@@ -95,3 +95,4 @@ textarea.inp{min-height:120px;padding:10px 14px;line-height:1.5;resize:none}
 .meetopts{display:flex;flex-direction:column;gap:10px}.meetopts .opt{min-height:58px;font-size:18px;justify-content:center;text-align:center}.meetopts .opt.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .meetinp{font-size:22px;min-height:60px;text-align:center}
 .remc .olb{background:var(--acc)}
+.fuline{display:flex;gap:8px;align-items:center;width:100%;border:0;background:var(--beige);border-radius:14px;padding:8px 12px;margin-top:8px;font:inherit;font-size:13px;text-align:right;color:#5A464C;cursor:pointer;min-height:44px}.fuline svg{flex:none;color:var(--acc)}.fuline span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
