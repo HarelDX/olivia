@@ -140,3 +140,12 @@ textarea.inp{min-height:120px;padding:10px 14px;line-height:1.5;resize:none}
 .whyq.on{color:var(--mut)}
 .whyq-t{display:block;background:var(--beige);color:var(--ink);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:14px;line-height:1.4;font-weight:500}
 @media (prefers-reduced-motion:reduce){.tp-ic{animation:none}}
+.chk-ov{position:absolute;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px 20px 28px;background:rgba(253,248,246,.86);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:chkin .3s ease-out}
+@keyframes chkin{from{opacity:0}to{opacity:1}}
+.chk-in h2{font-size:24px;line-height:1.3;margin:4px 0 12px;color:var(--ink)}
+.chk-in ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.chk-in li{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.4;color:var(--ink)}
+.chk-in li svg{flex:none;width:22px;height:22px;padding:3px;border-radius:50%;background:var(--acc);color:#fff;margin-top:1px;box-sizing:border-box}
+.chk-n{font-size:14px;color:var(--mut);margin:14px 0 0}
+.chk-ov .btn{margin:0}
+@media (prefers-reduced-motion:reduce){.chk-ov{animation:none}}

@@ -335,6 +335,15 @@ textarea.inp{min-height:120px;padding:10px 14px;line-height:1.5;resize:none}
 .whyq.on{color:var(--mut)}
 .whyq-t{display:block;background:var(--beige);color:var(--ink);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:14px;line-height:1.4;font-weight:500}
 @media (prefers-reduced-motion:reduce){.tp-ic{animation:none}}
+.chk-ov{position:absolute;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px 20px 28px;background:rgba(253,248,246,.86);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:chkin .3s ease-out}
+@keyframes chkin{from{opacity:0}to{opacity:1}}
+.chk-in h2{font-size:24px;line-height:1.3;margin:4px 0 12px;color:var(--ink)}
+.chk-in ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.chk-in li{display:flex;gap:10px;align-items:flex-start;font-size:17px;line-height:1.4;color:var(--ink)}
+.chk-in li svg{flex:none;width:22px;height:22px;padding:3px;border-radius:50%;background:var(--acc);color:#fff;margin-top:1px;box-sizing:border-box}
+.chk-n{font-size:14px;color:var(--mut);margin:14px 0 0}
+.chk-ov .btn{margin:0}
+@media (prefers-reduced-motion:reduce){.chk-ov{animation:none}}
 </style>
 </head>
 <body>
@@ -1347,6 +1356,35 @@ SH.tipPop=()=>{const id=S._vt,ph=tipPhase(id),L=VTIPS[tipKey(id)][ph];
 <button class="btn" data-a="closeSheet">תודה ♡</button>${L.length>1?`<button class="lnk" data-a="vtips" data-v="${id}" style="margin:0 auto">עוד טיפים</button>`:''}</div>`};
 A.tipToGuests=()=>{sheet=null;go('guests')};
 
+
+// ---------- "what to check" see-through screen on first entry to a vendor ----------
+const CHK={
+ venue:['כמה עולה מנה, ומה המינימום של מנות','מה כלול במחיר: עיצוב בסיסי, בר, הגברה, חופה','חניה ונגישות למבוגרים','עד מתי אפשר לעדכן את מספר האורחים','מה קורה אם צריך לבטל או לדחות'],
+ photographer:['לראות חתונה מלאה שלו, לא רק את התמונות הכי יפות','מי מגיע בפועל: הוא או מישהו מהצוות','כמה שעות הוא נשאר ומה עולה שעה נוספת','מתי מקבלים את התמונות ואת האלבום'],
+ video:['מה אורך הסרט','האם מקבלים קליפים קצרים שמותאמים לאינסטגרם','מתי מקבלים את הסרט'],
+ social:['לראות סרטונים מחתונות אחרות','כמה סרטונים מקבלים, ואם מגיעים גם להתארגנות','תוך כמה זמן מקבלים'],
+ attraction:['האולם מאשר אותה, ויש לה מקום','מה האורחים מקבלים בפועל','כמה שעות היא פועלת, ואם צריך חשמל או שולחן'],
+ dj:['לראות סרטון מחתונה אמיתית שלו','מי מגיע בפועל: הוא או מישהו מהצוות','יש מחליף אם הוא חולה?','כמה שעות כלולות ומה עולה שעה נוספת'],
+ dress:['קנייה, השכרה או תפירה','כמה מדידות כלולות ומה עולה תיקון נוסף','מתי השמלה מוכנה','בהשכרה: מתי מקבלים ומתי מחזירים'],
+ makeup:['מי מאפר/ת אותך בפועל: מי שסגרת או אסיסטנטית?','כמה עולה האיפור, וכמה עולה ליווי בערב','כמה זמן לוקח האיפור','אפשר לאפר גם את המלוות שלך?'],
+ hair:['מי מסרק/ת אותך בפועל: מי שסגרת או אסיסטנטית?','מחיר לתסרוקת בבוקר, ומחיר לליווי בערב','אפשר לסרק גם את המלוות שלך?','אם לוקחים ליווי: מי מגיע/ה, מי שסגרת או מישהו מטעמו/ה?'],
+ design:['לבדוק מול האולם אם חייבים את המעצב שלהם, או שאפשר מישהו חיצוני','מה בדיוק כלול: חופה, שולחנות, כניסה, תאורה','מה קורה עם הפרחים אחרי החתונה'],
+ suit:['תיקונים כלולים?','מתי החליפה מוכנה (כדאי חודשיים לפני)','בהשכרה: מתי מחזירים, ומה קורה אם יש כתם'],
+ rings:['מה כלול באחריות: ניקוי, ליטוש ותיקון','אפשר לשנות מידה בעתיד, ובכמה זה עולה','יש תעודה לזהב וליהלום?','כמה זמן לוקח להכין, כולל חריטה'],
+ invites:['כמה צריך? עם אישורי הגעה בוואטסאפ אפשר להדפיס פחות','מודפסות או דיגיטליות','לראות טיוטה ולבדוק לפני שמדפיסים','מתי הן מוכנות'],
+ transport:['לשאול את האורחים מי צריך הסעה','כמה מקומות בכל אוטובוס, ושעות יציאה וחזרה','יש איש קשר זמין בערב?'],
+ bar:['האולם מאשר בר חיצוני?','מה כלול: ברמנים, כוסות, קרח','מה קורה עם בקבוקים שלא נפתחו'],
+ producer:['מה בדיוק היא עושה לפני ומה ביום עצמו','כמה פגישות כלולות','יש לה עוזרת ביום?'],
+ readyplace:['יש אור טבעי לצילומים?','מאיזו שעה אפשר להגיע ועד מתי','כמה זמן נסיעה משם לאולם'],
+ rabbi:['מורשה לערוך חופה ברבנות?','נפגש איתכם לפני החתונה?','מוכן להתאים את הטקס אליכם?']};
+S.chkSeen={};KEEP.push('chkSeen');
+const chkName=id=>id==='photo'?'הצלם':id==='venue'?'האולם':id==='dj'?'הדי-ג׳יי':catName(id);
+const _render3=render;render=function(){_render3();const o=document.querySelector('.chk-ov');if(o)o.remove();const c=cur();if(c.s!=='vtask'||sheet||window.__NOTIP||S.celebrate)return;
+ const id=c.id,L=CHK[tipKey(id)];if(!L||S.chkSeen[id])return;
+ const d=document.createElement('div');d.className='chk-ov';d.setAttribute('role','dialog');d.setAttribute('aria-label','מה חשוב לבדוק');
+ d.innerHTML=`<div class="chk-in"><div class="eyebrow">${esc(id==='photo'?'צילום':catName(id))} · לפני שמתחילים ♡</div><h2>מה חשוב לבדוק</h2><ul>${L.map(t=>`<li>${I.check||'✓'}<span>${esc(t)}</span></li>`).join('')}</ul></div><button class="btn" data-a="chkOk">יאללה, מתחילות ♡</button>`;
+ $('#app').appendChild(d)};
+A.chkOk=()=>{S.chkSeen[cur().id]=true;persist();render()};
 
 render();
 }
