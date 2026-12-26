@@ -671,9 +671,3 @@ A.tipToGuests=()=>{sheet=null;go('guests')};
 const _render2=render;render=function(){_render2();const c=cur();if(c.s!=='vtask'||sheet||window.__NOTIP||S.celebrate)return;const id=c.id,ph=tipPhase(id);if(S.tipSeen[id]===ph)return;
  S.tipSeen[id]=ph;persist();S._vt=id;setTimeout(()=>{if(cur()===c&&!sheet){sheet='tipPop';_render2()}},350)};
 
-// ---------- tip 2: "why ask?" next to questions ----------
-S.whyOpen={};
-const _qs2=V.qScreen;V.qScreen=(v,QS,h1,tt)=>{let h=_qs2(v,QS,h1,tt);
- return h.replace(/<small class="dq-tip">([^<]*)<\/small>/g,(m,t)=>{if(/מיקוח/.test(t))return m;const k=v.id+'|'+t,on=S.whyOpen[k];
-  return `<button class="whyq${on?' on':''}" data-a="whyq" data-v="${esc(k)}" aria-expanded="${!!on}">💡 למה לשאול?</button>${on?`<small class="whyq-t">${t}</small>`:''}`})};
-A.whyq=(e,d)=>{S.whyOpen[d.v]=!S.whyOpen[d.v];const sc=document.querySelector('.scr .fill, .scr'),y=sc?sc.scrollTop:0;render();const s2=document.querySelector('.scr .fill, .scr');if(s2)s2.scrollTop=y};
