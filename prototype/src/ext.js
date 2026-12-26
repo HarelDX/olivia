@@ -639,7 +639,6 @@ const VENDORT=t=>t==='venue'||t==='photo'||t==='dj'||!!CATS[t];
 const ALREADY={venue:'אולם',photo:'צלם',dress:'שמלה'};
 const _task3=A.task;A.task=(e,d)=>{const t=d.v;
  if(startFirst()&&t==='guests'&&!S.seenWhy){S.seenWhy=true;S.tappedNode=true;return go('startHere')}
- if(startFirst()&&VENDORT(t)&&!(S.closedAlready||[]).includes(ALREADY[t])&&!S.gateOk){S.tappedNode=true;return go('guestsFirst',{id:t})}
  _task3(e,d)};
 A.gateGo=(e,d)=>{S.gateOk=true;stack.pop();_task3(e,{v:d.v})};
 const _plan2=V.plan;V.plan=()=>{let h=_plan2();const i=curStage();
@@ -660,3 +659,21 @@ const _render=render;render=function(){_render();const old=document.querySelecto
 A.tourNext=()=>{tourStep++;render()};A.tourSkip=()=>{const T0=TOURS[cur().s];if(T0){S[T0.flag]=true;persist()}tourStep=0;render()};
 
 A.guestsReady=()=>{S.done.guests=true;S.celebrate='guests';reset('plan');toast('רשימה ראשונה מוכנה ♡ עכשיו אפשר לאולם')};
+
+// ---------- tip 1: Olivia's secret pops up on entering a vendor (once per phase) ----------
+S.tipSeen={};KEEP.push('tipSeen');
+const TPHN={pre:'לפני שמתחילים',cmp:'עכשיו כשמשווים',after:'אחרי שסגרתם'};
+SH.tipPop=()=>{const id=S._vt,ph=tipPhase(id),L=VTIPS[tipKey(id)][ph];
+ const gNote=startFirst()&&ph==='pre'&&VENDORT(id)?`<div class="tp-g">${I.users}<div><b>עוד אין רשימת מוזמנים</b><small>כדאי להתחיל בה: בלי מספר אורחים קשה לקבל מחיר אמיתי.</small><button class="lnk" data-a="tipToGuests" style="margin:2px 0 0;padding:0;min-height:44px">לרשימת המוזמנים ←</button></div></div>`:'';
+ return `<div class="tp"><div class="tp-ic">🌿</div><div class="eyebrow">${TPHN[ph]} · הסוד של אוליביה</div><p class="tp-t">${esc(L[0])}</p>${gNote}
+<button class="btn" data-a="closeSheet">תודה ♡</button>${L.length>1?`<button class="lnk" data-a="vtips" data-v="${id}" style="margin:0 auto">עוד טיפים</button>`:''}</div>`};
+A.tipToGuests=()=>{sheet=null;go('guests')};
+const _render2=render;render=function(){_render2();const c=cur();if(c.s!=='vtask'||sheet||window.__NOTIP||S.celebrate)return;const id=c.id,ph=tipPhase(id);if(S.tipSeen[id]===ph)return;
+ S.tipSeen[id]=ph;persist();S._vt=id;setTimeout(()=>{if(cur()===c&&!sheet){sheet='tipPop';_render2()}},350)};
+
+// ---------- tip 2: "why ask?" next to questions ----------
+S.whyOpen={};
+const _qs2=V.qScreen;V.qScreen=(v,QS,h1,tt)=>{let h=_qs2(v,QS,h1,tt);
+ return h.replace(/<small class="dq-tip">([^<]*)<\/small>/g,(m,t)=>{if(/מיקוח/.test(t))return m;const k=v.id+'|'+t,on=S.whyOpen[k];
+  return `<button class="whyq${on?' on':''}" data-a="whyq" data-v="${esc(k)}" aria-expanded="${!!on}">💡 למה לשאול?</button>${on?`<small class="whyq-t">${t}</small>`:''}`})};
+A.whyq=(e,d)=>{S.whyOpen[d.v]=!S.whyOpen[d.v];const sc=document.querySelector('.scr .fill, .scr'),y=sc?sc.scrollTop:0;render();const s2=document.querySelector('.scr .fill, .scr');if(s2)s2.scrollTop=y};
