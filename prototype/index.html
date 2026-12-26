@@ -317,6 +317,14 @@ textarea.inp{min-height:120px;padding:10px 14px;line-height:1.5;resize:none}
 .chip{min-height:44px}
 .stipb{min-height:44px}
 .trio label{min-height:56px;cursor:text}.trio input{min-height:30px}
+.why{display:flex;flex-direction:column;justify-content:center;gap:10px}
+.why h1{font-size:25px;line-height:1.3;margin:2px 0 4px}
+.whyl{display:flex;flex-direction:column;gap:10px}
+.whyi{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 2px 10px rgba(122,60,80,.06)}
+.whyi .circle{width:44px;height:44px;flex:none;color:var(--acc)}
+.whyi b{display:block;font-size:16.5px;color:var(--ink)}.whyi small{display:block;font-size:14px;line-height:1.4;color:var(--mut);margin-top:2px}
+.gready{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:48px;margin:0 0 8px;border:1.5px dashed var(--acc);border-radius:16px;background:var(--beige);color:var(--acc);font:700 15px Assistant,sans-serif;cursor:pointer}
+.gready svg{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -911,7 +919,7 @@ ${g.length>6?`<input class="inp srch" id="gq" value="${esc(S.gq)}" placeholder="
 <div class="list card fill scrl" style="padding:2px 12px">${list.length?list.map(x=>`<button class="gst" data-a="sheet" data-v="guestEdit" data-id="${x.id}"><div class="grow"><b>${esc(x.name)}</b><span>${esc(x.partyLabel)} · ${esc(x.side)} · ${x.phone?esc(x.phone):'<span class="over">אין טלפון</span>'}</span></div>${x.rsvp?`<span class="pill ${x.rsvp==='yes'?'okp':x.rsvp==='no'?'warnp':''}">${x.rsvp==='yes'?`מגיעים · ${x.coming}`:x.rsvp==='no'?'לא מגיעים':'אולי'}</span>`:`<span class="pill">${x.priority==='must'?T.guests.mustInvite:T.guests.ifRoom}</span>`}</button>`).join(''):`<p class="sm mut center" style="padding:18px 0">${q?'לא נמצא':'אין כאן עדיין מוזמנים'}</p>`}</div>
 <button class="btn" data-a="sheet" data-v="contacts" style="margin-top:10px">${I.users.replace('width="24" height="24"','width="20" height="20"')}ייבוא מאנשי הקשר בטלפון</button>
 <p class="xs mut center" style="margin:5px 4px 0">כדאי לייבא עם מספר הטלפון: ככה בהמשך אוליביה תשלח את אישורי ההגעה לבד, בלי להקליד כלום ♡</p>
-<div style="display:flex;justify-content:center;gap:2px;flex-wrap:wrap"><button class="lnk" data-a="sheet" data-v="guest" style="margin:0;font-size:14.5px">הוספה ידנית</button><button class="lnk" data-a="sheet" data-v="gfile" style="margin:0;font-size:14.5px">מקובץ אקסל</button><button class="lnk" data-a="go" data-v="rsvp" style="margin:0;font-size:14.5px;color:var(--acc)">אישורי הגעה</button></div>${stack.length===1?FAB:''}</div>${stack.length===1?tabs('guests'):''}`};
+${!S.done.guests&&S.guests.length?`<button class="gready" data-a="guestsReady">${I.check||"✓"} יש לנו רשימה ראשונה. אפשר להמשיך לאולם ←</button>`:""}<div style="display:flex;justify-content:center;gap:2px;flex-wrap:wrap"><button class="lnk" data-a="sheet" data-v="guest" style="margin:0;font-size:14.5px">הוספה ידנית</button><button class="lnk" data-a="sheet" data-v="gfile" style="margin:0;font-size:14.5px">מקובץ אקסל</button><button class="lnk" data-a="go" data-v="rsvp" style="margin:0;font-size:14.5px;color:var(--acc)">אישורי הגעה</button></div>${stack.length===1?FAB:''}</div>${stack.length===1?tabs('guests'):''}`};
 A.gf=(e,d)=>{S.gf=d.v;render()};
 SH.guestEdit=()=>{const x=S.guests.find(g=>g.id===cur().xid);if(!x)return '<h2>לא נמצא</h2>';return `<h2>${esc(x.name)}</h2><div class="field"><input class="inp" id="en" value="${esc(x.name)}" aria-label="שם"></div><div class="field"><input class="inp" id="ep" value="${esc(x.phone||'')}" inputmode="tel" placeholder="טלפון" aria-label="טלפון"></div>
 <div class="field"><label>כמה אנשים בהזמנה?</label><div class="stepper" style="justify-content:flex-start"><button data-a="gsz" data-v="-1" aria-label="פחות">−</button><b id="esz">${x.partySize}</b><button data-a="gsz" data-v="1" aria-label="יותר">+</button></div></div>
@@ -1283,13 +1291,25 @@ const _vt3=V.vtask;V.vtask=()=>{const id=cur().id,h=_vt3();if(S.closed[id]){cons
 const startFirst=()=>!S.done.guests;
 const _home3=V.home;V.home=()=>{let h=_home3();if(!startFirst())return h;
  h=h.replace(/<button class="htask" data-a="task" data-v="guests">/,'<button class="htask starthere" data-a="go" data-v="startHere"><span class="sh-pin">מתחילים מפה ↓</span>');return h.replace(/(<button class="hsay"[^>]*>[\s\S]*?<\/b>)[\s\S]*?(<\/span><\/button>)/,'$1 קודם רשימת מוזמנים. אחריה כל השאר מסתדר ♡$2')};
-V.startHere=()=>`<div class="scr">${top('')}<div class="fill" style="display:flex;flex-direction:column;justify-content:center;text-align:center">
-<div class="circle" style="width:110px;height:110px;margin:0 auto 14px;color:var(--acc)">${I.users.replace('width="24" height="24"','width="54" height="54"')}</div>
-<div class="eyebrow">מתחילים מפה ♡</div>
-<h1 style="font-size:26px;line-height:1.3;margin:6px 0 10px">לא מתחילים כלום לפני שיש לכם רשימת מוזמנים!</h1>
-<p class="mut" style="margin:0 8px 14px">כמה אורחים יהיו קובע כמעט הכול: איזה אולם מתאים, כמה זה יעלה, וכמה הזמנות צריך.</p>
-<div class="beige sm" style="margin:0 6px">🌿 לא צריך רשימה מושלמת. מתחילים ממי שבטוח מגיע ♡</div></div>
-<button class="btn" data-a="go" data-v="guests">בואי נתחיל ברשימה</button></div>`;
+const WHY=[['venue','אולם מתמחר לפי מנה','בלי מספר אורחים אי אפשר לקבל מחיר אמיתי, רק "תלוי כמה תהיו".'],
+ ['users','הכמות קובעת איזה אולם מתאים','אולם ל-200 ואולם ל-500 זה עולם אחר. בלי מספר, אפשר להתאהב במקום שלא מתאים.'],
+ ['wallet','כל התקציב נגזר ממנה','מנות, הזמנות, מקומות ישיבה ואפילו כמה ממתקים לבר.']];
+const whyPage=(gate)=>{const nm=gate?(TK[gate]&&TK[gate].title||({venue:'האולם',photo:'הצלם',dj:'הדי-ג׳יי'})[gate]||''):'';
+ return `<div class="scr">${top('')}<div class="fill why">
+<div class="eyebrow">${gate?'רגע לפני ♡':'מתחילים מפה ♡'}</div>
+<h1>${gate?'קודם רשימת מוזמנים, ואז '+esc(nm.replace(/^סגירת /,''))+'':'לא מתחילים כלום לפני שיש לכם רשימת מוזמנים!'}</h1>
+<div class="whyl">${WHY.map(([ic,t,d])=>`<div class="whyi"><span class="circle">${I[ic]||I.users}</span><div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>
+<div class="beige sm">🌿 לא צריך רשימה מושלמת. רשימה ראשונה של מי שבטוח מגיע מספיקה כדי להתחיל ♡</div></div>
+<button class="btn" data-a="go" data-v="guests">בואי נתחיל ברשימה</button>
+${gate?`<button class="lnk" data-a="gateGo" data-v="${gate}" style="margin:2px auto 0">כבר יש לנו מספר בערך, להמשיך</button>`:''}</div>`};
+V.startHere=()=>whyPage();V.guestsFirst=()=>whyPage(cur().id);
+const VENDORT=t=>t==='venue'||t==='photo'||t==='dj'||!!CATS[t];
+const ALREADY={venue:'אולם',photo:'צלם',dress:'שמלה'};
+const _task3=A.task;A.task=(e,d)=>{const t=d.v;
+ if(startFirst()&&t==='guests'&&!S.seenWhy){S.seenWhy=true;S.tappedNode=true;return go('startHere')}
+ if(startFirst()&&VENDORT(t)&&!(S.closedAlready||[]).includes(ALREADY[t])&&!S.gateOk){S.tappedNode=true;return go('guestsFirst',{id:t})}
+ _task3(e,d)};
+A.gateGo=(e,d)=>{S.gateOk=true;stack.pop();_task3(e,{v:d.v})};
 const _plan2=V.plan;V.plan=()=>{let h=_plan2();const i=curStage();
  if(startFirst()&&i===0)return h.replace(/(data-a="task" data-v="guests"[^>]*>)/,'$1<span class="sh-pin path">מתחילים מפה · לחצי עליי</span>');
  if(S.tappedNode)return h;const t=stageTasks(i).find(t=>!S.hidden[t]&&!isDoneT(t));if(!t)return h;
@@ -1298,7 +1318,7 @@ const _task2=A.task;A.task=(e,d)=>{S.tappedNode=true;_task2(e,d)};
 
 // ---------- first-time guidance: "tap here" ----------
 KEEP.push('tourHome','tourPlan','tappedNode');
-const TOURS={home:{flag:'tourHome',steps:[['.htask','כאן המשימה הבאה. לחצי כדי להתחיל ♡'],['.tabs','כאן עוברים בין המסכים: הבית, המסע שלי, התקציב והמוזמנים'],['.hm .menub','כאן נמצא כל השאר: לוח שנה, השראה, אישורי הגעה ועוד'],['.hsay','כאן אוליביה מדברת איתך. לחצי כדי לשאול אותה כל דבר']]},
+const TOURS={home:{flag:'tourHome',steps:[['.htask','מתחילים מרשימת המוזמנים. לחצי כאן ונסביר למה ♡'],['.tabs','כאן עוברים בין המסכים: הבית, המסע שלי, התקציב והמוזמנים'],['.hm .menub','כאן נמצא כל השאר: לוח שנה, השראה, אישורי הגעה ועוד'],['.hsay','כאן אוליביה מדברת איתך. לחצי כדי לשאול אותה כל דבר']]},
  plan:{flag:'tourPlan',steps:[['.pn[data-a=task]','כל עיגול הוא משימה. לחצי עליו כדי לפתוח'],['.stg','כאן עוברים בין השלבים, לפי הזמן שנשאר לחתונה'],['.hdr .olb','יש שאלה? לחצי כאן ואוליביה תעזור']]}};
 let tourStep=0;
 const _render=render;render=function(){_render();const old=document.querySelector('.coach');if(old)old.remove();const c=cur(),T0=TOURS[c.s];if(!T0||S[T0.flag]||sheet||S.celebrate||window.__NOTOUR)return;if(c.s==='plan'&&curStage()!==0)return;
@@ -1306,6 +1326,8 @@ const _render=render;render=function(){_render();const old=document.querySelecto
   const ar=app.getBoundingClientRect(),r=el.getBoundingClientRect(),pad=6,x=Math.max(4,r.left-ar.left-pad),y=Math.max(4,r.top-ar.top-pad),w=Math.min(ar.width-4,r.right-ar.left+pad)-x,hh=Math.min(ar.height-4,r.bottom-ar.top+pad)-y,below=r.top-ar.top<ar.height/2;
   const d=document.createElement('div');d.className='coach';d.innerHTML=`<div class="coach-hole" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px"></div><div class="coach-tip" role="dialog" aria-live="polite" style="${below?`top:${y+hh+12}px`:`bottom:${ar.height-y+12}px`}"><b>${tourStep+1}/${T0.steps.length}</b><p>${st[1]}</p><div><button class="btn" data-a="tourNext">${tourStep===T0.steps.length-1?'הבנתי ♡':'הבא'}</button><button class="lnk" data-a="tourSkip">דלגי</button></div></div>`;app.appendChild(d)})};
 A.tourNext=()=>{tourStep++;render()};A.tourSkip=()=>{const T0=TOURS[cur().s];if(T0){S[T0.flag]=true;persist()}tourStep=0;render()};
+
+A.guestsReady=()=>{S.done.guests=true;S.celebrate='guests';reset('plan');toast('רשימה ראשונה מוכנה ♡ עכשיו אפשר לאולם')};
 
 render();
 }
