@@ -710,3 +710,42 @@ const _venueQ=V.venueQ;V.venueQ=v=>{const h=_venueQ(v),a=vq(v);
 if(DATA.findings&&DATA.findings.venue){const F=DATA.findings.venue;F.splice(2,0,{ok:true,title:'מינימום אורחים',detail:'250 מנות'},{ok:false,title:'ספקים של האולם',detail:'לא כתוב אם אפשר להביא ספקים משלכם. בקשי שיוסיפו'},{ok:true,title:'משגיח ואבטחה',detail:'כלולים במחיר המנה'});F.sort((x,y)=>x.ok-y.ok)}
 
 const _contractA=V.contract;V.contract=()=>_contractA().replace(/<span class="dot" style="background:var\(--ok\)">✓<\/span>/g,'<span class="dot" style="background:var(--ok)" role="img" aria-label="תקין">✓</span>').replace(/<span class="dot" style="background:var\(--warn\)">!<\/span>/g,'<span class="dot" style="background:var(--warn)" role="img" aria-label="לבדיקה">!</span>');
+
+// ---------- celebrations: every item has room for details (27.12.2026) ----------
+const EVPH={'מקום':'שם המקום והכתובת','מקום וקונספט':'איפה, ומה הרעיון','צלם':'שם וטלפון','רבנית או מנחה':'שם וטלפון','לבחור מקווה':'שם המקווה והכתובת','לקבוע תור':'יום ושעה','תאריך שמתאים לחברות':'למשל: חמישי בערב','מקום התארגנות':'כתובת'};
+const evInfo=id=>{const e=evS(id);return e.info??={}};
+const itemExp=(id,j)=>S.exp.find(x=>x.item===id+':'+j);
+const _eventV=V.event;V.event=()=>{const id=cur().id;if(id==='ready')return V.readyDay();let h=_eventV();const E=EV[id],e=evS(id),inf=evInfo(id);
+ E.items.forEach((it,j)=>{const old=`<button class="ck ${e.done[j]?'on':''}" data-a="evchk" data-v="${j}" aria-pressed="${!!e.done[j]}"><span class="box">${e.done[j]?I.check:''}</span><span class="t">${esc(it)}</span></button>`;
+  const i=inf[j]||{},x=itemExp(id,j),det=[i.t,x?fmt(x.amount):''].filter(Boolean).join(' · ');
+  const row=`<div class="ck evr ${e.done[j]?'on':''}"><button class="box" data-a="evchk" data-v="${j}" aria-pressed="${!!e.done[j]}" aria-label="סימון ${esc(it)}">${e.done[j]?I.check:''}</button><button class="t" data-a="evItem" data-v="${j}">${esc(it)}<small class="${det?'':'add'}">${det?esc(det):'+ פרטים'}</small></button></div>`;
+  h=h.replace(old,row)});
+ // expenses that came from an item are shown on the item itself, not twice
+ S.exp.filter(x=>x.ev===id&&x.item).forEach(x=>{h=h.replace(new RegExp(`<button class="ck" data-a="sheet" data-v="expEdit" data-id="${x.id}">.*?</button>`),'')});
+ return h};
+A.evItem=(e,d)=>{cur().xj=+d.v;sheet='evItem';render()};
+SH.evItem=()=>{const id=cur().id,j=cur().xj,it=EV[id].items[j],i=evInfo(id)[j]||{},x=itemExp(id,j);
+ return `<h2>${esc(it)}</h2><div class="field"><input class="inp" id="eit" value="${esc(i.t||'')}" placeholder="${esc(EVPH[it]||'מה סגרתן? שם, טלפון, פרטים')}" aria-label="פרטים" autocomplete="off"></div>
+<div class="field"><input class="inp" id="eia" inputmode="numeric" value="${x?x.amount:''}" placeholder="כמה עולה? (לא חובה)" aria-label="כמה עולה"></div><p class="xs mut" style="margin:-4px 2px 10px">הסכום נכנס לבד לתקציב של ${esc(EV[id].name)}.</p><button class="btn" data-a="evItemSave">שמירה</button>`};
+A.evItemSave=()=>{const id=cur().id,j=cur().xj,t=$('#eit').value.trim(),a=num($('#eia').value),inf=evInfo(id),e=evS(id);
+ inf[j]={t};let x=itemExp(id,j);
+ if(a){if(x)x.amount=a;else S.exp.push({id:'xi'+Date.now(),item:id+':'+j,name:EV[id].items[j],amount:a,ev:id,est:false,paid:false})}else if(x)S.exp=S.exp.filter(y=>y!==x);
+ if(t||a)e.done[j]=true;sheet=null;render();if(a)toast('נשמר ונכנס לתקציב ✓')};
+
+// ---------- the wedding day: one festive timeline, morning to dancing ----------
+const defTL2=()=>[['08:30','ארוחת בוקר','עם השושבינות'],['09:30','מגיעים למקום ההתארגנות',''],['10:00','איפור ושיער',''],['13:00','הצלם מגיע','צילומי התארגנות'],['15:30','צילומי זוג',''],['17:30','הסעה לאולם',''],['18:30','ספקים מגיעים לאולם','די-ג׳יי ועיצוב'],['19:30','קבלת פנים',''],['20:30','חופה',''],['21:00','ארוחה וריקודים','']].map(([t,a,b],j)=>({id:'l'+j,time:t,title:a,note:b}));
+const vname=k=>{const v=S.closed[k]&&S.vendors.find(x=>x.id===S.closed[k]);return v?v.name:''};
+const autoNote=x=>x.note||(x.title==='איפור ושיער'?[vname('makeup'),vname('hair')].filter(Boolean).join(' ו'):x.title==='הצלם מגיע'||x.title==='צילומי זוג'?vname('ph-photographer'):'');
+V.readyDay=()=>{S.timeline??=defTL2();const big=t=>t==='חופה';
+ return `<div class="scr daybg">${top('החגיגות',OLB)}<div class="center"><div class="eyebrow">${S.date?S.date.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'}):'היום הגדול'}</div><h1 style="margin:2px 0">הלו״ז של היום הגדול ♡</h1><p class="sm mut" style="margin:0 0 10px">מהבוקר ועד הריקודים. לחצי על שורה כדי לשנות.</p></div>
+<div class="fill scrl"><ol class="tl2">${S.timeline.map(x=>{const n=autoNote(x);return `<li class="${big(x.title)?'big':''}"><button data-a="sheet" data-v="tlEdit" data-id="${x.id}"><span class="tm2">${x.time}</span><span class="pearl" aria-hidden="true">${big(x.title)?I.heart:''}</span><span class="grow"><b>${esc(x.title)}</b><small class="${n?'':'add'}">${n?esc(n):'+ פרטים'}</small></span></button></li>`}).join('')}</ol>
+<button class="lnk" data-a="tlAdd" style="color:var(--acc)">+ להוסיף ללו״ז</button></div>
+<button class="btn" data-a="shareTL" style="margin-top:8px">לשתף עם השושבינות והספקים</button></div>`};
+A.tlAdd=()=>{S.timeline??=defTL2();const x={id:'l'+Date.now(),time:'12:00',title:'',note:''};S.timeline.push(x);cur().xid=x.id;sheet='tlEdit';render()};
+// the edit sheet: say what each field is for; an empty new row is removed if left without a name
+const _tlEditSH=SH.tlEdit;SH.tlEdit=()=>_tlEditSH().replace('<h2>עריכה</h2>','<h2>שורה בלו״ז</h2>').replace('id="tln" value','id="tln" placeholder="מה קורה? (למשל: מגיעה לאולם)" value').replace('placeholder="הערה (לא חובה)"','placeholder="פרטים: כתובת, שם, טלפון (לא חובה)"');
+const _tlSaveA=A.tlSave;A.tlSave=()=>{if(!$('#tln').value.trim()){toast('צריך לכתוב מה קורה');return}_tlSaveA()};
+const _closeSheetT=A.closeSheet;A.closeSheet=(e,d)=>{if(sheet==='tlEdit'&&S.timeline)S.timeline=S.timeline.filter(y=>y.title);_closeSheetT(e,d)};
+// the "wedding day" screen in the menu shows the same festive timeline
+const tl2List=()=>{S.timeline??=defTL2();return `<ol class="tl2" style="margin-bottom:8px">${S.timeline.map(x=>{const n=autoNote(x),big=x.title==='חופה';return `<li class="${big?'big':''}"><button data-a="sheet" data-v="tlEdit" data-id="${x.id}"><span class="tm2">${x.time}</span><span class="pearl" aria-hidden="true">${big?I.heart:''}</span><span class="grow"><b>${esc(x.title)}</b><small class="${n?'':'add'}">${n?esc(n):'+ פרטים'}</small></span></button></li>`}).join('')}</ol>`};
+const _wdayV=V.wday;V.wday=()=>{S.timeline??=defTL2();return _wdayV().replace(/<div class="card" style="padding:2px 14px;margin-bottom:8px">(<button class="tlr"[\s\S]*?)<\/div>(?=\s*(<div class="card"|<button class="card ce"))/,tl2List())};
