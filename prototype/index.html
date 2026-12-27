@@ -1377,7 +1377,7 @@ const CHK={
  producer:['מה בדיוק היא עושה לפני ומה ביום עצמו','כמה פגישות כלולות','יש לה עוזרת ביום?'],
  readyplace:['יש אור טבעי לצילומים?','מאיזו שעה אפשר להגיע ועד מתי','כמה זמן נסיעה משם לאולם'],
  rabbi:['מורשה לערוך חופה ברבנות?','נפגש איתכם לפני החתונה?','מוכן להתאים את הטקס אליכם?']};
-S.chkSeen={};KEEP.push('chkSeen');
+S.chkSeen={}; // prototype: the see-through checklist shows again on every visit (not saved)
 const chkName=id=>id==='photo'?'הצלם':id==='venue'?'האולם':id==='dj'?'הדי-ג׳יי':catName(id);
 const _render3=render;render=function(){_render3();const o=document.querySelector('.chk-ov');if(o)o.remove();const c=cur();if(c.s!=='vtask'||sheet||window.__NOTIP||S.celebrate)return;
  const id=c.id,L=CHK[tipKey(id)];if(!L||S.chkSeen[id])return;
