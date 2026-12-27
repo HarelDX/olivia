@@ -648,7 +648,7 @@ const _plan2=V.plan;V.plan=()=>{let h=_plan2();const i=curStage();
 const _task2=A.task;A.task=(e,d)=>{S.tappedNode=true;_task2(e,d)};
 
 // ---------- first-time guidance: "tap here" ----------
-KEEP.push('tourHome','tourPlan','tappedNode');
+// prototype: the guidance tour and 'tap me' pins show again on every visit (not saved)
 const TOURS={home:{flag:'tourHome',steps:[['.htask','מתחילים מרשימת המוזמנים. לחצי כאן ונסביר למה ♡'],['.tabs','כאן עוברים בין המסכים: הבית, המסע שלי, התקציב והמוזמנים'],['.hm .menub','כאן נמצא כל השאר: לוח שנה, השראה, אישורי הגעה ועוד'],['.hsay','כאן אוליביה מדברת איתך. לחצי כדי לשאול אותה כל דבר']]},
  plan:{flag:'tourPlan',steps:[['.pn[data-a=task]','כל עיגול הוא משימה. לחצי עליו כדי לפתוח'],['.stg','כאן עוברים בין השלבים, לפי הזמן שנשאר לחתונה'],['.hdr .olb','יש שאלה? לחצי כאן ואוליביה תעזור']]}};
 let tourStep=0;
