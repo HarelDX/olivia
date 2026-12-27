@@ -1,8 +1,8 @@
 const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const ctx=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:1});
 await ctx.addInitScript(()=>{window.__NOTOUR=1;localStorage.setItem('olivia-proto-v1',JSON.stringify({S:{name:'נועה',user:'noa',groom:'דניאל',date:'2027-06-20T00:00:00.000Z'}}))});
 const p=await ctx.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));
-const routes=[['home'],['plan'],['budget'],['guests'],['vtask','venue'],['vtask','dj'],['vtask','dress'],['photoWant','photo'],['task','kit'],['event','henna'],['events'],['rsvp'],['rsvpGuest'],['seating'],['store'],['product','p1'],['insp'],['cal'],['prep'],['share'],['wday'],['after'],['settings'],['startHere']];
-const sheets=['menu','olivia','expense','forgot','whatif','budgetSet','contacts','guest','theme','appt','more','stips'];
+const routes=[['home'],['plan'],['budget'],['guests'],['vtask','venue'],['vtask','dj'],['vtask','dress'],['photoWant','photo'],['task','kit'],['event','henna'],['events'],['rsvp'],['rsvpGuest'],['seating'],['store'],['product','p1'],['insp'],['cal'],['prep'],['share'],['wday'],['after'],['settings'],['startHere'],['task','chuppah'],['task','songs'],['parentAdd'],['login']];
+const sheets=['sms','weekly','parentLink','menu','olivia','expense','forgot','whatif','budgetSet','contacts','guest','theme','appt','more','stips'];
 const agg={};const add=(k,v)=>{(agg[k]??=new Set()).add(v)};
 const check=async(name)=>{const r=await p.evaluate(()=>{const out={small:[],nolabel:[],contrast:[],overflow:false};
  const lum=c=>{const m=c.match(/[\d.]+/g);if(!m)return null;const [r,g,b,a=1]=m.map(Number);if(a<.5)return null;const f=x=>{x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};

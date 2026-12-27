@@ -1,0 +1,25 @@
+const { chromium, devices } = require('playwright');
+(async () => {
+  const b = await chromium.launch();
+  const p = await b.newPage({ ...devices['iPhone 13'] , deviceScaleFactor:2}); await p.addInitScript(()=>{window.__NOTOUR=1;window.__NOTIP=1});
+  const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  let k=0; const shot=async n=>{await p.waitForTimeout(350);
+    const of=await p.evaluate(()=>{const s=document.querySelector('.scr');return s?[s.scrollHeight,s.clientHeight]:null});
+    if(of&&of[0]>of[1]+2) errs.push('OVERFLOW '+n+' '+of);
+    await p.screenshot({path:`appshots/${String(++k).padStart(2,'0')}-${n}.png`})};
+  const c=async s=>{await p.locator(s).first().click()};
+  const t=async s=>{await p.getByText(s,{exact:true}).first().click()};
+  await p.goto('http://localhost:4176/'); await shot('opening');
+  await t('בואי נתחיל'); await p.fill('#f1','נועה'); await p.fill('#f2','050-1234567'); await shot('register');
+  await c('[data-v=date]'); await shot('date'); await c('[data-a=day][data-v="20"]'); await shot('register-done');
+  await c('[data-a=register]');await p.waitForSelector('#sms');await p.fill('#sms','1234');await p.click('[data-a=smsOk]'); await shot('welcome'); await t('קדימה');
+  await p.fill('#g','דניאל'); await shot('q1'); await c('#kn');
+  await shot('q2'); await t('150–300'); await p.waitForTimeout(400); await shot('q3'); await t('גן אירועים'); await p.waitForTimeout(400);
+  await shot('q4'); await t('שמלה'); await c('[data-v=knowDone]'); await shot('done'); await t('המשך'); await shot('calendar');
+  await t('חברי את היומן שלי'); await shot('calperm'); await c('.ios-bt [data-v=cal]'); await shot('home');
+  await c('.starthere'); await shot('start-here'); await c('[data-a=go][data-v=guests]'); await shot('guests'); await c('[data-v=guest]'); await p.fill('#gn','סבתא רחל'); await p.fill('#gp','052-9998877'); await t('זוג'); await shot('add-guest'); await c('[data-a=addGuest]'); await shot('guests-after'); await c('[data-v=contacts]'); await shot('contacts'); await c('[data-a=cside][data-v="צד החתן"]'); await c('.ctc >> nth=0'); await c('.ctc >> nth=2'); await shot('contacts-sel'); await c('[data-a=cadd]'); await shot('guests-contacts');
+  await c('[data-a=back]'); await c('[data-a=back]'); await c('[data-a=tab][data-v=plan]'); await shot('plan'); await c('[data-a=stage][data-v="1"]'); await shot('stages'); await c('[data-a=stage][data-v="0"]');
+  await c('[data-a=task][data-v=venue]'); await c('[data-a=vendor]'); await c('[data-a=vqset][data-k=ot][data-v="כן"]'); await c('[data-a=vqset][data-k=kosher][data-v="לא"]');await p.waitForTimeout(400);
+const of=await p.evaluate(()=>{const s=document.querySelector('.vq-list');return [s.scrollHeight,s.clientHeight]});console.log('list',of);
+await p.screenshot({path:'vtrap1.png'});await p.evaluate(()=>{const s=document.querySelector('.vq-list');s.scrollTop=9999});await p.waitForTimeout(300);await p.screenshot({path:'vtrap2.png'});
+console.log(errs.join('|')||'no errors');await b.close()})();

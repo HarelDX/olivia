@@ -861,3 +861,99 @@ const storeCue=()=>{const now=today.getTime(),soon=Object.entries(EV).filter(([k
 const _homeStore=V.home;V.home=()=>{const h=_homeStore(),c=storeCue();
  const card=`<button class="hstore" ${c.a}><span class="hs-i">${I.bag.replace(/width="\d+" height="\d+"/,'width="22" height="22"')}</span><span class="grow"><b>החנות של אוליביה</b><small>${esc(c.t)}</small></span><span class="hs-go" aria-hidden="true">←</span></button>`;
  return h.replace('<button class="hsay"',card+'<button class="hsay"')};
+
+// ================= bride walkthrough fixes (approved 27.12.2026) =================
+// ---------- 1. the next task moves on once there are guests and a venue ----------
+const _renderG=render;render=function(){if(!S.done.guests&&S.guests.length&&(S.closed.venue||(S.closedAlready||[]).includes('אולם')))S.done.guests=true;_renderG()};
+// ---------- 2. venue title ----------
+const _venueQ2=V.venueQ;V.venueQ=v=>_venueQ2(v).replace('>5 דברים לשאול באולם<','>מה לשאול באולם<');
+
+// ---------- 4. sign up and log in with a phone number and an SMS code ----------
+const phOk=p=>(p||'').replace(/\D/g,'').length>=9;
+const _registerV=V.register;V.register=()=>_registerV().replace(/<div style="display:flex;gap:10px"><div class="field" style="flex:1"><label for="f2">[\s\S]*?autocomplete="new-password"><\/div><\/div>/,
+ `<div class="field"><label for="f2">מספר טלפון</label><input class="inp" id="f2" data-k="user" value="${esc(S.user)}" inputmode="tel" autocomplete="tel" placeholder="050-0000000" dir="ltr" style="text-align:right"><small class="xs mut" style="display:block;margin-top:4px">נשלח קוד ב-SMS. בלי סיסמה לזכור ♡</small></div>`);
+let SMSFOR='';
+const _registerA=A.register;A.register=(e,d)=>{if(!phOk(S.user)){toast('צריך מספר טלפון');return}SMSFOR='register';sheet='sms';render()};
+SH.sms=()=>`<h2>קוד אימות</h2><p class="mut sm" style="margin:-4px 0 10px">שלחנו קוד ב-SMS ל-<span dir="ltr">${esc(SMSFOR==='login'?S._lph:S.user)}</span>. באב הטיפוס כל 4 ספרות עובדות.</p><div class="field"><input class="inp" id="sms" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="••••" aria-label="קוד אימות" style="text-align:center;letter-spacing:10px;font-size:22px"></div><button class="btn" data-a="smsOk">אישור</button><button class="lnk" data-a="smsAgain">לא קיבלתי קוד</button>`;
+A.smsAgain=()=>toast('שלחנו שוב ✓');
+A.smsOk=()=>{if(($('#sms').value||'').replace(/\D/g,'').length!==4){toast('הקוד הוא 4 ספרות');return}sheet=null;
+ if(SMSFOR==='register'){_registerA()}else{let a=null;try{a=JSON.parse(localStorage.getItem(ACCT)||'null')}catch(e){}
+  if(!a||a.user.replace(/\D/g,'')!==S._lph.replace(/\D/g,'')){render();toast('לא מצאנו חשבון עם המספר הזה');return}
+  applyState(a.state);try{localStorage.setItem(LS,a.state)}catch(e){}if(DOC)DOC.set({state:a.state,at:Date.now()}).catch(()=>{});render();toast('שמחה שחזרת ♡')}};
+V.login=()=>`<div class="scr">${top()}<h1>שמחה שחזרת ♡</h1><p class="mut sm">נכנסים עם מספר הטלפון שאיתו נרשמת.</p>
+<div class="fill"><div class="field"><label for="lph">מספר טלפון</label><input class="inp" id="lph" inputmode="tel" autocomplete="tel" placeholder="050-0000000" dir="ltr" style="text-align:right"></div></div>
+<button class="btn" data-a="login">שליחת קוד</button></div>`;
+A.login=()=>{const p=$('#lph').value;if(!phOk(p)){toast('צריך מספר טלפון');return}S._lph=p;SMSFOR='login';sheet='sms';render()};
+SH.logout=()=>`<h2>להתנתק?</h2><p class="mut">הכל נשמר. נכנסים שוב עם מספר הטלפון וקוד ב-SMS.</p><button class="btn" data-a="logout">כן, להתנתק</button><button class="lnk" data-a="closeSheet">להישאר</button>`;
+
+// ---------- 5. who pays? ----------
+S.payer??={};
+const PAY=()=>[['us','אנחנו'],['mine','ההורים שלי'],['his',`ההורים של ${S.groom||'החתן'}`]];
+const payerChips=(cur0,act,id)=>`<div class="payer"><span class="xs mut">מי משלם?</span>${PAY().map(([k,l])=>`<button class="chip ${cur0===k?'on':''}" data-a="${act}" data-v="${k}"${id?` data-id="${id}"`:''} aria-pressed="${cur0===k}">${esc(l)}</button>`).join('')}</div>`;
+const _closedPay=V.closed;V.closed=()=>{const h=_closedPay().replace(/<div class="circle" style="width:\d+px;height:\d+px;margin-bottom:6px;color:var\(--acc\)">[\s\S]*?<\/div>(?=<h1)/,''),id=cur().id;return h.replace(/(data-v="unclose">שינוי<\/button><\/p><\/div>)/,m=>m+payerChips(S.payer[id]||'us','payer',id))};
+A.payer=(e,d)=>{S.payer[d.id]=d.v;render()};
+const _expenseSH=SH.expense;SH.expense=()=>_expenseSH().replace('<button class="btn" data-a="addExp">',payerChips(XP.payer||'us','xpay')+'<button class="btn" data-a="addExp">');
+A.xpay=(e,d)=>{const a=$('#xn').value,b=$('#xa').value;XP.payer=d.v;render();$('#xn').value=a;$('#xa').value=b};
+const _addExpP=A.addExp;A.addExp=()=>{const p=XP.payer||'us',n=S.exp.length;_addExpP();if(S.exp.length>n)S.exp[S.exp.length-1].payer=p;XP.payer='us'};
+const whoPays=()=>{const t={us:0,mine:0,his:0};commit().forEach(r=>{const k=r.v?(S.payer[r.id]||'us'):r.x?(r.x.payer||'us'):'us';t[k]+=r.tot});return t};
+const _budgetPay=V.budget;V.budget=()=>{const h=_budgetPay(),t=whoPays();if(!t.mine&&!t.his)return h;
+ const line=`<div class="whopays"><span class="xs mut">מי משלם</span>${PAY().filter(([k])=>t[k]).map(([k,l])=>`<span><small>${esc(l)}</small><b>${fmt(t[k])}</b></span>`).join('')}</div>`;
+ return h.replace(/(נשאר לשלם<\/span><b>[^<]*<\/b><\/div><\/div>)/,m=>m+line)};
+
+// ---------- 6 + 7. "our chuppah" and "our songs": fill in, send in one tap ----------
+S.fill??={};
+TK.songs={...TK.songs,t:'השירים שלנו',why:'השירים של הרגעים הכי מרגשים. ממלאים ושולחים לדי-ג׳יי.',fields:[['in','כניסה לחופה','שם השיר'],['glass','שבירת הכוס','שם השיר'],['hall','כניסה לאולם','שם השיר'],['slow','ריקוד ראשון','שם השיר'],['no','לא להשמיע','שירים או סגנונות','wide']],send:{to:'dj',l:'לשלוח לדי-ג׳יי',head:'השירים שלנו'}};
+TK.chuppah={t:'החופה שלנו',icon:I.heart,why:'מי מכובד בחופה. ממלאים ושולחים לרב.',fields:[['w1','עד ראשון','שם'],['w2','עד שני','שם'],['ket','קריאת הכתובה','שם'],['poles','מחזיקי המוטות','4 שמות','wide'],['sheva','שבע ברכות','שמות','wide'],['walk','מי מלווה אותך לחופה','למשל: ההורים']],send:{to:'rabbi',l:'לשלוח לרב',head:'הכיבודים בחופה'}};
+{const st=JR.find(s=>s.tasks.includes('songs'));if(st&&!st.tasks.includes('chuppah'))st.tasks.splice(st.tasks.indexOf('songs')+1,0,'chuppah')}
+const fillS=id=>(S.fill[id]??={});
+const _taskF=V.task;V.task=()=>{const id=cur().id,k=TK[id];if(!k||!k.fields)return _taskF();const f=fillS(id),n=k.fields.filter(x=>(f[x[0]]||'').trim()).length;
+ return `<div class="scr">${top(JR[JR.findIndex(s=>s.tasks.includes(id))]?.title||'המסע שלי',OLB)}<h1 style="margin-bottom:4px">${esc(k.t)}</h1><p class="sm mut" style="margin:0 0 10px">${esc(k.why||'')}</p>
+<div class="card fill scrl" style="padding:6px 14px">${k.fields.map(([key,l,ph,w])=>`<div class="frow ${w?'wide':''}"><label for="fl-${key}">${esc(l)}</label><input class="inp" id="fl-${key}" data-fill="${id}" data-key="${key}" value="${esc(f[key]||'')}" placeholder="${esc(ph)}" autocomplete="off"></div>`).join('')}</div>
+<div style="display:flex;gap:8px;margin-top:8px"><button class="btn sec" data-a="fillSend" data-v="${id}" style="flex:1">${k.send.l}</button><button class="btn ${S.done[id]?'sec':''}" data-a="toggle" data-v="${id}" style="flex:1">${S.done[id]?'בוצע ✓':n===k.fields.length?'סיימתי ♡':'סימנתי כבוצע'}</button></div>${hideLnk(id)}</div>`};
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.fill){fillS(t.dataset.fill)[t.dataset.key]=t.value}});
+A.fillSend=(e,d)=>{const k=TK[d.v],f=fillS(d.v),rows=k.fields.filter(x=>(f[x[0]]||'').trim());if(!rows.length){toast('קודם ממלאים לפחות שורה אחת');return}
+ const who=vname(k.send.to),txt=`היי${who?' '+who:''}, כאן ${S.name} ♡\n${k.send.head}:\n${rows.map(x=>`${x[1]}: ${f[x[0]]}`).join('\n')}`;
+ navigator.clipboard?.writeText(txt).catch(()=>{});toast(`בגרסה האמיתית: נשלח בוואטסאפ${who?' ל'+who:''} ✓`)};
+// shortcuts from the wedding-day screen and the menu
+const _menuSH2=SH.menu;SH.menu=()=>_menuSH2().replace(/(<button class="tile" data-a="menuGo" data-v="wday">)/,`<button class="tile" data-a="menuTask" data-v="chuppah"><span>${I.heart.replace(/width="\d+" height="\d+"/,'width="26" height="26"')}</span>החופה שלנו</button><button class="tile" data-a="menuTask" data-v="songs"><span>${I.music.replace(/width="\d+" height="\d+"/,'width="26" height="26"')}</span>השירים שלנו</button>$1`);
+A.menuTask=(e,d)=>{sheet=null;go('task',{id:d.v})};
+
+// ---------- 8. envelopes for the wedding day ----------
+S.tips??={};
+const TIPS=['מלצרים','ברמנים','די-ג׳יי','צלמים','נהג ההסעה'];
+const _wdayEnv=V.wday;V.wday=()=>{const h=_wdayEnv(),tot=TIPS.reduce((a,t)=>a+num(S.tips[t]||''),0);
+ const card=`<div class="card" style="padding:8px 14px;margin-bottom:8px"><b class="sm">מעטפות ליום</b><p class="xs mut" style="margin:2px 0 6px">טיפים מכינים מראש, ומישהו אחר מחלק. את רק תיהני ♡</p>
+${TIPS.map(t=>`<div class="tiprow"><span class="sm">${t}</span><input class="inp" data-tip="${t}" inputmode="numeric" value="${esc(S.tips[t]||'')}" placeholder="₪" aria-label="טיפ ל${t}"></div>`).join('')}
+<div class="tiprow"><span class="sm">מי מחזיק את המעטפות?</span><input class="inp" data-tip="_holder" value="${esc(S.tips._holder||'')}" placeholder="למשל: אבא" aria-label="מי מחזיק את המעטפות"></div>
+${tot?`<p class="xs" style="margin:6px 0 0">סה״כ טיפים: <b>${fmt(tot)}</b></p>`:''}</div>`;
+ return h.replace('<button class="card ce" data-a="go" data-v="task" data-id="kit"',card+'<button class="card ce" data-a="go" data-v="task" data-id="kit"')};
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.tip){S.tips[t.dataset.tip]=t.value;setTimeout(()=>{const L=$('.fill.scrl'),y=L?L.scrollTop:0;render();const L2=$('.fill.scrl');if(L2)L2.scrollTop=y},0)}});
+
+// ---------- 10. a weekly summary from Olivia ----------
+if(S.notif&&S.notif.week===undefined)S.notif.week=true;
+const weekMsg=()=>{const now=new Date(today.toDateString()),wk=new Date(+now+7*864e5);
+ const ap=calItems().filter(x=>x.d>=now&&x.d<wk&&!/מקדמה|יתרה|תשלום/.test(x.t)).slice(0,3).map(x=>`${x.t} (${ds2(x.d)})`);
+ const py=allPays().filter(p=>!p.paid&&p.date&&new Date(p.date)<wk).slice(0,2).map(p=>`${p.label} ל${p.name}: ${fmt(p.amount)}`);
+ const nx=nextTask();return `בוקר טוב ${S.name} ♡ השבוע שלך:\n${ap.length?'📅 '+ap.join(', '):'📅 אין פגישות השבוע'}\n${py.length?'💳 '+py.join(', '):'💳 אין תשלומים השבוע'}\n${nx?'✨ משימה אחת קטנה: '+tt(nx):'✨ הכל מסודר ♡'}`};
+const _settingsW=V.settings;V.settings=()=>_settingsW().replace(/(<button class="tog [^"]*" data-a="notif" data-v="task">)/,`<button class="tog ${S.notif.week?'on':''}" data-a="notif" data-v="week"><span>סיכום שבועי ביום ראשון</span><i></i></button>$1`).replace(/(<div class="card" style="padding:0 14px;margin-bottom:10px">[\s\S]*?<\/button><\/div>)/,m=>m.replace(/<\/div>$/,'')+`<button class="lnk xs" data-a="sheet" data-v="weekly" style="margin:0 0 6px">איך נראה הסיכום השבועי?</button></div>`);
+SH.weekly=()=>`<h2>הסיכום השבועי</h2><p class="mut sm" style="margin:-4px 0 8px">כל יום ראשון בבוקר, הודעה אחת. לא יותר.</p><div class="card sm" style="white-space:pre-line;line-height:1.7;padding:12px 14px">${esc(weekMsg())}</div><button class="btn" data-a="closeSheet" style="margin-top:10px">הבנתי ♡</button>`;
+
+// ---------- 11. a link for the parents to add their guests ----------
+let PL={side:'mine'};
+const _guestsPL=V.guests;V.guests=()=>{const h=_guestsPL();return h.replace(/(<\/div>)(\s*<\/div>\s*)$/,`<button class="lnk xs" data-a="sheet" data-v="parentLink" style="color:var(--acc);display:block;margin:2px auto 0">קישור להורים להוסיף מוזמנים ←</button>$1$2`)};
+SH.parentLink=()=>`<h2>קישור להורים</h2><p class="mut sm" style="margin:-4px 0 8px">ההורים מוסיפים את המוזמנים שלהם, והם נכנסים לרשימה בצד הנכון. את התקציב ושאר הדברים הם לא רואים.</p>
+<div class="chips" style="margin-bottom:10px">${[['mine','ההורים שלי'],['his',`ההורים של ${S.groom||'החתן'}`]].map(([k,l])=>`<button class="chip ${PL.side===k?'on':''}" data-a="plSide" data-v="${k}" aria-pressed="${PL.side===k}">${esc(l)}</button>`).join('')}</div>
+<button class="btn" data-a="plSend">שליחה בוואטסאפ</button><button class="lnk" data-a="plPreview">לראות מה ההורים רואים</button>`;
+A.plSide=(e,d)=>{PL.side=d.v;render()};
+A.plSend=()=>{sheet=null;render();toast('בגרסה האמיתית: נשלח קישור אישי בוואטסאפ ✓')};
+A.plPreview=()=>{sheet=null;go('parentAdd',{side:PL.side})};
+V.parentAdd=()=>{const side=cur().side==='his'?'צד החתן':'צד הכלה',mine=S.guests.filter(g=>g.addedBy===cur().side);
+ return `<div class="scr" style="background:#FFF8F6">${top('תצוגה של ההורים')}<h1 style="margin-bottom:2px">${esc(S.name)} ו${esc(S.groom||'…')} מתחתנים ♡</h1><p class="sm mut" style="margin:0 0 10px">הוסיפו את המוזמנים שלכם. הם נכנסים ישר לרשימה של הזוג.</p>
+<div class="field"><input class="inp" id="pan" placeholder="שם" aria-label="שם" autocomplete="off"></div><div style="display:flex;gap:8px"><div class="field" style="flex:2"><input class="inp" id="pap" inputmode="tel" placeholder="טלפון" aria-label="טלפון" dir="ltr" style="text-align:right"></div><div class="field" style="flex:1"><input class="inp" id="pas" inputmode="numeric" placeholder="כמה?" aria-label="כמה אנשים"></div></div>
+<button class="btn sec" data-a="paAdd">+ הוספה</button>
+<div class="card fill scrl" style="padding:2px 14px;margin-top:10px">${mine.length?mine.map(g=>`<div class="row" style="cursor:default"><b class="sm grow">${esc(g.name)}</b><span class="xs mut">${g.partySize}</span></div>`).join(''):`<p class="sm mut center" style="margin:16px 0">עוד לא הוספתם אף אחד</p>`}</div>
+<p class="xs mut center" style="margin:8px 0 0">${side} · נשמר אוטומטית</p></div>`};
+A.paAdd=()=>{const n=$('#pan').value.trim();if(!n){toast('צריך שם');return}const k=Math.max(1,num($('#pas').value)||1);
+ S.guests.push({id:'g'+Date.now(),name:n,phone:$('#pap').value.trim(),partySize:k,partyLabel:k===1?'יחיד':k===2?'זוג':k+' אנשים',side:cur().side==='his'?'צד החתן':'צד הכלה',priority:'must',addedBy:cur().side});render();toast('נוסף לרשימה ✓')};
+// test hook (only when the automated tests turn it on)
+if(window.__NOTOUR)window.__x=c=>eval(c);
