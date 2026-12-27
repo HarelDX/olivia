@@ -1,0 +1,180 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-20T14:17:00Z"
+ },
+ "title": "אוליביה – סטוריבורד",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "דף 1 · פתיחה",
+   "is_interactive": true
+  },
+  "Register.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "דף 2 · הרשמה",
+   "is_interactive": true
+  },
+  "Welcome.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "דף 2א · אחרי ההרשמה",
+   "is_interactive": true
+  },
+  "Know.dc.html": {
+   "x": 940,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "דף 3 · בואי נכיר",
+   "is_interactive": true
+  },
+  "KnowDone.dc.html": {
+   "x": 470,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "דף 3 · סיום ההיכרות",
+   "is_interactive": true
+  },
+  "Calendar.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 390,
+   "h": 844,
+   "title": "דף 3א · חיבור ליומן",
+   "is_interactive": true
+  },
+  "Home.dc.html": {
+   "x": 940,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "דף 4 · בית",
+   "is_interactive": true
+  },
+  "Tasks.dc.html": {
+   "x": 470,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "דף 5 · משימות",
+   "is_interactive": true
+  },
+  "TaskGuests.dc.html": {
+   "x": 0,
+   "y": 1928,
+   "w": 390,
+   "h": 844,
+   "title": "משימה 1 · רשימת מוזמנים",
+   "is_interactive": true
+  },
+  "VenueList.dc.html": {
+   "x": 940,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "משימה 2 · האולמות שלי",
+   "is_interactive": true
+  },
+  "VenueChecklist.dc.html": {
+   "x": 470,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "משימה 2 · צ'קליסט",
+   "is_interactive": true
+  },
+  "VenueCompare.dc.html": {
+   "x": 0,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "משימה 2 · השוואה",
+   "is_interactive": true
+  },
+  "VenueContract.dc.html": {
+   "x": -940,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "משימה 2 · חוזה",
+   "is_interactive": true
+  },
+  "VenueBudget.dc.html": {
+   "x": -470,
+   "y": 2892,
+   "w": 390,
+   "h": 844,
+   "title": "משימה 2 · תקציב",
+   "is_interactive": true
+  },
+  "PhotoQuiz.dc.html": {
+   "x": 940,
+   "y": 3856,
+   "w": 390,
+   "h": 844,
+   "title": "משימה 3 · אוליביה עוזרת לבחור",
+   "is_interactive": true
+  },
+  "PhotoAdvice.dc.html": {
+   "x": 470,
+   "y": 3856,
+   "w": 390,
+   "h": 844,
+   "title": "משימה 3 · ההמלצה של אוליביה",
+   "is_interactive": true
+  },
+  "PhotoVendors.dc.html": {
+   "x": 0,
+   "y": 3856,
+   "w": 390,
+   "h": 844,
+   "title": "משימה 3 · הספקים שלי",
+   "is_interactive": true
+  },
+  "PhotoChecklist.dc.html": {
+   "x": -470,
+   "y": 3856,
+   "w": 390,
+   "h": 844,
+   "title": "משימה 3 · צ'קליסט",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Register.dc.html",
+  "Welcome.dc.html",
+  "Know.dc.html",
+  "KnowDone.dc.html",
+  "Calendar.dc.html",
+  "Home.dc.html",
+  "Tasks.dc.html",
+  "TaskGuests.dc.html",
+  "VenueList.dc.html",
+  "VenueChecklist.dc.html",
+  "VenueCompare.dc.html",
+  "VenueBudget.dc.html",
+  "VenueContract.dc.html",
+  "PhotoQuiz.dc.html",
+  "PhotoAdvice.dc.html",
+  "PhotoVendors.dc.html",
+  "PhotoChecklist.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

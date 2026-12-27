@@ -1,0 +1,11 @@
+const {chromium,devices}=require('playwright');(async()=>{const b=await chromium.launch();const ctx=await b.newContext({...devices['iPhone 13'],deviceScaleFactor:1});
+await ctx.addInitScript(()=>{if(!sessionStorage.s){sessionStorage.s=1;localStorage.setItem('olivia-proto-v1',JSON.stringify({S:{name:'נועה',user:'noa',groom:'דניאל',date:'2027-06-20T00:00:00.000Z'}}))}});
+const p=await ctx.newPage();const er=[];p.on('pageerror',e=>er.push(e.message));const W=()=>p.waitForTimeout(350);let k=0;
+const shot=async n=>{const o=await p.evaluate(()=>{const f=document.querySelector('.scr');return f&&f.scrollHeight>f.clientHeight+2});await p.screenshot({path:`m2/${++k}-${n}.png`});if(o)console.log('OVERFLOW',n)};
+const c=async s=>{await p.locator(s).first().click({timeout:4000});await W()};
+await p.goto('http://localhost:4176/');await p.waitForTimeout(600);
+await c('.tabs [data-v=plan]');await c('[data-a=task][data-v=dj]');await c('[data-a=vendor]');await shot('dj-q');
+await c('[data-a=apptFor]');const t=new Date(Date.now()+864e5);await p.fill('#ad',t.toISOString().slice(0,10));await p.fill('#at','18:00');await c('[data-a=addAppt]');
+await c('.top [data-a=back]');await c('.top [data-a=back]');await c('.tabs [data-v=home]');await shot('home');
+await c('.remc');await shot('meet');await c('[data-a=vqset][data-v="הוא בעצמו"]');await shot('meet-answered');await c('.btn[data-a=back]');await shot('back-home');
+console.log(er.join(' | ')||'no errors');await b.close()})();
