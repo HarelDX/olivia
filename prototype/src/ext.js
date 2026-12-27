@@ -697,3 +697,16 @@ const _render3=render;render=function(){_render3();const o=document.querySelecto
  d.innerHTML=`<div class="chk-in"><div class="eyebrow">${esc(id==='photo'?'צילום':catName(id))} · לפני שמתחילים ♡</div><h2>מה חשוב לבדוק</h2><ul>${L.map(t=>`<li>${I.check||'✓'}<span>${esc(t)}</span></li>`).join('')}</ul></div><button class="btn" data-a="chkOk">יאללה, מתחילות ♡</button>`;
  $('#app').appendChild(d)};
 A.chkOk=()=>{S.chkSeen[cur().id]=true;persist();render()};
+
+// ---------- venue: "what venues don't always tell" (approved 27.12.2026) ----------
+const VTRAP=[['suppl','חייבים את הספקים של האולם (די-ג׳יי, עיצוב, הגברה)?','אפשר להביא ספקים משלנו? ואם לא, אפשר לכתוב בחוזה כמה הם עולים?'],
+ ['ot','יש תשלום על שעות נוספות?','עד איזו שעה האירוע כלול במחיר, וכמה עולה כל שעה נוספת?'],
+ ['kosher','משגיח כשרות ואבטחה בתשלום נפרד?','המשגיח והאבטחה כלולים במחיר המנה? אם לא, כמה הם עולים?']];
+const _venueQ=V.venueQ;V.venueQ=v=>{const h=_venueQ(v),a=vq(v);
+ const rows=VTRAP.map(([k,q,say])=>{const bad=a[k]==='כן';return `<div class="vq vtrap ${bad?'warn':''}"><div class="vq-q">${q}</div><div class="chips">${['כן','לא'].map(x=>`<button class="chip ${a[k]===x?'on':''}" data-a="vqset" data-k="${k}" data-r="1" data-v="${x}" aria-pressed="${a[k]===x}">${x}</button>`).join('')}</div>${bad?`<div class="vsay"><b>שווה לבדוק</b> · אפשר לשאול: "${say}"</div>`:''}</div>`}).join('');
+ const sec=`<div class="vtrap-h">מה אולמות לא תמיד מספרים</div>${rows}`;
+ const at=h.lastIndexOf('</div><button class="btn" data-a="back">');return at<0?h:h.slice(0,at)+sec+h.slice(at)};
+// contract check marks the same things
+if(DATA.findings&&DATA.findings.venue){const F=DATA.findings.venue;F.splice(2,0,{ok:true,title:'מינימום אורחים',detail:'250 מנות'},{ok:false,title:'ספקים של האולם',detail:'לא כתוב אם אפשר להביא ספקים משלכם. בקשי שיוסיפו'},{ok:true,title:'משגיח ואבטחה',detail:'כלולים במחיר המנה'});F.sort((x,y)=>x.ok-y.ok)}
+
+const _contractA=V.contract;V.contract=()=>_contractA().replace(/<span class="dot" style="background:var\(--ok\)">✓<\/span>/g,'<span class="dot" style="background:var(--ok)" role="img" aria-label="תקין">✓</span>').replace(/<span class="dot" style="background:var\(--warn\)">!<\/span>/g,'<span class="dot" style="background:var(--warn)" role="img" aria-label="לבדיקה">!</span>');

@@ -149,3 +149,16 @@ textarea.inp{min-height:120px;padding:10px 14px;line-height:1.5;resize:none}
 .chk-n{font-size:14px;color:var(--mut);margin:14px 0 0}
 .chk-ov .btn{margin:0}
 @media (prefers-reduced-motion:reduce){.chk-ov{animation:none}}
+.vtrap-h{font-weight:700;font-size:15px;margin:14px 2px 6px;color:var(--ink)}
+.vtrap{transition:background .2s}
+.vtrap.warn{background:#FBEFE3;border:1px solid #EBCFB2}
+.vsay{font-size:13px;line-height:1.5;color:#7A4A22;margin-top:8px}
+.vsay b{color:#9A5418}
+.vq.vtrap{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding-top:10px;padding-bottom:10px}
+.vq.vtrap .vq-q{margin:0;font-size:15px}
+.vq.vtrap .chips{margin:0;flex-wrap:nowrap}
+.vq.vtrap .vsay{grid-column:1/-1;margin-top:2px}
+.card.fill:has(> .f){overflow-y:auto}
+.f{padding:8px 0}.f:last-child{border-bottom:0}
+.f .pill{display:none}
+.f .dot{flex:none}
