@@ -1565,7 +1565,9 @@ A.exportAll=()=>{const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,L=[];
  L.push([],['הוצאות'],['על מה','סכום','שולם']);S.exp.filter(x=>!x.est).forEach(x=>L.push([x.name,x.amount,x.paid?'כן':'לא']));
  if(S.timeline){L.push([],['לו״ז היום הגדול'],['שעה','מה','פרטים']);S.timeline.forEach(x=>L.push([x.time,x.title,x.note]))}
  const csv='\ufeff'+L.map(r=>r.map(q).join(',')).join('\r\n');
- try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='olivia-my-data.csv';document.body.appendChild(a);a.click();a.remove();toast('הקובץ ירד ✓ אפשר לפתוח באקסל')}catch(e){toast('לא הצלחנו להוריד. נסי שוב')}};
+ const name='olivia-my-data.csv',ok=()=>toast('הקובץ ירד ✓ אפשר לפתוח באקסל'),fail=()=>toast('לא הצלחנו להוריד. נסי שוב');
+ const viaLink=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();ok()}catch(e){fail()}};
+ if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{if(!d){viaLink();return}d.save({filename:name,data:csv}).then(ok,e=>{if(!(e&&/cancel|declin|abort/i.test(String(e.code||e.message))))fail()})},viaLink)}else viaLink()};
 
 // settings: log out + offline preview; menu + after-wedding: gifts
 const _settingsV2=V.settings;V.settings=()=>_settingsV2().replace('<button class="row" data-a="sheet" data-v="delAcc"','<button class="row" data-a="sheet" data-v="logout"><b class="grow sm">התנתקות</b>'+I.chev+'</button><button class="row" data-a="sheet" data-v="delAcc"').replace('שמירת כל המידע שלי</b>','להוריד את כל המידע שלי (אקסל)</b>').replace(/(<p class="xs mut center"[^>]*>[^<]*<\/p>)/,'$1<button class="lnk xs" data-a="fakeOff" style="margin:4px auto 0;display:block">לראות איך זה נראה בלי אינטרנט (רק באב הטיפוס)</button>');
