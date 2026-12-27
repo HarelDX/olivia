@@ -184,3 +184,16 @@ textarea.inp{min-height:120px;padding:10px 14px;line-height:1.5;resize:none}
 .offbar{position:sticky;top:0;z-index:30;background:#5B4A44;color:#fff;font-size:13px;line-height:1.45;padding:8px 14px;text-align:center}
 .add{color:var(--acc);font-weight:600}
 .hebd{font-size:13px;color:var(--mut);text-align:center;margin-top:2px}
+.hstore{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin:8px 0 0;padding:8px 14px;border:1px solid #EED9C8;border-radius:20px;background:linear-gradient(100deg,#FFF6EC,#FCEBEF);font:inherit;color:var(--ink);text-align:start;cursor:pointer;box-shadow:0 4px 14px rgba(168,68,106,.06)}
+.hstore .hs-i{width:38px;height:38px;flex:none;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--acc)}
+.hstore b{display:block;font-size:15px}
+.hstore small{display:block;font-size:12.5px;color:var(--mut)}
+.hstore .hs-go{color:var(--acc);font-weight:700}
+.hm .frame{width:140px;height:140px}
+.hebd2{letter-spacing:0;font-weight:700}
+.hstore{margin-top:8px}
+.hsay{margin-top:8px}
+.hm .frame{width:128px;height:128px}
+.hm .mono{font-size:28px;margin-top:0}
+.hstore{min-height:52px;padding:6px 14px}
+.hstore .hs-i{width:34px;height:34px}

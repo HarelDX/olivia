@@ -451,7 +451,7 @@ V.home=()=>{const nx=nextTask();const d=S.date;const ds=d?`${String(d.getDate())
  const tip=nx&&CATS[nx]?`כשמוצאים ${CATS[nx].name.split(' ')[0]} שמעניין, מוסיפים אותו ל״המסע שלי״ ואני עוזרת לבדוק ולהשוות.`:T.home.dailyLines[0];
  return `<div class="scr hm">${BG}<button class="menub" data-a="sheet" data-v="menu" aria-label="הכל באוליביה">${I.menu}</button><div class="gr">${greet()}, ${esc(S.name)} ♡</div>
 <div class="frame"><svg viewBox="0 0 200 200"><defs><clipPath id="hc"><path d="${SC1}"/></clipPath></defs><path d="${SC2}" fill="#fff"/><g clip-path="url(#hc)"><g transform="translate(8 8) scale(.92)">${pic}</g></g></svg><label class="cam" aria-label="העלאת תמונה שלכם"><input type="file" accept="image/*" data-k="photo">${I.camS}</label></div>
-<div class="mono">${esc(S.name)}${S.groom?` <span>&</span> ${esc(S.groom)}`:''}</div>${ds?`<div class="datep">${ds}</div>${S.date?`<div class="hebd">${hebDate(S.date)}</div>`:''}`:`<button class="datep nd" data-a="sheet" data-v="date">התאריך עוד לא נקבע</button>`}
+<div class="mono">${esc(S.name)}${S.groom?` <span>&</span> ${esc(S.groom)}`:''}</div>${ds?`<div class="datep">${ds}<span class="hebd2"> · ${hebDate(S.date)}</span></div>`:`<button class="datep nd" data-a="sheet" data-v="date">התאריך עוד לא נקבע</button>`}
 <div class="hrow"><div class="stamp">${S.date?`<div><b>${days()}</b><span>${T.home.daysToWedding}</span></div>`:`<div><span class="stamp-r">${I.rings}</span><span>מאורסים ♡</span></div>`}</div>
 ${nx?`<button class="htask" data-a="task" data-v="${nx}"><small>המשימה הבאה</small><b>${esc(tt(nx))}</b><span class="go">בואי נתחיל ←</span></button>`:`<div class="htask"><b>כל המשימות בוצעו ♡</b></div>`}</div>
 <div class="hmini"><button data-a="go" data-v="cal"><small>הפגישה הבאה</small><b>${ap?esc(ap.t):'אין עדיין'}</b>${ap?`<small>${ds2(ap.d)}</small>`:''}</button><button data-a="tab" data-v="budget"><small>התשלום הבא</small><b>${up?fmt(up.amount):'אין עדיין'}</b>${up?`<small>${up.date?ds2(new Date(up.date)):'ביום החתונה'}</small>`:''}</button><button data-a="tab" data-v="guests"><small>מוזמנים</small><b>${guestTot()}</b>${np?`<i>${np} בלי טלפון</i>`:''}</button></div>
@@ -852,3 +852,12 @@ const _settingsV2=V.settings;V.settings=()=>_settingsV2().replace('<button class
 const _menuSH=SH.menu;SH.menu=()=>_menuSH().replace(/(<button class="tile" data-a="menuGo" data-v="after">)/,`<button class="tile" data-a="menuGo" data-v="gifts"><span>${I.heart.replace(/width="\d+" height="\d+"/,'width="26" height="26"')}</span>המתנות שקיבלנו</button>$1`);
 const _afterV=V.after;V.after=()=>_afterV().replace(/(הודעת תודה לאורחים[\s\S]*?<\/span><\/button>)/,m=>m+`<button class="ck" data-a="go" data-v="gifts"><span class="box" style="border-color:transparent;color:var(--acc)">♡</span><span class="t">המתנות שקיבלנו<small>${Object.keys(S.gifts).length?fmt(giftTot())+' · '+Object.keys(S.gifts).length+' אורחים':'לרשום מי נתן מה'}</small></span></button>`).replace('>שמירת כל המידע שלי</button>','>להוריד את כל המידע שלי (אקסל)</button>');
 // gifts are not saved between visits (prototype saves only registration)
+
+// ---------- the gift store on the home screen: visible, never pushy (27.12.2026) ----------
+const storeCue=()=>{const now=today.getTime(),soon=Object.entries(EV).filter(([k,e])=>e.shop&&S.ev[k]&&S.ev[k].date).map(([k,e])=>({k,e,d:new Date(S.ev[k].date).getTime()})).filter(x=>x.d>=now&&x.d-now<90*864e5).sort((a,b)=>a.d-b.d)[0];
+ if(soon){const g=S.ev[soon.k].guests;return {t:`ל${soon.e.name}: מתנות${g?` ל-${g} אורחות`:' לאורחות'}`,a:`data-a="shopFor" data-v="${soon.e.shop}" data-id="${soon.k}"`}}
+ if(S.date&&days()<=60)return {t:'ליום החתונה: מתנות לשושבינות ולמשפחה',a:'data-a="shopFor" data-v="ready" data-id="ready"'};
+ return {t:'מארזים לחינה, להפרשת חלה ולשושבינות',a:'data-a="menuGo" data-v="store"'}};
+const _homeStore=V.home;V.home=()=>{const h=_homeStore(),c=storeCue();
+ const card=`<button class="hstore" ${c.a}><span class="hs-i">${I.bag.replace(/width="\d+" height="\d+"/,'width="22" height="22"')}</span><span class="grow"><b>החנות של אוליביה</b><small>${esc(c.t)}</small></span><span class="hs-go" aria-hidden="true">←</span></button>`;
+ return h.replace('<button class="hsay"',card+'<button class="hsay"')};
