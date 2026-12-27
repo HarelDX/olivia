@@ -181,3 +181,6 @@ textarea.inp{min-height:120px;padding:10px 14px;line-height:1.5;resize:none}
 .tl2 li.big .pearl{width:30px;height:30px;margin-inline:-6px;background:var(--acc)}
 .tl2 li.big .pearl svg{width:16px;height:16px}
 .tl2 li.big b{font-size:17px;color:var(--acc)}
+.offbar{position:sticky;top:0;z-index:30;background:#5B4A44;color:#fff;font-size:13px;line-height:1.45;padding:8px 14px;text-align:center}
+.add{color:var(--acc);font-weight:600}
+.hebd{font-size:13px;color:var(--mut);text-align:center;margin-top:2px}

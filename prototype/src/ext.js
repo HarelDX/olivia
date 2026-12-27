@@ -451,7 +451,7 @@ V.home=()=>{const nx=nextTask();const d=S.date;const ds=d?`${String(d.getDate())
  const tip=nx&&CATS[nx]?`כשמוצאים ${CATS[nx].name.split(' ')[0]} שמעניין, מוסיפים אותו ל״המסע שלי״ ואני עוזרת לבדוק ולהשוות.`:T.home.dailyLines[0];
  return `<div class="scr hm">${BG}<button class="menub" data-a="sheet" data-v="menu" aria-label="הכל באוליביה">${I.menu}</button><div class="gr">${greet()}, ${esc(S.name)} ♡</div>
 <div class="frame"><svg viewBox="0 0 200 200"><defs><clipPath id="hc"><path d="${SC1}"/></clipPath></defs><path d="${SC2}" fill="#fff"/><g clip-path="url(#hc)"><g transform="translate(8 8) scale(.92)">${pic}</g></g></svg><label class="cam" aria-label="העלאת תמונה שלכם"><input type="file" accept="image/*" data-k="photo">${I.camS}</label></div>
-<div class="mono">${esc(S.name)}${S.groom?` <span>&</span> ${esc(S.groom)}`:''}</div>${ds?`<div class="datep">${ds}</div>`:`<button class="datep nd" data-a="sheet" data-v="date">התאריך עוד לא נקבע</button>`}
+<div class="mono">${esc(S.name)}${S.groom?` <span>&</span> ${esc(S.groom)}`:''}</div>${ds?`<div class="datep">${ds}</div>${S.date?`<div class="hebd">${hebDate(S.date)}</div>`:''}`:`<button class="datep nd" data-a="sheet" data-v="date">התאריך עוד לא נקבע</button>`}
 <div class="hrow"><div class="stamp">${S.date?`<div><b>${days()}</b><span>${T.home.daysToWedding}</span></div>`:`<div><span class="stamp-r">${I.rings}</span><span>מאורסים ♡</span></div>`}</div>
 ${nx?`<button class="htask" data-a="task" data-v="${nx}"><small>המשימה הבאה</small><b>${esc(tt(nx))}</b><span class="go">בואי נתחיל ←</span></button>`:`<div class="htask"><b>כל המשימות בוצעו ♡</b></div>`}</div>
 <div class="hmini"><button data-a="go" data-v="cal"><small>הפגישה הבאה</small><b>${ap?esc(ap.t):'אין עדיין'}</b>${ap?`<small>${ds2(ap.d)}</small>`:''}</button><button data-a="tab" data-v="budget"><small>התשלום הבא</small><b>${up?fmt(up.amount):'אין עדיין'}</b>${up?`<small>${up.date?ds2(new Date(up.date)):'ביום החתונה'}</small>`:''}</button><button data-a="tab" data-v="guests"><small>מוזמנים</small><b>${guestTot()}</b>${np?`<i>${np} בלי טלפון</i>`:''}</button></div>
@@ -749,3 +749,104 @@ const _closeSheetT=A.closeSheet;A.closeSheet=(e,d)=>{if(sheet==='tlEdit'&&S.time
 // the "wedding day" screen in the menu shows the same festive timeline
 const tl2List=()=>{S.timeline??=defTL2();return `<ol class="tl2" style="margin-bottom:8px">${S.timeline.map(x=>{const n=autoNote(x),big=x.title==='חופה';return `<li class="${big?'big':''}"><button data-a="sheet" data-v="tlEdit" data-id="${x.id}"><span class="tm2">${x.time}</span><span class="pearl" aria-hidden="true">${big?I.heart:''}</span><span class="grow"><b>${esc(x.title)}</b><small class="${n?'':'add'}">${n?esc(n):'+ פרטים'}</small></span></button></li>`}).join('')}</ol>`};
 const _wdayV=V.wday;V.wday=()=>{S.timeline??=defTL2();return _wdayV().replace(/<div class="card" style="padding:2px 14px;margin-bottom:8px">(<button class="tlr"[\s\S]*?)<\/div>(?=\s*(<div class="card"|<button class="card ce"))/,tl2List())};
+
+// ================= additions approved 27.12.2026 =================
+// ---------- 4. Hebrew date next to the wedding date ----------
+const hebNum=n=>{if(n===15)return 'ט״ו';if(n===16)return 'ט״ז';const t=['','י','כ','ל'][Math.floor(n/10)],o=['','א','ב','ג','ד','ה','ו','ז','ח','ט'][n%10],s=t+o;return s.length===1?s+'׳':s.slice(0,-1)+'״'+s.slice(-1)};
+const hebDate=d=>{try{const p=new Intl.DateTimeFormat('he-IL-u-ca-hebrew',{day:'numeric',month:'long'}).formatToParts(d);const day=+p.find(x=>x.type==='day').value,mon=p.find(x=>x.type==='month').value;return `${hebNum(day)} ${mon.startsWith('ב')?mon:'ב'+mon}`}catch(e){return ''}};
+const withHeb=h=>{if(!S.date)return h;const g=fdate(S.date),hd=hebDate(S.date);return hd&&h.includes(g)&&!h.includes(hd)?h.replace(g,`${g} · ${hd}`):h};
+['register','settings','plan','home'].forEach(k=>{const f=V[k];V[k]=(...a)=>withHeb(f(...a))});
+const _readyHeb=V.readyDay;V.readyDay=()=>{const h=_readyHeb();if(!S.date)return h;const g=S.date.toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});return h.replace(g,`${g} · ${hebDate(S.date)}`)};
+
+// ---------- 1. coming back: log in, forgot password ----------
+const ACCT='olivia-proto-acct';
+const _openingV=V.opening;V.opening=()=>_openingV().replace(/<\/button><\/div>$/,`</button><button class="lnk" data-a="go" data-v="login">כבר רשומה? להתחבר</button></div>`);
+V.login=()=>`<div class="scr">${top()}<h1>שמחה שחזרת ♡</h1><p class="mut sm">נכנסים עם אותם פרטים מההרשמה.</p>
+<div class="fill"><div class="field"><label for="lu">שם משתמש</label><input class="inp" id="lu" autocomplete="username" dir="ltr" style="text-align:right"></div>
+<div class="field"><label for="lp">סיסמה</label><input class="inp" id="lp" type="password" autocomplete="current-password"></div>
+<button class="lnk" data-a="sheet" data-v="forgotPw" style="padding-inline:0">שכחתי סיסמה</button></div>
+<button class="btn" data-a="login">כניסה</button></div>`;
+A.login=()=>{const u=$('#lu').value.trim(),p=$('#lp').value;if(!u||!p){toast('צריך שם משתמש וסיסמה');return}
+ let a=null;try{a=JSON.parse(localStorage.getItem(ACCT)||'null')}catch(e){}
+ if(!a||a.user!==u||(a.pass&&a.pass!==p)){toast('לא מצאנו חשבון עם הפרטים האלה. בדקי ונסי שוב');return}
+ applyState(a.state);try{localStorage.setItem(LS,a.state)}catch(e){}if(DOC)DOC.set({state:a.state,at:Date.now()}).catch(()=>{});render();toast('שמחה שחזרת ♡')};
+SH.forgotPw=()=>`<h2>שכחתי סיסמה</h2><p class="mut sm" style="margin:-4px 0 10px">נשלח קוד לטלפון שאיתו נרשמת, ואיתו בוחרים סיסמה חדשה.</p><div class="field"><input class="inp" id="fpu" placeholder="שם משתמש" aria-label="שם משתמש" dir="ltr" style="text-align:right"></div><button class="btn" data-a="forgotPw">שליחת קוד</button>`;
+A.forgotPw=()=>{if(!$('#fpu').value.trim()){toast('צריך שם משתמש');return}sheet=null;render();toast('שלחנו קוד לטלפון ✓ (בגרסה האמיתית)')};
+A.logout=()=>{try{localStorage.setItem(ACCT,JSON.stringify({user:S.user,pass:S.pass||'',state:snapState()}))}catch(e){}S.name='';S.user='';S.pass='';S.groom='';S.date=null;S.noDate=false;S.photoId=null;S.photo=null;sheet=null;stack=[{s:'opening'}];try{localStorage.removeItem(LS)}catch(e){}if(DOC)DOC.set({state:'{}',at:Date.now()}).catch(()=>{});render()};
+SH.logout=()=>`<h2>להתנתק?</h2><p class="mut">הכל נשמר. נכנסים שוב עם שם המשתמש והסיסמה.</p><button class="btn" data-a="logout">כן, להתנתק</button><button class="lnk" data-a="closeSheet">להישאר</button>`;
+
+// ---------- 2. cancelling a vendor after paying ----------
+const paidTo=id=>(S.payments[id]||[]).filter(p=>p.paid).reduce((a,p)=>a+p.amount,0);
+let UC={back:'all',amt:''};
+const _uncloseSH=SH.unclose;SH.unclose=()=>{const id=cur().id,paid=paidTo(id);if(!paid)return _uncloseSH();const v=S.vendors.find(x=>x.id===S.closed[id]);
+ return `<h2>לבטל את הסגירה עם ${esc(v.name)}?</h2><p class="mut sm" style="margin:-4px 0 10px">כבר שילמת ${fmt(paid)}. מה קורה עם הכסף?</p>
+<div class="chips" style="flex-direction:column;align-items:stretch">${[['all','מקבלת הכל בחזרה'],['part','מקבלת חלק בחזרה'],['none','לא מקבלת בחזרה']].map(([k,l])=>`<button class="chip ${UC.back===k?'on':''}" data-a="ucBack" data-v="${k}" aria-pressed="${UC.back===k}" style="justify-content:flex-start">${l}</button>`).join('')}</div>
+${UC.back==='part'?`<div class="field" style="margin-top:10px"><input class="inp" id="ucamt" inputmode="numeric" value="${UC.amt}" placeholder="כמה מקבלת בחזרה? (₪)" aria-label="כמה מקבלת בחזרה"></div>`:''}
+<p class="xs mut" style="margin:10px 2px">${UC.back==='all'?'הסכום יוצא מהתקציב.':'מה שלא חוזר נשאר בתקציב כ"דמי ביטול", כדי שהחשבון יהיה נכון.'}</p>
+<button class="btn" data-a="unclose">לבטל את הסגירה</button><button class="lnk" data-a="closeSheet">להשאיר כמו שזה</button>`};
+A.ucBack=(e,d)=>{const i=$('#ucamt');if(i)UC.amt=i.value;UC.back=d.v;render()};
+const _uncloseA=A.unclose;A.unclose=(e,d)=>{const id=cur().id,paid=paidTo(id),v=S.vendors.find(x=>x.id===S.closed[id]);
+ if(paid){const i=$('#ucamt');if(i)UC.amt=i.value;const back=UC.back==='all'?paid:UC.back==='none'?0:Math.min(paid,num(UC.amt));
+  if(UC.back==='part'&&!num(UC.amt)){toast('כמה את מקבלת בחזרה?');return}
+  const kept=paid-back;if(kept>0)S.exp.push({id:'xc'+Date.now(),name:'דמי ביטול – '+v.name,amount:kept,ev:'wedding',est:false,paid:true})}
+ UC={back:'all',amt:''};_uncloseA(e,d);if(paid)toast('הסגירה בוטלה. התקציב עודכן ✓')};
+
+// ---------- 3. gifts from guests (after the wedding) ----------
+S.gifts??={};let GQ='';
+const GT=['צ׳ק','ביט / פייבוקס','מזומן','מתנה'];
+const giftTot=()=>Object.values(S.gifts).reduce((a,g)=>a+(g.amt||0),0);
+V.gifts=()=>{const L=[...S.guests,...(S.giftExtra||[])],q=GQ.trim(),rows=L.filter(g=>!q||g.name.includes(q)),got=L.filter(g=>S.gifts[g.id]),thx=got.filter(g=>S.gifts[g.id].thx).length,cost=commit().reduce((a,r)=>a+r.tot,0),todo=got.length-thx;
+ return `<div class="scr">${top('',OLB)}<h1 style="margin-bottom:2px">המתנות שקיבלנו ♡</h1><p class="sm mut" style="margin:0 0 8px">רושמות מה כל אחד נתן, ולא שוכחות להגיד תודה.</p>
+<div class="trio"><div><span>התקבל</span><b>${fmt(giftTot())}</b></div><div><span>החתונה עלתה</span><b>${cost?fmt(cost):'–'}</b></div><div><span>תודה נשלחה</span><b>${thx}/${got.length}</b></div></div>
+${L.length>8?`<input class="inp" id="gq" value="${esc(GQ)}" placeholder="חיפוש שם" aria-label="חיפוש שם" style="margin-bottom:8px">`:''}
+<div class="card fill scrl" style="padding:2px 14px">${L.length?rows.map(g=>{const x=S.gifts[g.id];return `<button class="row" data-a="gift" data-v="${g.id}"><div class="grow"><b class="sm">${esc(g.name)}</b><span class="xs ${x?'mut':'add'}" style="display:block">${x?[x.amt?fmt(x.amt):'',x.type,x.note].filter(Boolean).map(esc).join(' · '):'+ מה נתנו'}</span></div>${x&&x.thx?`<span class="pill ok">תודה ✓</span>`:''}</button>`}).join('')||'<p class="sm mut center" style="margin:16px 0">לא מצאנו את השם</p>':`<p class="sm mut center" style="margin:20px 0">כשיש רשימת מוזמנים, כל אורח מופיע כאן.</p>`}
+<button class="lnk" data-a="giftNew" style="color:var(--acc)">+ מתנה ממישהו שלא ברשימה</button></div>
+${todo?`<button class="btn" data-a="sheet" data-v="thanks" style="margin-top:8px">לשלוח תודה למי שעוד לא קיבל (${todo})</button>`:''}</div>`};
+document.addEventListener('input',e=>{if(e.target.id==='gq'){GQ=e.target.value;const pos=e.target.selectionStart;render();const i=$('#gq');if(i){i.focus();i.setSelectionRange(pos,pos)}}});
+A.gift=(e,d)=>{cur().gid=d.v;const x=S.gifts[d.v]||{};S._gt=x.type||'';sheet='gift';render()};
+A.giftNew=()=>{const id='gx'+Date.now();(S.giftExtra??=[]).push({id,name:''});cur().gid=id;S._gt='';sheet='gift';render()};
+SH.gift=()=>{const id=cur().gid,g=[...S.guests,...(S.giftExtra||[])].find(x=>x.id===id)||{name:''},x=S.gifts[id]||{};
+ return `<h2>${g.name?esc(g.name):'מתנה'}</h2>${g.name?'':`<div class="field"><input class="inp" id="gnm" placeholder="ממי?" aria-label="ממי"></div>`}
+<div class="field"><input class="inp" id="gam" inputmode="numeric" value="${x.amt||''}" placeholder="כמה? (₪)" aria-label="סכום"></div>
+<div class="chips" style="margin-bottom:10px">${GT.map(t=>`<button class="chip ${S._gt===t?'on':''}" data-a="giftType" data-v="${t}" aria-pressed="${S._gt===t}">${t}</button>`).join('')}</div>
+<div class="field"><input class="inp" id="gno" value="${esc(x.note||'')}" placeholder="הערה (למשל: מכונת קפה)" aria-label="הערה"></div>
+<button class="tog ${x.thx?'on':''}" data-a="giftThx" style="width:100%;margin-bottom:10px"><span>שלחנו תודה</span><i></i></button>
+<button class="btn" data-a="giftSave">שמירה</button>`};
+const keepGift=()=>({amt:$('#gam')?.value,no:$('#gno')?.value,nm:$('#gnm')?.value});
+const putGift=k=>{if($('#gam'))$('#gam').value=k.amt;if($('#gno'))$('#gno').value=k.no;if($('#gnm'))$('#gnm').value=k.nm||''};
+A.giftType=(e,d)=>{const k=keepGift();S._gt=S._gt===d.v?'':d.v;render();putGift(k)};
+A.giftThx=()=>{const k=keepGift(),id=cur().gid;S.gifts[id]={...(S.gifts[id]||{}),thx:!(S.gifts[id]||{}).thx};render();putGift(k)};
+A.giftSave=()=>{const id=cur().gid,a=num($('#gam').value),no=$('#gno').value.trim(),nm=$('#gnm');
+ if(nm){const n=nm.value.trim();if(!n){toast('ממי המתנה?');return}S.giftExtra.find(x=>x.id===id).name=n}
+ const old=S.gifts[id]||{};if(!a&&!S._gt&&!no&&!old.thx){delete S.gifts[id]}else S.gifts[id]={amt:a,type:S._gt,note:no,thx:!!old.thx};
+ sheet=null;render()};
+const _closeSheetG=A.closeSheet;A.closeSheet=(e,d)=>{if(S.giftExtra)S.giftExtra=S.giftExtra.filter(x=>x.name);_closeSheetG(e,d)};
+SH.thanks=()=>{const n=Object.values(S.gifts).filter(g=>!g.thx).length;return `<h2>תודה לאורחים ♡</h2><p class="mut sm" style="margin:-4px 0 8px">נשלח בוואטסאפ ל-${n} אורחים. אפשר לשנות את הנוסח.</p>
+<textarea class="inp" id="thxm" rows="4" aria-label="נוסח התודה" style="height:auto;padding:12px">תודה שבאתם לשמוח איתנו, ועל המתנה המרגשת ♡\n${esc(S.name)} ו${esc(S.groom||'…')}</textarea><button class="btn" data-a="sendThanks" style="margin-top:10px">שליחה</button>`};
+A.sendThanks=()=>{Object.values(S.gifts).forEach(g=>g.thx=true);sheet=null;render();toast('בגרסה האמיתית: נשלח בוואטסאפ ✓')};
+
+// ---------- 5. no internet / something failed ----------
+const isOff=()=>!navigator.onLine||window.__fakeOff;
+window.addEventListener('online',()=>render());window.addEventListener('offline',()=>render());
+const NET=['scan','ask','askTxt','rsvpGo','checkout','sendThanks','forgotPw','sendInv'];
+NET.forEach(k=>{const f=A[k];if(!f)return;A[k]=(e,d)=>{if(isOff()){S._netFail=k;sheet='netErr';render();return}f(e,d)}});
+SH.netErr=()=>`<div class="center"><div class="circle" style="width:72px;height:72px;margin:0 auto 8px;color:var(--acc)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/><path d="M3 3l18 18"/></svg></div><h2>אין חיבור כרגע</h2><p class="mut sm">לא נורא, שום דבר לא נמחק. ננסה שוב כשיחזור החיבור ♡</p></div><button class="btn" data-a="netRetry">לנסות שוב</button><button class="lnk" data-a="closeSheet">אחר כך</button>`;
+A.netRetry=()=>{if(isOff()){toast('עדיין אין חיבור');return}const k=S._netFail;sheet=null;render();if(k&&A[k])A[k]({},{})};
+const _renderNet=render;render=function(){_renderNet();const app=$('#app');if(!app)return;let b=app.querySelector('.offbar');if(isOff()){if(!b){b=document.createElement('div');b.className='offbar';b.setAttribute('role','status');b.textContent='אין חיבור לאינטרנט. מה שתכתבי נשמר, ויישלח כשיחזור החיבור ♡';app.prepend(b)}}else if(b)b.remove()};
+A.fakeOff=()=>{window.__fakeOff=!window.__fakeOff;render();toast(window.__fakeOff?'מצב בלי אינטרנט (רק באב הטיפוס)':'החיבור חזר')};
+
+// ---------- 6. download all my data (Excel) ----------
+A.exportAll=()=>{const q=v=>`"${String(v??'').replace(/"/g,'""')}"`,L=[];
+ L.push(['אוליביה – כל המידע שלי'],[`${S.name} ו${S.groom||''}`,S.date?fdate(S.date)+' · '+hebDate(S.date):'']);
+ L.push([],['מוזמנים'],['שם','טלפון','כמה','צד','מתנה']);S.guests.forEach(g=>{const x=S.gifts[g.id];L.push([g.name,g.phone,g.partySize,g.side,x&&x.amt?x.amt:''])});
+ L.push([],['ספקים שסגרנו'],['קטגוריה','שם','מחיר','שולם']);commit().filter(r=>r.v).forEach(r=>L.push([catName(r.id),r.v.name,r.tot,r.paid]));
+ L.push([],['הוצאות'],['על מה','סכום','שולם']);S.exp.filter(x=>!x.est).forEach(x=>L.push([x.name,x.amount,x.paid?'כן':'לא']));
+ if(S.timeline){L.push([],['לו״ז היום הגדול'],['שעה','מה','פרטים']);S.timeline.forEach(x=>L.push([x.time,x.title,x.note]))}
+ const csv='\ufeff'+L.map(r=>r.map(q).join(',')).join('\r\n');
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='olivia-my-data.csv';document.body.appendChild(a);a.click();a.remove();toast('הקובץ ירד ✓ אפשר לפתוח באקסל')}catch(e){toast('לא הצלחנו להוריד. נסי שוב')}};
+
+// settings: log out + offline preview; menu + after-wedding: gifts
+const _settingsV2=V.settings;V.settings=()=>_settingsV2().replace('<button class="row" data-a="sheet" data-v="delAcc"','<button class="row" data-a="sheet" data-v="logout"><b class="grow sm">התנתקות</b>'+I.chev+'</button><button class="row" data-a="sheet" data-v="delAcc"').replace('שמירת כל המידע שלי</b>','להוריד את כל המידע שלי (אקסל)</b>').replace(/(<p class="xs mut center"[^>]*>[^<]*<\/p>)/,'$1<button class="lnk xs" data-a="fakeOff" style="margin:4px auto 0;display:block">לראות איך זה נראה בלי אינטרנט (רק באב הטיפוס)</button>');
+const _menuSH=SH.menu;SH.menu=()=>_menuSH().replace(/(<button class="tile" data-a="menuGo" data-v="after">)/,`<button class="tile" data-a="menuGo" data-v="gifts"><span>${I.heart.replace(/width="\d+" height="\d+"/,'width="26" height="26"')}</span>המתנות שקיבלנו</button>$1`);
+const _afterV=V.after;V.after=()=>_afterV().replace(/(הודעת תודה לאורחים[\s\S]*?<\/span><\/button>)/,m=>m+`<button class="ck" data-a="go" data-v="gifts"><span class="box" style="border-color:transparent;color:var(--acc)">♡</span><span class="t">המתנות שקיבלנו<small>${Object.keys(S.gifts).length?fmt(giftTot())+' · '+Object.keys(S.gifts).length+' אורחים':'לרשום מי נתן מה'}</small></span></button>`).replace('>שמירת כל המידע שלי</button>','>להוריד את כל המידע שלי (אקסל)</button>');
+// gifts are not saved between visits (prototype saves only registration)
